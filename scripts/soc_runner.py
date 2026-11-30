@@ -119,12 +119,12 @@ def worker(args):
     return 0 if record['status']=='PASS' else 1
 
 
-def launch(mode, output_dir, extra):
+def launch(mode, output_dir, extra, existing=False):
     """Public boundary. Worker owns detailed accounting; outer owns its whole tree."""
     out = Path(output_dir).resolve()
     summary={'status':'FAIL','mode':mode,'worker_exit':None,'outer_exit':1,'error':None}
     try:
-        bounded_io(lambda: out.mkdir(parents=True, exist_ok=False))
+        if not existing: bounded_io(lambda: out.mkdir(parents=True, exist_ok=False))
         command=[sys.executable,'-B',str(Path(__file__).resolve()),mode,'--worker','--output-dir',str(out)] + extra
         rec=run_owned(command,ROOT,out/'worker.log',BUDGETS[mode])
         summary['worker']=rec; summary['worker_exit']=rec['exit_code']
@@ -136,7 +136,10 @@ def launch(mode, output_dir, extra):
         summary['status']='PASS';summary['outer_exit']=0
     except Exception as exc:
         summary['error']=str(exc)
-    try: save_json(out/'outer.json',summary)
+    try:
+        from execution_evidence import finalize_controller
+        expected='RESULTS.json' if mode=='checker' else 'results.json'
+        finalize_controller(out,summary,out/expected)
     except Exception as exc:
         summary['outer_exit']=1; summary['status']='FAIL'; print('FAIL OUTER_FINALIZATION: '+str(exc),flush=True)
     print(json.dumps(summary),flush=True)
@@ -148,14 +151,16 @@ def main():
     parser.add_argument('mode',choices=BUDGETS)
     parser.add_argument('--output-dir',type=Path,required=True)
     parser.add_argument('--worker',action='store_true')
-    parser.add_argument('--qualification-case', choices=__import__('qualify_soc_exec').NAMES)
+    parser.add_argument('--existing-output',action='store_true')
+    parser.add_argument('--qualification-case', choices=__import__('qualify_soc_exec').NAMES + ['acceptance'])
     parser.add_argument('--top',default='unit_test');parser.add_argument('--log-name',default='')
     parser.add_argument('--source',action='append');parser.add_argument('--sim-arg',action='append',default=[])
     parser.add_argument('--full-sv',action='store_true');parser.add_argument('--skip-compile',action='store_true')
     args,unknown=parser.parse_known_args()
     if not args.worker:
         extra=sys.argv[2:]; idx=extra.index('--output-dir'); del extra[idx:idx+2]
-        return launch(args.mode,args.output_dir,extra)
+        if '--existing-output' in extra: extra.remove('--existing-output')
+        return launch(args.mode,args.output_dir,extra,args.existing_output)
     if args.mode=='qualification':
         from qualify_soc_exec import qualify
         return qualify(args.output_dir, args.qualification_case)

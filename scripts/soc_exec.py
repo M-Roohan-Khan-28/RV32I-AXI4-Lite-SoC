@@ -18,36 +18,78 @@ FINALIZE_SECONDS = 5.0
 LOG_LIMIT = 16 * 1024 * 1024
 
 
-def bounded_io(fn, seconds=FINALIZE_SECONDS):
+class FinalizationError(RuntimeError):
+    def __init__(self, message, observations):
+        super().__init__(message)
+        self.observations = list(observations)
+
+
+def bounded_io(fn, seconds=FINALIZE_SECONDS, observations=None, _control=None):
     """Bound the caller's decision; a late daemon completion cannot become PASS."""
     result = {}
+    observations = [] if observations is None else observations
+    def note(phase, **fields):
+        if len(observations) < 48:
+            observations.append({'phase':phase, 'at':time.monotonic(), **fields})
     event = threading.Event()
     def worker():
+        note('operation_start')
         try:
             result['value'] = fn()
         except BaseException as exc:
             result['error'] = repr(exc)
         result['completed_at'] = time.monotonic()
+        note('operation_completed', error=result.get('error'))
+        if _control == 'delay_ack':
+            note('injected_delayed_ack'); time.sleep(.4)
+        if _control == 'missing_ack':
+            note('injected_missing_ack'); return
+        result['ack_at'] = time.monotonic()
+        note('ack_emission_enter')
         event.set()
+        note('ack_emission_return')
     deadline = time.monotonic() + max(0, seconds)
+    note('caller_start', deadline=deadline)
     thread = threading.Thread(target=worker, daemon=True)
     thread.start()
+    note('wait_enter')
     received = event.wait(max(0, deadline - time.monotonic()))
-    if not received or result.get('completed_at', float('inf')) > deadline:
-        raise RuntimeError('FINALIZATION_UNCONFIRMED')
+    decision_at = time.monotonic()
+    note('ack_received', received=received, thread_alive=thread.is_alive())
+    if (not received or result.get('completed_at', float('inf')) > deadline
+            or result.get('ack_at', float('inf')) > deadline or decision_at > deadline):
+        note('caller_decision', accepted=False)
+        raise FinalizationError('FINALIZATION_UNCONFIRMED', observations)
     if 'error' in result:
-        raise RuntimeError('FINALIZATION_ERROR: ' + result['error'])
+        note('caller_decision', accepted=False)
+        raise FinalizationError('FINALIZATION_ERROR: ' + result['error'], observations)
+    note('caller_decision', accepted=True)
     return result.get('value')
 
 
 def save_json(path, record):
     data = json.dumps(record, indent=2) + '\n'
+    observations = []
+    def note(phase):
+        observations.append({'phase':phase, 'at':time.monotonic()})
     def write():
+        note('open_start')
         with Path(path).open('x', encoding='utf-8', newline='\n') as stream:
+            note('open_complete')
             stream.write(data)
+            note('write_complete')
             stream.flush()
+            note('flush_complete')
             os.fsync(stream.fileno())
-    return bounded_io(write)
+            note('fsync_complete')
+        note('close_complete')
+    try:
+        return bounded_io(write, observations=observations)
+    finally:
+        # Serialized only after the measured operation/decision. This is a
+        # bounded snapshot; a late daemon event cannot change the decision.
+        print('FINALIZATION_OBSERVATION ' + json.dumps({'path':str(path),
+              'events':list(observations), 'dropped':0}), flush=True)
 
 
 if os.name == 'nt':

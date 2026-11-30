@@ -6,11 +6,8 @@ import sys
 import time
 from soc_exec import Session, run_owned, save_json, read_log
 
-NAMES = ['success_exit','intentional_nonzero','startup_failure','compiler_timeout',
-         'root_exit_descendant','descendant_output','missing_marker','unexpected_fatal',
-         'finalization_error','suppressed_inventory','aggregate_deadline',
-         'unconfirmed_completion_decision','short_descendant_completion',
-         'stage_preflight','checker_preflight','aggregate_preflight']
+from execution_evidence import inventory, provenance
+NAMES = inventory()
 
 
 def fixture(mode):
@@ -34,19 +31,24 @@ def fixture(mode):
 
 def qualify(out, selected=None):
     out=Path(out)
-    names = NAMES if selected is None else [selected]
+    from acceptance_controls import NAMES as FOCUSED_NAMES
+    names = NAMES if selected is None else FOCUSED_NAMES if selected == 'acceptance' else [selected]
     if any(n not in NAMES for n in names): raise ValueError('Unknown qualification name')
     report={'status':'FAIL','inventory':names,'complete_inventory':selected is None,'cases':[{'name':n,'status':'NOT RUN'} for n in names],
-            'started_at':time.monotonic(),'error':None}
+            'started_at':time.monotonic(),'error':None,'acceptance':'CANDIDATE_ONLY'}
     def require(ok, reason):
         if not ok: raise RuntimeError(reason)
     def command(mode): return [sys.executable,'-B',str(Path(__file__).resolve()),'--fixture',mode]
     try:
+        report['provenance'] = provenance(Session(out, 40))
         for row in report['cases']:
             name=row['name']; row['status']='FAIL'; row['started_at']=time.monotonic()
             work=out/name; work.mkdir()
             session=Session(work,30)
-            if name in ('success_exit','intentional_nonzero','startup_failure','compiler_timeout','root_exit_descendant','descendant_output'):
+            from acceptance_controls import NAMES as ACCEPTANCE_NAMES, control
+            if name in ACCEPTANCE_NAMES:
+                row.update(control(name, work))
+            elif name in ('success_exit','intentional_nonzero','startup_failure','compiler_timeout','root_exit_descendant','descendant_output'):
                 mode={'success_exit':'success','intentional_nonzero':'nonzero','startup_failure':'success',
                       'compiler_timeout':'sleep','root_exit_descendant':'tree','descendant_output':'output'}[name]
                 argv=command(mode) if name!='startup_failure' else [str(work/'missing.exe')]
