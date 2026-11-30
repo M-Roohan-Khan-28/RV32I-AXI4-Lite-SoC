@@ -107,3 +107,24 @@ case plus eight individually expected negative detections. The project wrapper
 exited 0. Raw logs and JSON retain actual simulator and source revisions.
 The qualification detections are not counted as additional SoC functional
 runs or complete protocol coverage.
+
+## SoC execution repair and subsequent advanced gate
+
+[Runner evidence](../reports/soc-execution-repair-2026-11-30/SUMMARY.md) tests source
+`9bcad21cd10b8e2edc2d721a881f927645f7dcbb` with ModelSim 2020.1. The named
+16-control runner inventory passed; the focused unit test and fresh detached
+24-functional plus 1-legal/8-negative checker baseline passed. Every aggregate
+worker/outer exit was 0; owned process completion was confirmed. Raw failures
+before two source corrections remain separate. Generated libraries live in
+fresh output/build paths, not the frozen checkout. See the
+[execution contract](EXECUTION_CONTRACT.md) for limits and reproduction prerequisites.
+
+The follow-on AMBA candidate `436d6cad3ba80100ead457e0ef57abc0061d8193` compiled
+and ran two real UVM/SVA capability controls under Questa 2025.2, but failed
+its five-second final-report acknowledgement requirement. The accepted gate
+status is FAIL (worker/outer 1), even though raw provisional results.json lists
+two simulation PASS records. [Preserved failed gate](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/blob/a2e7a5bfcdca795474bb282fc5af36d4aa1fae4b/reports/rv32i-capability-2026-11-30/SUMMARY.md).
+The source of the finalization delay is unresolved; no unchanged retry or
+broader investigation was performed. Dependent advanced environment, faults,
+waveforms and final validation remain NOT RUN. No full ISA/protocol compliance
+or coverage/physical-implementation result is implied.

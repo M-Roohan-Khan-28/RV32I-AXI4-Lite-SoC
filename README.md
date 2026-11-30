@@ -147,3 +147,18 @@ writes fresh output outside the historical `logs/` directory by default; pass
 No pipeline, interconnect, peripherals, MMU, cache, DMA, OS support or interrupts are included. SRAM is inferred synchronous RTL storage, not a transistor-level macro; synthesis, FPGA timing closure and hardware implementation have not been run. Instruction memory initialization/inference depends on the target tool. There is one CPU memory request in flight; the slave can buffer a read separately from a write but deliberately provides modest throughput. There is no hardware timeout if an external response never arrives.
 
 Possible later work, only after an explicit scope change: additional byte/halfword CPU instructions, a larger ISA compliance suite, formal protocol proofs, synthesis/resource/timing reports and target-specific RAM inference validation. Licensed covergroup/SVA regression and additional seeds can also extend verification without changing the architecture.
+
+## Bounded execution repair - 30 November 2026
+
+The isolated repair at `9bcad21cd10b8e2edc2d721a881f927645f7dcbb` passed
+16 runner controls, a focused unit test, and a clean detached **24/24 functional
+baseline plus 1 legal / 8 expected-negative checker cases**, worker/outer exits 0.
+The original DUT, benches, programs and historical evidence are unchanged.
+See [execution contract](docs/EXECUTION_CONTRACT.md) and
+[raw results and reproduction](reports/soc-execution-repair-2026-11-30/SUMMARY.md).
+
+The separate [advanced capability draft PR #23](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/pull/23)
+is **BLOCKED**: its two UVM/SVA simulation controls completed, but final report
+acknowledgement exceeded its fixed bound, producing worker/outer exits 1.
+This does not establish a completed advanced SoC environment. Coverage,
+randomization, original advanced ALU/APB and physical implementation remain NOT RUN.
