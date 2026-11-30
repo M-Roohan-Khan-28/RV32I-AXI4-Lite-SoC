@@ -128,3 +128,10 @@ The source of the finalization delay is unresolved; no unchanged retry or
 broader investigation was performed. Dependent advanced environment, faults,
 waveforms and final validation remain NOT RUN. No full ISA/protocol compliance
 or coverage/physical-implementation result is implied.
+
+A subsequent reporting-only correction distinguishes an attempted checker command
+from a suppressed command. Offline replay of three existing records passed:
+failed case-5 is now FAIL with only cases 6-8 NOT RUN. Raw historical JSON is
+unchanged. See [accounting review](../reports/soc-execution-repair-2026-11-30/ACCOUNTING_REVIEW.json).
+The executable baseline remains tested at 9bcad21cd10b8e2edc2d721a881f927645f7dcbb;
+no process or HDL rerun of the later reporting correction is claimed.

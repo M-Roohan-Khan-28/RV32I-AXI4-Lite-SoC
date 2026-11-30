@@ -31,6 +31,20 @@ CASE_IDS = {
 def blob_hash(data):
     return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
 
+def reconcile_cases(report):
+    """An attempted command without an accepted result is FAIL, not suppressed."""
+    accepted = {"LEGAL_TRAFFIC_ACCEPTED", "EXPECTED_VIOLATION_DETECTED", "LEGACY_BLIND_SPOT_EXPOSED"}
+    results = {row['case']: row for row in report['cases']}
+    attempted = {int(row['label'][5:]) for row in report['commands']
+                 if re.fullmatch(r'case-[0-8]', row.get('label', ''))}
+    report['case_inventory'] = [
+        {'case': n, 'name': name,
+         'status': ('PASS' if results[n]['result'] in accepted else 'FAIL') if n in results
+                   else ('FAIL' if n in attempted else 'NOT RUN')}
+        for n, name in CASE_IDS.items()]
+    report['suppressed_cases'] = [r['case'] for r in report['case_inventory'] if r['status'] == 'NOT RUN']
+    report['failed_cases'] = [r['case'] for r in report['case_inventory'] if r['status'] == 'FAIL']
+
 def executable(name):
     directory = os.environ.get("MODELSIM_BIN")
     for candidate in ([str(pathlib.Path(directory) / (name + ".exe")),
@@ -142,7 +156,7 @@ def main(params=None, enclosing_deadline=None):
     finally:
         report["finished_utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
         report["commands"] = session.commands
-        report["suppressed_cases"] = [n for n in CASE_IDS if n not in [x["case"] for x in report["cases"]]]
+        reconcile_cases(report)
         save_json(out / "RESULTS.json", report)
         summary = [report["overall"], "Repository: " + REPO_NAME, "Reviewed baseline: " + BASELINE_SHA,
                    "Observed HEAD: " + report.get("observed_head", "UNAVAILABLE"),

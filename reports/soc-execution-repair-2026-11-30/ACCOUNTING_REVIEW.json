@@ -1,0 +1,62 @@
+{
+  "scope": "offline reporting reconciliation only; no process qualification or HDL launched",
+  "controls": [
+    {
+      "name": "attempted_case_failure",
+      "source_record": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\qualification-01\\checker_preflight\\entry\\RESULTS.json",
+      "source_record_sha256": "f01c743fec5a5b7c69736c6c83eae13aab770bddb4c414feb305278fe7ae7871",
+      "status": "PASS",
+      "counts": {
+        "PASS": 5,
+        "FAIL": 1,
+        "NOT RUN": 3
+      },
+      "failed_cases": [
+        5
+      ],
+      "suppressed_cases": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "name": "preflight_failure",
+      "source_record": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\targeted-02\\checker_preflight\\entry\\RESULTS.json",
+      "source_record_sha256": "0969c17a1627096630f0626da6006b13411ac25a48f6880ba34b0fb00944cd9a",
+      "status": "PASS",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "NOT RUN": 9
+      },
+      "failed_cases": [],
+      "suppressed_cases": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "name": "completed_baseline",
+      "source_record": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\checker-response-order\\RESULTS.json",
+      "source_record_sha256": "a0d69c4cb09c899fcb592e6dda785f629462baa2cbe3de0f981cec770437678c",
+      "status": "PASS",
+      "counts": {
+        "PASS": 9,
+        "FAIL": 0,
+        "NOT RUN": 0
+      },
+      "failed_cases": [],
+      "suppressed_cases": []
+    }
+  ],
+  "original_records_modified": false,
+  "execution_after_correction": "NOT RUN; advanced finalization blocker stops dependent execution"
+}
