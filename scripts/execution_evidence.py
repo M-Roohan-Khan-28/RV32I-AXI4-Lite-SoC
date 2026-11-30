@@ -65,11 +65,39 @@ def marker(candidate_hash, controller_hash):
     return 'EXECUTION_FINALIZED candidate_sha256=' + candidate_hash + ' controller_sha256=' + controller_hash
 
 
+class BundleError(RuntimeError):
+    """Classify the attempted bundle operation without guessing its OS cause."""
+    def __init__(self, code, member, operation, cause):
+        self.details = {'code': code, 'member': member, 'operation': operation,
+                        'cause': {'type': type(cause).__module__ + '.' + type(cause).__name__,
+                                  'message': str(cause), 'repr': repr(cause)},
+                        'observations': list(getattr(cause, 'observations', []))}
+        # Only expose fields actually supplied by this exception. In particular,
+        # bounded_io's wrapper does not retain the original OS errno/type as
+        # structured fields; its original repr remains in message/observations.
+        for field in ('errno', 'winerror', 'filename', 'lineno', 'colno', 'pos'):
+            if hasattr(cause, field): self.details['cause'][field] = getattr(cause, field)
+        super().__init__(json.dumps(self.details, sort_keys=True))
+
+
 def load_bundle(directory):
-    from soc_exec import read_log
+    from soc_exec import read_log, FinalizationError
     directory = Path(directory)
-    blobs = {n: read_log(directory / n) for n in ('results.json', 'outer.json', 'observation.json', 'controller.log')}
-    candidate, controller, observation = [json.loads(blobs[n]) for n in ('results.json', 'outer.json', 'observation.json')]
+    blobs = {}
+    for member in ('results.json', 'outer.json', 'observation.json', 'controller.log'):
+        try:
+            blobs[member] = read_log(directory / member)
+        except Exception as exc:
+            code = ('BUNDLE_READ_TIMEOUT' if isinstance(exc, FinalizationError)
+                    and str(exc) == 'FINALIZATION_UNCONFIRMED' else 'BUNDLE_READ_FAILED')
+            raise BundleError(code, member, 'read', exc) from exc
+    parsed = []
+    for member in ('results.json', 'outer.json', 'observation.json'):
+        try:
+            parsed.append(json.loads(blobs[member]))
+        except Exception as exc:
+            raise BundleError('BUNDLE_PARSE_FAILED', member, 'parse_json', exc) from exc
+    candidate, controller, observation = parsed
     require(observation.get('schema') == SCHEMA, 'EXECUTION_OBSERVATION_SCHEMA')
     require(observation.get('candidate_sha256') == sha(blobs['results.json']) and
             observation.get('controller_sha256') == sha(blobs['outer.json']) and

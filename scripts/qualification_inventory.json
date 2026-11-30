@@ -31,6 +31,7 @@
     "qualification_wrong_outcome",
     "qualification_missing_observation",
     "qualification_provisional_only",
-    "qualification_rejection_suppresses"
+    "qualification_rejection_suppresses",
+    "bundle_loader_diagnostics"
   ]
 }

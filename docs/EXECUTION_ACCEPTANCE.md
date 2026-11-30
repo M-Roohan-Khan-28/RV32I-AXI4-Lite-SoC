@@ -19,7 +19,7 @@ There is no recursive acknowledgement-file chain. These are local execution
 records, not cryptographic attestations against a malicious author.
 
 `qualification_inventory.json` is authoritative. The historical 16 controls are
-retained, with 15 focused finalization/acceptance controls. The old-versus-new
+retained, with 16 focused finalization/acceptance controls. The old-versus-new
 decision fixtures are synthetic, use the historical 16-name/count contract and
 cannot establish native cleanup or filesystem behavior. Timely save and immediate
 error use real file I/O. Late completion and acknowledgement cases use controlled
@@ -38,4 +38,14 @@ python -B scripts/observe_execution.py --output OUTPUT --cwd . --budget 180 -- p
 ```
 
 The caller's actual exit must be checked. `--qualification-case acceptance`
-selects only the 15 focused controls and cannot qualify downstream execution.
+selects only the 16 focused controls and cannot qualify downstream execution.
+
+Bundle diagnostics now distinguish BUNDLE_READ_FAILED, BUNDLE_READ_TIMEOUT and
+BUNDLE_PARSE_FAILED, with the exact member, attempted operation, original wrapper
+cause and available observations. No extra existence probe is used. Unavailable
+OS errno/type information is not inferred from text. The original wrapper cause
+is retained even where its historical label says FINALIZATION_ERROR.
+The 32-case inventory retains all previous 31 and adds bundle_loader_diagnostics:
+valid bundle, missing observation, directory read, JSON parse, encoding parse,
+synthetic timeout classification and unchanged hash rejection (seven substeps).
+Actual native completion is not inferred from those synthetic bundle receipts.

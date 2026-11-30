@@ -13,10 +13,80 @@ NAMES = ['finalization_timely', 'finalization_immediate_error', 'finalization_la
          'qualification_wrong_revision', 'qualification_wrong_hash',
          'qualification_missing_case', 'qualification_duplicate_case',
          'qualification_wrong_outcome', 'qualification_missing_observation',
-         'qualification_provisional_only', 'qualification_rejection_suppresses']
+         'qualification_provisional_only', 'qualification_rejection_suppresses',
+         'bundle_loader_diagnostics']
+
+
+def bundle_control(work):
+    """Real loader/file operations with synthetic receipts; never native proof."""
+    import soc_exec
+    from execution_evidence import load_bundle, BundleError, sha, marker
+    rows = []
+    receipt = {'status': 'COMPLETE', 'process_complete': True, 'exit_code': 0,
+               'unresolved_owned': [], 'owned': [{'wait': 0}]}
+    candidate = json.dumps({'status': 'PASS', 'fixture': True}).encode()
+    outer = json.dumps({'worker': receipt, 'candidate_sha256': sha(candidate)}).encode()
+    log = (marker(sha(candidate), sha(outer)) + '\n').encode()
+    observed = json.dumps({'schema': SCHEMA, 'controller': receipt,
+                          'candidate_sha256': sha(candidate), 'controller_sha256': sha(outer),
+                          'controller_log_sha256': sha(log)}).encode()
+    bundle = {'results.json': candidate, 'outer.json': outer,
+              'observation.json': observed, 'controller.log': log}
+    for name in ('valid', 'missing_observation', 'directory_read', 'invalid_json',
+                 'invalid_utf8', 'bounded_read_timeout', 'hash_mismatch'):
+        directory = work / name; directory.mkdir()
+        for member, data in bundle.items():
+            if member == 'observation.json' and name in ('missing_observation', 'directory_read'):
+                if name == 'directory_read': (directory / member).mkdir()
+                continue
+            if member == 'results.json' and name == 'invalid_json': data = b'{'
+            if member == 'results.json' and name == 'invalid_utf8': data = b'\xff'
+            if member == 'results.json' and name == 'hash_mismatch': data = b'{}'
+            (directory / member).write_bytes(data)
+        original = soc_exec.read_log
+        timeout = FinalizationError('FINALIZATION_UNCONFIRMED',
+                                    [{'phase': 'injected_timeout', 'synthetic': True}])
+        try:
+            if name == 'bounded_read_timeout':
+                def injected(path):
+                    if Path(path).name == 'observation.json': raise timeout
+                    return original(path)
+                soc_exec.read_log = injected
+            load_bundle(directory)
+        except BundleError as exc:
+            expected = {
+                'missing_observation': ('BUNDLE_READ_FAILED', 'observation.json', 'read'),
+                'directory_read': ('BUNDLE_READ_FAILED', 'observation.json', 'read'),
+                'invalid_json': ('BUNDLE_PARSE_FAILED', 'results.json', 'parse_json'),
+                'invalid_utf8': ('BUNDLE_PARSE_FAILED', 'results.json', 'parse_json'),
+                'bounded_read_timeout': ('BUNDLE_READ_TIMEOUT', 'observation.json', 'read')}[name]
+            d = exc.details
+            assert tuple(d[k] for k in ('code', 'member', 'operation')) == expected, d
+            assert exc.__cause__ is not None and d['cause']['repr'] == repr(exc.__cause__)
+            if name == 'missing_observation':
+                assert 'FileNotFoundError' in d['cause']['message'] and d['observations']
+                assert 'errno' not in d['cause']  # wrapper never recorded it
+            if name == 'directory_read':
+                assert 'FileNotFoundError' not in d['cause']['message']
+            if name == 'invalid_json': assert 'JSONDecodeError' in d['cause']['type'] and d['cause']['lineno'] == 1
+            if name == 'invalid_utf8': assert 'UnicodeDecodeError' in d['cause']['type']
+            if name == 'bounded_read_timeout': assert exc.__cause__ is timeout and d['observations'] == timeout.observations
+            rows.append({'name': name, 'status': 'PASS', 'diagnostic': d,
+                         'kind': 'synthetic timeout classification' if name == 'bounded_read_timeout' else 'real file read/parse'})
+        except RuntimeError as exc:
+            assert name == 'hash_mismatch' and str(exc) == 'EXECUTION_BUNDLE_HASH_MISMATCH', str(exc)
+            rows.append({'name': name, 'status': 'PASS', 'diagnostic': str(exc)})
+        else:
+            assert name == 'valid', 'INVALID_LOADER_FIXTURE_ACCEPTED: ' + name
+            rows.append({'name': name, 'status': 'PASS'})
+        finally:
+            soc_exec.read_log = original
+    return {'kind': 'real loader and disposable files; synthetic receipts; timeout classification injection',
+            'substeps': rows, 'counts': {'PASS': len(rows), 'FAIL': 0, 'NOT RUN': 0}}
 
 
 def control(name, work):
+    if name == 'bundle_loader_diagnostics': return bundle_control(work)
     row = {'kind': 'synthetic decision fixture; no HDL or native cleanup claim'}
     if name.startswith('finalization_'):
         row['kind'] = 'real file I/O' if name in ('finalization_timely', 'finalization_immediate_error') else 'controlled in-memory thread/ack timing; no filesystem attribution'
