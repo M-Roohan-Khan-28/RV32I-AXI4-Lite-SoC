@@ -9,7 +9,8 @@ from soc_exec import Session, run_owned, save_json, read_log
 NAMES = ['success_exit','intentional_nonzero','startup_failure','compiler_timeout',
          'root_exit_descendant','descendant_output','missing_marker','unexpected_fatal',
          'finalization_error','suppressed_inventory','aggregate_deadline',
-         'unconfirmed_completion_decision','stage_preflight','checker_preflight','aggregate_preflight']
+         'unconfirmed_completion_decision','short_descendant_completion',
+         'stage_preflight','checker_preflight','aggregate_preflight']
 
 
 def fixture(mode):
@@ -19,8 +20,10 @@ def fixture(mode):
     if mode == 'fatal': print('** Fatal: INTENTIONAL_ZERO_EXIT',flush=True);return 0
     if mode == 'sleep':
         print('FIXTURE_SLEEP',flush=True);time.sleep(20);return 0
-    if mode in ('tree','output'):
-        command=[sys.executable,'-B',__file__,'--fixture','sleep']
+    if mode == 'short_sleep':
+        print('SHORT_CHILD',flush=True);time.sleep(.6);return 0
+    if mode in ('tree','output','short_tree'):
+        command=[sys.executable,'-B',__file__,'--fixture','short_sleep' if mode=='short_tree' else 'sleep']
         child=subprocess.Popen(command,close_fds=False)
         print('OWNED_CHILD_PID='+str(child.pid),flush=True)
         time.sleep(.3)
@@ -64,6 +67,13 @@ def qualify(out, selected=None):
                     if name=='compiler_timeout': require(rec['error']=='COMMAND_DEADLINE','wrong timeout')
                     if name in ('root_exit_descendant','descendant_output'):
                         require(rec['error']=='ROOT_EXIT_WITH_ACTIVE_DESCENDANT' and len(rec['owned'])>=2,'descendant not retained')
+            elif name=='short_descendant_completion':
+                row['kind']='native root exit followed by natural descendant completion within unchanged bound'
+                rec=run_owned(command('short_tree'),work,work/'command.log',5)
+                row['receipt']=rec
+                require(rec['status']=='COMPLETE' and rec['exit_code']==0 and rec['process_complete'],'short descendant not completed')
+                require(len(rec['owned'])>=2 and all(x['wait']==0 for x in rec['owned']),'short descendant completion not retained')
+                require(not any(x['event']=='termination_requested' for x in rec['events']),'natural child was terminated')
             elif name in ('missing_marker','unexpected_fatal'):
                 row['kind']='native process plus log decision'
                 expected='MISSING_REQUIRED_MARKER' if name=='missing_marker' else 'UNEXPECTED_DIAGNOSTIC'

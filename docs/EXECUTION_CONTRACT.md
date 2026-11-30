@@ -37,10 +37,12 @@ No elevation, process-name killing or unrelated taskkill is used.
 Root and observed job-member process handles are retained. PID, creation
 FILETIME, zero-time wait results, exit-query API success/value, membership and
 job process count are recorded. Completion requires signalled retained handles
-and an empty job observation, within the relevant deadline. A process that
+and an empty job observation, within the relevant deadline. Root exit alone is
+neither success nor failure; membership snapshots and waits are not atomic.
+Observation continues until the original command deadline (never reset). A process that
 exits before a member handle can be opened is separately recorded after a job
-membership recheck. A root exit with remaining members is a failure and triggers
-owned cleanup. Termination success and job closure are recorded independently;
+membership recheck. A root exit with remaining members at the command deadline
+is a failure and triggers owned cleanup. Termination success and job closure are recorded independently;
 neither substitutes for signalled process handles. A timed-out command stays
 failed even when cleanup succeeds.
 
@@ -56,7 +58,8 @@ Microsoft API references: [Job Objects](https://learn.microsoft.com/en-us/window
 
 ## Fixed qualification inventory
 
-`qualify_soc_exec.py` declares 15 required cases before execution:
+`qualify_soc_exec.py` originally declared 15 required cases before execution.
+The corrected snapshot/exit handling adds one necessary native control, for 16:
 
 1. success_exit: actual native zero exit plus required output.
 2. intentional_nonzero: actual native exit 7.
@@ -74,6 +77,8 @@ Microsoft API references: [Job Objects](https://learn.microsoft.com/en-us/window
 13. stage_preflight: actual stage entry with absent simulator tools.
 14. checker_preflight: actual checker entry with absent simulator tools.
 15. aggregate_preflight: actual aggregate entry and all 24 suppressed variants.
+16. short_descendant_completion: root exits first, descendant naturally completes
+    within the unchanged five-second command bound; no termination request.
 
 Fixtures naturally end within 20 seconds even if owned cleanup cannot complete.
 The two descendant cases require retained root/member handles and actual cleanup

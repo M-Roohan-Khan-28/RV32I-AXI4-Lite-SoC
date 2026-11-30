@@ -115,6 +115,7 @@ def run_owned(argv, cwd, log_path, seconds, absolute_deadline=None):
          'started_at': start, 'deadline': deadline, 'status': 'FAIL', 'exit_code': None,
          'process_complete': False, 'events': [], 'owned': [], 'error': None}
     job = None; pi = None; members = {}; output = None; null = None; assigned = False
+    root_signalled = False
     def event(name, **data):
         r['events'].append({'event': name, 'at': time.monotonic(), **data})
     def observe():
@@ -147,6 +148,7 @@ def run_owned(argv, cwd, log_path, seconds, absolute_deadline=None):
                                  'exit_api_success': code_ok, 'exit_value': int(code.value),
                                  'at': time.monotonic()})
         r['owned'] = observations; r['job_active_observed'] = int(ids.count)
+        r['observation_at'] = time.monotonic()
         return ids.count == 0 and bool(observations) and all(x['wait'] == 0 for x in observations)
     try:
         if os.name != 'nt': raise RuntimeError('Windows Job Object execution required')
@@ -182,16 +184,22 @@ def run_owned(argv, cwd, log_path, seconds, absolute_deadline=None):
             complete = observe()
             if complete and time.monotonic() <= deadline:
                 r['process_complete'] = True; event('completion_confirmed'); break
-            if wait(pi.process, 0) == 0:
-                raise RuntimeError('ROOT_EXIT_WITH_ACTIVE_DESCENDANT')
+            if wait(pi.process, 0) == 0 and not root_signalled:
+                root_signalled = True
+                event('root_signalled_observed', job_count_from_prior_snapshot=r['job_active_observed'])
+            # Job membership and process waits are not an atomic snapshot. Root
+            # completion does not reset the original deadline or prove failure.
             time.sleep(min(.02, max(0, deadline - time.monotonic())))
-        if not r['process_complete']: raise RuntimeError('COMMAND_DEADLINE')
+        if not r['process_complete']:
+            raise RuntimeError('ROOT_EXIT_WITH_ACTIVE_DESCENDANT' if root_signalled else 'COMMAND_DEADLINE')
         code = W.DWORD(); checked(exit_code(pi.process, C.byref(code)), 'GetExitCodeProcess root')
         r['exit_code'] = int(code.value); r['status'] = 'COMPLETE'
     except Exception as exc:
         r['error'] = str(exc)
     finally:
         if pi and pi.process and not r['process_complete']:
+            r['before_cleanup'] = {'owned': r['owned'], 'job_count':r.get('job_active_observed'),
+                                   'at':r.get('observation_at')}
             event('cleanup_enter')
             ok = terminate_job(job, 124) if assigned else terminate_root(pi.process, 124)
             event('termination_requested', api_success=bool(ok), error=0 if ok else C.get_last_error())
