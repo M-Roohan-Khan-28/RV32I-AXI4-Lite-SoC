@@ -29,9 +29,11 @@ def fixture(mode):
     raise ValueError(mode)
 
 
-def qualify(out):
+def qualify(out, selected=None):
     out=Path(out)
-    report={'status':'FAIL','inventory':NAMES,'cases':[{'name':n,'status':'NOT RUN'} for n in NAMES],
+    names = NAMES if selected is None else [selected]
+    if any(n not in NAMES for n in names): raise ValueError('Unknown qualification name')
+    report={'status':'FAIL','inventory':names,'complete_inventory':selected is None,'cases':[{'name':n,'status':'NOT RUN'} for n in names],
             'started_at':time.monotonic(),'error':None}
     def require(ok, reason):
         if not ok: raise RuntimeError(reason)

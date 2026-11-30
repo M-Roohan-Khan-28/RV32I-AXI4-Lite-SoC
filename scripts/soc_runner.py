@@ -148,6 +148,7 @@ def main():
     parser.add_argument('mode',choices=BUDGETS)
     parser.add_argument('--output-dir',type=Path,required=True)
     parser.add_argument('--worker',action='store_true')
+    parser.add_argument('--qualification-case', choices=__import__('qualify_soc_exec').NAMES)
     parser.add_argument('--top',default='unit_test');parser.add_argument('--log-name',default='')
     parser.add_argument('--source',action='append');parser.add_argument('--sim-arg',action='append',default=[])
     parser.add_argument('--full-sv',action='store_true');parser.add_argument('--skip-compile',action='store_true')
@@ -157,7 +158,7 @@ def main():
         return launch(args.mode,args.output_dir,extra)
     if args.mode=='qualification':
         from qualify_soc_exec import qualify
-        return qualify(args.output_dir)
+        return qualify(args.output_dir, args.qualification_case)
     if args.mode=='checker':
         from run_checker_response_order import main as checker
         return checker(['--output-dir',str(args.output_dir),'--existing-output']+unknown)

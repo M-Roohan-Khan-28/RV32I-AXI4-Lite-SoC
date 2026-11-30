@@ -34,7 +34,7 @@ def blob_hash(data):
 def executable(name):
     directory = os.environ.get("MODELSIM_BIN")
     for candidate in ([str(pathlib.Path(directory) / (name + ".exe")),
-                       str(pathlib.Path(directory) / name)] if directory else []) + [name, name + ".exe"]:
+                       str(pathlib.Path(directory) / name)] if directory else [name, name + ".exe"]):
         found = shutil.which(candidate)
         if found:
             return found
