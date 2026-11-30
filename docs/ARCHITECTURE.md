@@ -40,3 +40,49 @@ All ordinary instructions retire when reset is released and no fault is present.
 The SRAM reads at the rising edge when en is high and presents registered data after that edge. Writes are byte-enabled at the same edge and use read-first semantics if the port reads and writes the same word. When en is low, rdata holds. The slave issues a legal read, waits one capture cycle, then presents RDATA/RVALID. A write updates SRAM at the write-issue edge and creates BVALID after that edge. Read data and response registers remain independent of later SRAM activity.
 
 Both read and write channels have bounded buffering. A complete write has SRAM-port priority over a queued read. After write issue, BVALID prevents another write from occupying the port until response acceptance; the queued read can proceed. No speculative accesses or duplicate SRAM operations occur while B/R responses are stalled.
+
+## Advanced verification observation contract (preparation only)
+
+Inspected source: `dd574d8fa19810db110844d8f79b3862a7a93190`. This section
+specifies a proposed verification interface; it adds no RTL or executed result.
+
+The core has no `req_ready` input. The connected master exports acceptance as
+`req_valid && req_ready` at a rising edge, while `response_valid` identifies the
+later CPU completion cycle. A passive adapter must observe both component port
+bundles. It must not assume that a one-cycle CPU pulse or request acceptance
+means retirement. Ordinary retirement and fault suppression are observed through
+the existing `debug_*` outputs, sampled before sequential updates. Stimulus is
+driven away from the sampling edge and post-edge checks wait for updates to settle.
+
+Maintain separate state for architectural retirement, accepted CPU requests,
+AW acceptance, W acceptance, AR acceptance, B/R responses and SRAM commits.
+An accepted CPU request retains its transaction identity until completion, fault
+or reset cancellation. AW and W are independent; response eligibility is checked
+when VALID is asserted even if READY is low, against earlier-edge state. No
+slave/master internal state, decoder output, ALU result or memory array may
+calculate an expected value. Observed component port values may be compared
+against a model; they are not the model's source of expected arithmetic or data.
+
+The existing `cpu_reference` independently decodes the observed retired
+instruction, but its reset PC, memory base and depth are fixed to the default
+map. A new reference must additionally own the instruction image indexed by its
+own expected PC, check the observed instruction against that image, and model
+illegal encodings/fault expectations separately. Reusing only the observed
+instruction could miss a fetch-data corruption. These are verification gaps to
+address, not demonstrated production RTL defects.
+
+Reset is synchronous active-low for core/AXI state; combinational enables may
+respond to reset level before an edge. SRAM state is retained and its access
+is gated by `reset_n`. Reset can cancel a response after its write committed.
+Therefore the bus/memory model must retain already-observed legal write effects
+across reset, while clearing pending channel/CPU obligations. An independent
+retirement-only store model cannot by itself prove that case. Observe the SRAM
+component's public access ports and compare address/data/strobes with predicted
+requests; never read its array to calculate expected memory. Direct array reads
+in existing tests are actual-value observations only.
+
+Default and non-power-of-two configurations remain as documented above.
+Proposed configuration checks include depths 1, 3 and 1024, relocated aligned
+instruction/data bases and valid region boundaries. They remain UNVERIFIED.
+No pipeline, refill, cache, interconnect, peripheral or coherence behavior is
+introduced by this verification plan.

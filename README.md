@@ -1,5 +1,14 @@
 # RV32I-Subset SoC with AXI4-Lite SRAM
 
+> **30 November 2026 advanced milestone: BLOCKED before execution.** Source and
+> runner inspection is complete, but no suitable independently qualified path
+> currently establishes bounded owned-process completion for this milestone.
+> No new UVM/SVA, portable, fault, coverage or waveform result is claimed.
+> Historical results below remain historical. See the
+> [requirements and execution gate](docs/VERIFICATION_PLAN.md#advanced-deterministic-milestone-preparation-30-november-2026)
+> and [current status](docs/RESULTS.md#advanced-milestone-preflight-30-november-2026).
+> The ALU recovery campaign and its consumed retry exception are unchanged.
+
 **SystemVerilog · 31-instruction RV32I subset · RTL and verification**
 
 A non-pipelined 32-bit processor implementing a 31-instruction RV32I subset, integrated with an AXI4-Lite data path and SRAM. The repository includes unit tests, instruction-reference checks, and SoC integration tests. The introductory integration program adds 10 and 20, stores 30 through AXI4-Lite, and reads it back into a CPU register.
@@ -86,7 +95,8 @@ Instruction memory pre-fills NOPs and loads `INIT_FILE` with `$readmemh`. Data w
 Tested locally with **ModelSim Intel FPGA Starter Edition 2020.1**. Run commands from `riscv_axi_soc` unless stated otherwise. Put the simulator executables on PATH, or set `MODELSIM_BIN` for the PowerShell launcher.
 
 ```powershell
-# Entire portable regression: 21 runs, including three random seeds.
+# Existing portable inventory: 24 functional runs plus separate 1-legal/8-negative checker qualification.
+# New execution remains blocked by the advanced milestone gate described above.
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_regression.ps1
 
 # One test, compiling the complete ordered source list.

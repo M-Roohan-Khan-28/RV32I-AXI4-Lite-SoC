@@ -1,6 +1,11 @@
 # Test plan and reproduction
 
-Run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_regression.ps1` from the project root. The launcher compiles `scripts/filelist.f` once and runs the suite below. It fails on a nonzero simulator exit, missing PASS, or an Error/Fatal/FAIL marker. Each long-running test has a simulation-time watchdog; unit vector tests terminate after finite checks. Log files are written under `logs/`.
+> The 30 November 2026 advanced milestone is **BLOCKED before execution** by
+> the [execution prerequisite](VERIFICATION_PLAN.md#execution-prerequisite-and-dependency-audit).
+> Commands below describe the existing standalone suite; they were not rerun
+> for this milestone. A new advanced aggregate command has not been validated.
+
+Run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_regression.ps1` from the project root. The launcher compiles `scripts/filelist.f` once and runs the suite below. It fails on a nonzero simulator exit, missing PASS, or an Error/Fatal/FAIL marker. Each long-running test has a simulation-time watchdog; unit vector tests terminate after finite checks. For the current PowerShell runner, logs are written under a fresh `-OutputDir` (or its generated temporary directory); historical `logs/` are not overwritten.
 
 | Order | Top / variant | Test content |
 |---|---|---|
@@ -21,6 +26,8 @@ Run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_regression.
 | 15–17 | cpu_isa_test PROGRAM overrides | arithmetic.hex, branch.hex, load_store.hex separately |
 | 18–19 | axi_master_test AD/WD overrides | AW first and simultaneous AW/W |
 | 20–21 | tb_top seed overrides | Additional seeds 17 and 2026 |
+| 22–24 | varying_latency_core_test SEED overrides | Transaction-varying channel delays; seeds 1, 17 and 2026 |
+| Separate required gate | checker_response_order_test | One legal case and eight individually expected-negative detections |
 
 The regression explicitly uses seeds 1, 17 and 2026. The generator first writes all 1024 SRAM words, then exercises all strobe masks and repeated/RAW accesses, then generates 256 write/read pairs. Each seed performs 1586 checked transactions (1312 writes, 274 reads). Random data/strobes, address selection, address/data launch skew and response backpressure vary. FULL_SV uses constrained randomization; portable mode uses `$urandom`/`$urandom_range`.
 
@@ -38,10 +45,10 @@ The regression explicitly uses seeds 1, 17 and 2026. The generator first writes 
 
 ## Waveforms and debug
 
-The portable regression emits `logs/integration.vcd`. It includes clock/reset, PC/instruction, writeback, the five internal AXI channels, master state and SRAM port signals. `+WAVES` can also be passed to `tb_top` for `logs/axi_oop.vcd`. ModelSim's own `vsim.wlf` is a disposable build output. Open the VCD using a waveform viewer or rerun a test interactively in the simulator.
+The current PowerShell regression emits `<OutputDir>/integration.vcd`; the older `logs/integration.vcd` remains historical evidence. It includes clock/reset, PC/instruction, writeback, the five internal AXI channels, master state and SRAM port signals. `+WAVES` can also be passed to `tb_top` for `logs/axi_oop.vcd`. ModelSim's own `vsim.wlf` is a disposable build output. Open the VCD using a waveform viewer or rerun a test interactively in the simulator.
 
 Integration enables `DEBUG=1` for readable console traces. Other tests use compact summaries. Per-test PASS is conditional on comparisons, not just reaching `$finish`.
 
 ## Full simulator mode
 
-Questa: `vsim -c -do "set TOP tb_top; do scripts/run_questa.do"`; repeat with `cpu_isa_test` for instruction/branch coverage. UCDB files are saved on exit. Xcelium: `bash scripts/run_xrun.sh` runs the 14 base tops with coverage enabled. Windows `run_regression.ps1 -FullSV` runs the 21 variants using the licensed simulator available on PATH. These licensed runtime paths are supplied but cannot be executed with the installed Starter license.
+Questa: `vsim -c -do "set TOP tb_top; do scripts/run_questa.do"`; repeat with `cpu_isa_test` for instruction/branch coverage. UCDB files are saved on exit. Xcelium: `bash scripts/run_xrun.sh` runs the 14 base tops with coverage enabled. Windows `run_regression.ps1 -FullSV` runs the 24 functional variants and the separate checker qualification using the licensed simulator available on PATH. These licensed runtime paths are supplied but cannot be executed with the installed Starter license.
