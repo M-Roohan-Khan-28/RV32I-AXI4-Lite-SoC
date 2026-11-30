@@ -1,0 +1,15 @@
+Reading pref.tcl
+
+# 2020.1
+
+# vsim -c -onfinish exit sram_test -do "D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\scripts\batch.do" 
+# Start time: 15:33:36 on Nov 30,2026
+# Loading sv_std.std
+# Loading work.sram_test
+# Loading work.sram
+# do {D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\scripts\batch.do}
+# PASS SRAM checks=20 all 16 WSTRB patterns, boundaries, reset retention
+# ** Note: $finish    : D:/rk-soc-261130-9d6c42/repair-261130-a41e07/detached-03/tb/tests/sram_test.sv(33)
+#    Time: 1140 ns  Iteration: 1  Instance: /sram_test
+# End time: 15:33:37 on Nov 30,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0

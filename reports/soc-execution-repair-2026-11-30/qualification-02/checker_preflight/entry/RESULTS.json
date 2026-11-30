@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "kind": "monitor_negative_control_qualification",
+  "repository": "RV32I-AXI4-Lite-SoC",
+  "reviewed_baseline": "f39edbe0d23e28dafced897a7792bfd5be140b0a",
+  "started_utc": "2026-11-30T10:29:43.150218+00:00",
+  "baseline_probe": false,
+  "seed": null,
+  "seed_note": "Directed cases; no pseudorandom stimulus",
+  "commands": [
+    {
+      "label": "git-head",
+      "status": "FAIL",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\repo",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\qualification-02\\checker_preflight\\entry",
+      "log": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\qualification-02\\checker_preflight\\entry\\git-head.log",
+      "started_at": 3371263.6270024,
+      "deadline": 3371278.6270024,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3371263.6519259,
+          "pid": 7760,
+          "creation_filetime": 134405081831625667,
+          "handle": 496
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3371263.6519935
+        },
+        {
+          "event": "resumed",
+          "at": 3371263.6520037
+        },
+        {
+          "event": "member_retained",
+          "at": 3371263.6727679,
+          "pid": 4812,
+          "creation_filetime": 134405081831812492,
+          "handle": 504
+        },
+        {
+          "event": "member_retained",
+          "at": 3371263.7369215,
+          "pid": 40996,
+          "creation_filetime": 134405081832423988,
+          "handle": 520
+        },
+        {
+          "event": "cleanup_enter",
+          "at": 3371263.7792756
+        },
+        {
+          "event": "termination_requested",
+          "at": 3371263.7793019,
+          "api_success": true,
+          "error": 0
+        },
+        {
+          "event": "cleanup_completion_confirmed",
+          "at": 3371263.7999608
+        },
+        {
+          "event": "job_closed",
+          "at": 3371263.800014,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 7760,
+          "creation_filetime": 134405081831625667,
+          "handle": 496,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371263.7998965
+        },
+        {
+          "pid": 4812,
+          "creation_filetime": 134405081831812492,
+          "handle": 504,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371263.7999095
+        },
+        {
+          "pid": 40996,
+          "creation_filetime": 134405081832423988,
+          "handle": 520,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371263.7999193
+        }
+      ],
+      "error": "ROOT_EXIT_WITH_ACTIVE_DESCENDANT",
+      "job_active_observed": 0,
+      "finished_at": 3371263.8081436,
+      "unresolved_owned": []
+    }
+  ],
+  "cases": [],
+  "overall": "FAIL",
+  "error": "ROOT_EXIT_WITH_ACTIVE_DESCENDANT",
+  "finished_utc": "2026-11-30T10:29:43.331659+00:00",
+  "suppressed_cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ]
+}
