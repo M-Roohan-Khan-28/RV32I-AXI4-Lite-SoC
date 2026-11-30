@@ -107,3 +107,41 @@ case plus eight individually expected negative detections. The project wrapper
 exited 0. Raw logs and JSON retain actual simulator and source revisions.
 The qualification detections are not counted as additional SoC functional
 runs or complete protocol coverage.
+
+## Advanced milestone preflight: 30 November 2026
+
+**BLOCKED: execution prerequisite not established.** Inspected SoC main is
+`dd574d8fa19810db110844d8f79b3862a7a93190`; companion AMBA main is
+`b91fbc60d3a37d89a071aa0fe9d0199f1a08a51c`. See the
+[requirements/dependency audit](VERIFICATION_PLAN.md#advanced-deterministic-milestone-preparation-30-november-2026)
+and [source hashes/status](../reports/rv32i-execution-preflight-2026-11-30/STATUS.json).
+
+| New milestone item | Actual status | Actual execution / exit |
+| --- | --- | --- |
+| Source contract, existing tests and runner dependency inspection | Completed static inspection | No HDL result implied |
+| Bounded owned-process execution prerequisite | BLOCKED | No qualification invocation; exit NOT RUN |
+| New UVM environment, scoreboards and SVA controls | UNVERIFIED / not implemented | NOT RUN |
+| Existing portable suite in this milestone | NOT RUN | No simulator/wrapper/aggregate exit |
+| New legal/negative/fault tests and clean detached regression | NOT RUN | No invocation or exit |
+| New waveform captures/figures | NOT RUN | None generated |
+| Functional coverage / constrained randomization | NOT RUN | No feature/licence probe executed here |
+| Original advanced ALU/APB environments | NOT RUN | Preserved separate licence-blocked work |
+
+The installed Questa/ModelSim executables and UVM source files were inspected
+as file bytes only. No current simulator version command, compile, elaboration,
+optimizer, simulation or coverage command was invoked. Prior capability evidence
+and historical simulator version strings are not relabelled as current execution.
+No full aggregate reproduction command is offered for this unimplemented,
+unvalidated milestone. Historical commands and results above are preserved.
+
+The separate ALU unchanged-source reassessment remains terminal BLOCKED at
+15 PASS / 1 FAIL / 10 NOT RUN, with B-D NOT RUN and its retry exception consumed.
+No root cause or correction is claimed. The next action is to establish an
+independently qualified execution path satisfying the recorded prerequisite,
+not to repeat ALU controls or begin an OS investigation within this task.
+
+The source-byte audit records all 72 materialized execution inputs with separate
+Git-blob and working-copy SHA-256 values. The inherited checkout setting converted
+LF to CRLF; all inputs match after LF normalization, but their raw hashes are not
+called identical. No newline difference is attributed to simulation behavior.
+No production file was edited; future execution needs an explicit byte policy.
