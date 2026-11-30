@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "kind": "monitor_negative_control_qualification",
+  "repository": "RV32I-AXI4-Lite-SoC",
+  "reviewed_baseline": "f39edbe0d23e28dafced897a7792bfd5be140b0a",
+  "started_utc": "2026-11-30T11:27:25.995360+00:00",
+  "baseline_probe": false,
+  "seed": null,
+  "seed_note": "Directed cases; no pseudorandom stimulus",
+  "commands": [
+    {
+      "label": "git-head",
+      "status": "PASS",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "D:\\rk-soc-261130-9d6c42\\acceptance-261130-d92f6a\\soc-locked",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\acceptance-261130-d92f6a\\qualification-01\\checker_preflight\\entry",
+      "log": "D:\\rk-soc-261130-9d6c42\\acceptance-261130-d92f6a\\qualification-01\\checker_preflight\\entry\\git-head.log",
+      "started_at": 3374726.4720788,
+      "deadline": 3374741.4720788,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3374726.485947,
+          "pid": 31936,
+          "creation_filetime": 134405116460035794,
+          "handle": 288
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3374726.4859889
+        },
+        {
+          "event": "resumed",
+          "at": 3374726.4859969
+        },
+        {
+          "event": "member_retained",
+          "at": 3374726.5063032,
+          "pid": 11088,
+          "creation_filetime": 134405116460118200,
+          "handle": 308
+        },
+        {
+          "event": "member_retained",
+          "at": 3374726.5268356,
+          "pid": 46372,
+          "creation_filetime": 134405116460307655,
+          "handle": 364
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3374726.5475927
+        },
+        {
+          "event": "job_closed",
+          "at": 3374726.5476737,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 31936,
+          "creation_filetime": 134405116460035794,
+          "handle": 288,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3374726.547497
+        },
+        {
+          "pid": 11088,
+          "creation_filetime": 134405116460118200,
+          "handle": 308,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3374726.5475397
+        },
+        {
+          "pid": 46372,
+          "creation_filetime": 134405116460307655,
+          "handle": 364,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3374726.5475687
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3374726.5475757,
+      "finished_at": 3374726.5555306,
+      "unresolved_owned": [],
+      "log_sha256": "b78c77e209af79a703c961b20ca2bb85c939363736c408a67a85a4b5d0c9bc68"
+    },
+    {
+      "label": "git-status",
+      "status": "PASS",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "D:\\rk-soc-261130-9d6c42\\acceptance-261130-d92f6a\\soc-locked",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\acceptance-261130-d92f6a\\qualification-01\\checker_preflight\\entry",
+      "log": "D:\\rk-soc-261130-9d6c42\\acceptance-261130-d92f6a\\qualification-01\\checker_preflight\\entry\\git-status.log",
+      "started_at": 3374726.5615506,
+      "deadline": 3374741.5615506,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3374726.5719654,
+          "pid": 26768,
+          "creation_filetime": 134405116460901976,
+          "handle": 288
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3374726.5720332
+        },
+        {
+          "event": "resumed",
+          "at": 3374726.5720436
+        },
+        {
+          "event": "member_retained",
+          "at": 3374726.5927055,
+          "pid": 42476,
+          "creation_filetime": 134405116460974659,
+          "handle": 376
+        },
+        {
+          "event": "member_retained",
+          "at": 3374726.6130091,
+          "pid": 42304,
+          "creation_filetime": 134405116461175779,
+          "handle": 368
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3374726.6332547
+        },
+        {
+          "event": "job_closed",
+          "at": 3374726.6332893,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 26768,
+          "creation_filetime": 134405116460901976,
+          "handle": 288,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3374726.6332201
+        },
+        {
+          "pid": 42476,
+          "creation_filetime": 134405116460974659,
+          "handle": 376,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3374726.633232
+        },
+        {
+          "pid": 42304,
+          "creation_filetime": 134405116461175779,
+          "handle": 368,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3374726.6332421
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3374726.6332456,
+      "finished_at": 3374726.6379512,
+      "unresolved_owned": [],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "cases": [],
+  "overall": "FAIL",
+  "observed_head": "91c33f81f0f8817886a7618e25b2260efb01e540",
+  "worktree_status": "",
+  "input_files": [
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\acceptance-261130-d92f6a\\soc-locked\\tb\\axi_protocol_checker.sv",
+      "sha256": "ee3b33c9c4d0e345b0b9b4b0e8466e156318885935e76861c90ce71e74141d58",
+      "raw_git_blob": "40e587676a903057d6930dcf1f6daf770c70ba70",
+      "lf_normalized_git_blob": "40e587676a903057d6930dcf1f6daf770c70ba70"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\acceptance-261130-d92f6a\\soc-locked\\tb\\axi_lite_if.sv",
+      "sha256": "7e8d906167077405525085b29e4f7fdd8aee5b18007102b1d982fb65dec43466",
+      "raw_git_blob": "d1b92342e05c972a14d1a3fde095e3e52a8c84a3",
+      "lf_normalized_git_blob": "d1b92342e05c972a14d1a3fde095e3e52a8c84a3"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\acceptance-261130-d92f6a\\soc-locked\\tb\\checker_response_order_test.sv",
+      "sha256": "d6b0c83b758cee4d564d07a627f279e533f59f511da2ca36de9d1c7f59be50ca",
+      "raw_git_blob": "6b3d82afe0b1aea41b68d7dbf7b771ae46c9d8a5",
+      "lf_normalized_git_blob": "6b3d82afe0b1aea41b68d7dbf7b771ae46c9d8a5"
+    }
+  ],
+  "error": "Missing required executable: vlib",
+  "finished_utc": "2026-11-30T11:27:26.166699+00:00",
+  "case_inventory": [
+    {
+      "case": 0,
+      "name": "legal_aw_first_w_first_together_and_read_backpressure",
+      "status": "NOT RUN"
+    },
+    {
+      "case": 1,
+      "name": "b_without_aw_or_w_held",
+      "status": "NOT RUN"
+    },
+    {
+      "case": 2,
+      "name": "b_after_only_aw_held",
+      "status": "NOT RUN"
+    },
+    {
+      "case": 3,
+      "name": "b_after_only_w_held",
+      "status": "NOT RUN"
+    },
+    {
+      "case": 4,
+      "name": "r_without_ar_held",
+      "status": "NOT RUN"
+    },
+    {
+      "case": 5,
+      "name": "same_edge_aw_w_b",
+      "status": "NOT RUN"
+    },
+    {
+      "case": 6,
+      "name": "same_edge_ar_r",
+      "status": "NOT RUN"
+    },
+    {
+      "case": 7,
+      "name": "older_aw_same_edge_w_b",
+      "status": "NOT RUN"
+    },
+    {
+      "case": 8,
+      "name": "older_w_same_edge_aw_b",
+      "status": "NOT RUN"
+    }
+  ],
+  "suppressed_cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "failed_cases": []
+}

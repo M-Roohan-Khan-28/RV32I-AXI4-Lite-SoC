@@ -56,7 +56,7 @@ Microsoft API references: [Job Objects](https://learn.microsoft.com/en-us/window
 [CreateProcessW](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessw),
 [QueryInformationJobObject](https://learn.microsoft.com/en-us/windows/win32/api/jobapi2/nf-jobapi2-queryinformationjobobject).
 
-## Fixed qualification inventory
+## Historical execution-repair inventory
 
 `qualify_soc_exec.py` originally declared 15 required cases before execution.
 The corrected snapshot/exit handling adds one necessary native control, for 16:
@@ -119,3 +119,21 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/run_regression.p
 
 Coverage, constrained randomization and original advanced ALU/APB remain NOT RUN.
 Runner qualification alone is not HDL, UVM, SVA or physical implementation proof.
+
+## Current acceptance inventory and blocked gate
+
+The authoritative current inventory is
+[`scripts/qualification_inventory.json`](../scripts/qualification_inventory.json):
+31 named cases, retaining the 16 above and adding 15 acceptance/finalization
+controls. Use the observed enclosing-exit command in
+[EXECUTION_ACCEPTANCE.md](EXECUTION_ACCEPTANCE.md); worker/controller candidate
+JSON alone is insufficient for downstream qualification. Expected counts are
+derived from that inventory. The historical direct command above does not
+produce the independently observed bundle now required by AMBA.
+
+The [new evidence](../reports/execution-acceptance-2026-11-30/SUMMARY.md)
+records 31/31 passing at its exact candidate, but the separate actual AMBA
+prerequisite-rejection diagnostic control failed. Stage 2 is blocked. No
+FINALIZATION_ONLY integration or new simulator run was attempted; no advanced
+SoC completion is claimed. Correct the specific missing-record diagnostic before
+proceeding under a new correction, preserving this failure.
