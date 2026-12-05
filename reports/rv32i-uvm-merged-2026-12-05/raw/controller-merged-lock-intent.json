@@ -1,0 +1,29 @@
+﻿{
+    "amba":  "c37e96562aaaa6a0a3ee846add49057ff863065d",
+    "command":  [
+                    "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+                    "-B",
+                    "C:\\rk-soc-261205-f9ff5b\\helpers\\run_bounded_command.py",
+                    "--soc",
+                    "C:\\rk-soc-261205-f9ff5b\\merged-soc",
+                    "--cwd",
+                    "C:\\rk-soc-261205-f9ff5b\\amba",
+                    "--output",
+                    "C:\\rk-soc-261205-f9ff5b\\controller-merged-lock-outer",
+                    "--seconds",
+                    "180",
+                    "--",
+                    "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+                    "-B",
+                    "C:\\rk-soc-261205-f9ff5b\\amba\\scripts\\qualify_rv32_controller.py",
+                    "--soc-root",
+                    "C:\\rk-soc-261205-f9ff5b\\merged-soc",
+                    "--qualification-dir",
+                    "C:\\rk-soc-261205-f9ff5b\\executor-merged",
+                    "--output",
+                    "C:\\rk-soc-261205-f9ff5b\\controller-merged-lock"
+                ],
+    "reason":  "Validate changed source lock/preflight on exact revision",
+    "bound":  180,
+    "soc":  "5fa85d0db3ec959defdf602d9c614fd145dfcb14"
+}

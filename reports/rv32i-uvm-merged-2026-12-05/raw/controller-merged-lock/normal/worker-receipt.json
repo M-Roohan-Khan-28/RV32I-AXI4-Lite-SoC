@@ -1,0 +1,79 @@
+{
+  "argv": [
+    "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "-B",
+    "C:\\rk-soc-261205-f9ff5b\\amba\\scripts\\controller_fixture_worker.py",
+    "--mode",
+    "normal",
+    "--output",
+    "C:\\rk-soc-261205-f9ff5b\\controller-merged-lock\\normal"
+  ],
+  "cwd": "C:\\rk-soc-261205-f9ff5b\\amba",
+  "log": "C:\\rk-soc-261205-f9ff5b\\controller-merged-lock\\normal\\worker.log",
+  "started_at": 33363.4096351,
+  "deadline": 41148.4096351,
+  "status": "COMPLETE",
+  "exit_code": 0,
+  "process_complete": true,
+  "events": [
+    {
+      "event": "created_suspended",
+      "at": 33363.4256252,
+      "pid": 24424,
+      "creation_filetime": 134409403071482364,
+      "handle": 280
+    },
+    {
+      "event": "contained_before_resume",
+      "at": 33363.4256746
+    },
+    {
+      "event": "resumed",
+      "at": 33363.4256841
+    },
+    {
+      "event": "member_retained",
+      "at": 33363.4460132,
+      "pid": 11240,
+      "creation_filetime": 134409403071693904,
+      "handle": 556
+    },
+    {
+      "event": "completion_confirmed",
+      "at": 33363.7543838
+    },
+    {
+      "event": "job_closed",
+      "at": 33363.7544458,
+      "api_success": true,
+      "error": 0
+    }
+  ],
+  "owned": [
+    {
+      "pid": 24424,
+      "creation_filetime": 134409403071482364,
+      "handle": 280,
+      "wait": 0,
+      "wait_error": 0,
+      "exit_api_success": true,
+      "exit_value": 0,
+      "at": 33363.7542364
+    },
+    {
+      "pid": 11240,
+      "creation_filetime": 134409403071693904,
+      "handle": 556,
+      "wait": 0,
+      "wait_error": 0,
+      "exit_api_success": true,
+      "exit_value": 0,
+      "at": 33363.7543622
+    }
+  ],
+  "error": null,
+  "job_active_observed": 0,
+  "observation_at": 33363.7543708,
+  "finished_at": 33363.7552485,
+  "unresolved_owned": []
+}

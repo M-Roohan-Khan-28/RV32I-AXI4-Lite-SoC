@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "origin": "simulator",
+  "source_filename": "isa_w_first.vcd",
+  "source_sha256": "8f6ff33e57e48d6c42e1786800415003b404a405347f12ae7f1adf3dd6c38028",
+  "timescale": "1ps",
+  "start_tick": 2250000,
+  "end_tick": 2430000,
+  "source_final_tick": 3510000,
+  "signals": [
+    {
+      "name": "rv32_soc_uvm.clk",
+      "code": "!",
+      "width": 1,
+      "kind": "reg",
+      "bit_range": ""
+    },
+    {
+      "name": "rv32_soc_uvm.v.reset_n",
+      "code": "\"",
+      "width": 1,
+      "kind": "reg",
+      "bit_range": ""
+    },
+    {
+      "name": "rv32_soc_uvm.req",
+      "code": "%",
+      "width": 1,
+      "kind": "reg",
+      "bit_range": ""
+    },
+    {
+      "name": "rv32_soc_uvm.ready",
+      "code": "'",
+      "width": 1,
+      "kind": "reg",
+      "bit_range": ""
+    },
+    {
+      "name": "rv32_soc_uvm.done",
+      "code": "(",
+      "width": 1,
+      "kind": "reg",
+      "bit_range": ""
+    },
+    {
+      "name": "rv32_soc_uvm.m.awvalid",
+      "code": ":",
+      "width": 1,
+      "kind": "reg",
+      "bit_range": ""
+    },
+    {
+      "name": "rv32_soc_uvm.m.awready",
+      "code": ";",
+      "width": 1,
+      "kind": "reg",
+      "bit_range": ""
+    },
+    {
+      "name": "rv32_soc_uvm.m.awaddr",
+      "code": "1",
+      "width": 32,
+      "kind": "reg",
+      "bit_range": "[31:0]"
+    },
+    {
+      "name": "rv32_soc_uvm.m.wvalid",
+      "code": "<",
+      "width": 1,
+      "kind": "reg",
+      "bit_range": ""
+    },
+    {
+      "name": "rv32_soc_uvm.m.wready",
+      "code": "=",
+      "width": 1,
+      "kind": "reg",
+      "bit_range": ""
+    },
+    {
+      "name": "rv32_soc_uvm.m.wdata",
+      "code": "2",
+      "width": 32,
+      "kind": "reg",
+      "bit_range": "[31:0]"
+    },
+    {
+      "name": "rv32_soc_uvm.s.bvalid",
+      "code": "S",
+      "width": 1,
+      "kind": "reg",
+      "bit_range": ""
+    },
+    {
+      "name": "rv32_soc_uvm.s.bready",
+      "code": "T",
+      "width": 1,
+      "kind": "reg",
+      "bit_range": ""
+    }
+  ],
+  "same_tick_collapses": 295,
+  "functional_result": "NOT_ASSESSED_BY_RENDERER",
+  "source_revision": "f41d9daf1d7e7260113c3709c7c83ebcdc77102a",
+  "dut_revision": "5fa85d0db3ec959defdf602d9c614fd145dfcb14",
+  "capture_path": "../inventory-merged/isa_w_first.vcd",
+  "source_representation": "Original simulator bytes; committed with scoped -text, no conversion",
+  "captured_sha256": "8f6ff33e57e48d6c42e1786800415003b404a405347f12ae7f1adf3dd6c38028",
+  "committed_sha256_expected": "8f6ff33e57e48d6c42e1786800415003b404a405347f12ae7f1adf3dd6c38028",
+  "crlf_count": 4770,
+  "lf_count": 4770,
+  "measured_event": {
+    "aw_accept_tick": 2345000,
+    "w_accept_tick": 2275000
+  }
+}

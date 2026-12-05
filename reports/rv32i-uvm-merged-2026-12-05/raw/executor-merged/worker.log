@@ -1,0 +1,37 @@
+QUALIFICATION_CASE_PASS success_exit
+QUALIFICATION_CASE_PASS intentional_nonzero
+QUALIFICATION_CASE_PASS startup_failure
+QUALIFICATION_CASE_PASS compiler_timeout
+QUALIFICATION_CASE_PASS root_exit_descendant
+QUALIFICATION_CASE_PASS descendant_output
+QUALIFICATION_CASE_PASS missing_marker
+QUALIFICATION_CASE_PASS unexpected_fatal
+FINALIZATION_OBSERVATION {"path": "C:\\rk-soc-261205-f9ff5b\\executor-merged\\finalization_error", "events": [{"phase": "caller_start", "at": 33315.6093719, "deadline": 33320.6093704}, {"phase": "operation_start", "at": 33315.6095284}, {"phase": "open_start", "at": 33315.6095301}, {"phase": "wait_enter", "at": 33315.6095764}, {"phase": "operation_completed", "at": 33315.6098038, "error": "PermissionError(13, 'Permission denied')"}, {"phase": "ack_emission_enter", "at": 33315.6098053}, {"phase": "ack_emission_return", "at": 33315.6098119}, {"phase": "ack_received", "at": 33315.6098861, "received": true, "thread_alive": false}, {"phase": "caller_decision", "at": 33315.6098895, "accepted": false}], "dropped": 0}
+QUALIFICATION_CASE_PASS finalization_error
+QUALIFICATION_CASE_PASS suppressed_inventory
+QUALIFICATION_CASE_PASS aggregate_deadline
+QUALIFICATION_CASE_PASS unconfirmed_completion_decision
+QUALIFICATION_CASE_PASS short_descendant_completion
+QUALIFICATION_CASE_PASS stage_preflight
+QUALIFICATION_CASE_PASS checker_preflight
+QUALIFICATION_CASE_PASS aggregate_preflight
+FINALIZATION_OBSERVATION {"path": "C:\\rk-soc-261205-f9ff5b\\executor-merged\\finalization_timely\\timely.json", "events": [{"phase": "caller_start", "at": 33319.594696, "deadline": 33324.5946945}, {"phase": "operation_start", "at": 33319.5948971}, {"phase": "open_start", "at": 33319.594899}, {"phase": "wait_enter", "at": 33319.5949433}, {"phase": "open_complete", "at": 33319.5961478}, {"phase": "write_complete", "at": 33319.5961507}, {"phase": "flush_complete", "at": 33319.5962377}, {"phase": "fsync_complete", "at": 33319.5973124}, {"phase": "close_complete", "at": 33319.5974231}, {"phase": "operation_completed", "at": 33319.5974319, "error": null}, {"phase": "ack_emission_enter", "at": 33319.5974388}, {"phase": "ack_emission_return", "at": 33319.5974515}, {"phase": "ack_received", "at": 33319.5975725, "received": true, "thread_alive": false}, {"phase": "caller_decision", "at": 33319.5975772, "accepted": true}], "dropped": 0}
+QUALIFICATION_CASE_PASS finalization_timely
+FINALIZATION_OBSERVATION {"path": "C:\\rk-soc-261205-f9ff5b\\executor-merged\\finalization_immediate_error", "events": [{"phase": "caller_start", "at": 33319.6000412, "deadline": 33324.6000379}, {"phase": "operation_start", "at": 33319.6002065}, {"phase": "open_start", "at": 33319.6002076}, {"phase": "wait_enter", "at": 33319.6002537}, {"phase": "operation_completed", "at": 33319.6004711, "error": "PermissionError(13, 'Permission denied')"}, {"phase": "ack_emission_enter", "at": 33319.6004726}, {"phase": "ack_emission_return", "at": 33319.6004797}, {"phase": "ack_received", "at": 33319.6005622, "received": true, "thread_alive": false}, {"phase": "caller_decision", "at": 33319.6005659, "accepted": false}], "dropped": 0}
+QUALIFICATION_CASE_PASS finalization_immediate_error
+QUALIFICATION_CASE_PASS finalization_late
+QUALIFICATION_CASE_PASS finalization_delayed_ack
+QUALIFICATION_CASE_PASS finalization_missing_ack
+QUALIFICATION_CASE_PASS provisional_failed_worker
+QUALIFICATION_CASE_PASS provisional_failed_enclosure
+QUALIFICATION_CASE_PASS qualification_wrong_revision
+QUALIFICATION_CASE_PASS qualification_wrong_hash
+QUALIFICATION_CASE_PASS qualification_missing_case
+QUALIFICATION_CASE_PASS qualification_duplicate_case
+QUALIFICATION_CASE_PASS qualification_wrong_outcome
+QUALIFICATION_CASE_PASS qualification_missing_observation
+QUALIFICATION_CASE_PASS qualification_provisional_only
+QUALIFICATION_CASE_PASS qualification_rejection_suppresses
+QUALIFICATION_CASE_PASS bundle_loader_diagnostics
+FINALIZATION_OBSERVATION {"path": "C:\\rk-soc-261205-f9ff5b\\executor-merged\\results.json", "events": [{"phase": "caller_start", "at": 33321.9036138, "deadline": 33326.9036107}, {"phase": "operation_start", "at": 33321.9038635}, {"phase": "open_start", "at": 33321.9038673}, {"phase": "wait_enter", "at": 33321.9039474}, {"phase": "open_complete", "at": 33321.9046027}, {"phase": "write_complete", "at": 33321.904782}, {"phase": "flush_complete", "at": 33321.9047852}, {"phase": "fsync_complete", "at": 33321.905656}, {"phase": "close_complete", "at": 33321.9057347}, {"phase": "operation_completed", "at": 33321.9057557, "error": null}, {"phase": "ack_emission_enter", "at": 33321.9057574}, {"phase": "ack_emission_return", "at": 33321.9057665}, {"phase": "ack_received", "at": 33321.9058552, "received": true, "thread_alive": false}, {"phase": "caller_decision", "at": 33321.9058747, "accepted": true}], "dropped": 0}
+{"status": "PASS", "counts": {"PASS": 32, "FAIL": 0, "NOT RUN": 0}}

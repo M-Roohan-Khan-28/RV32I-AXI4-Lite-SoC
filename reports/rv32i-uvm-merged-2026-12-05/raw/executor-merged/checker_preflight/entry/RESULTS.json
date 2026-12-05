@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "kind": "monitor_negative_control_qualification",
+  "repository": "RV32I-AXI4-Lite-SoC",
+  "reviewed_baseline": "f39edbe0d23e28dafced897a7792bfd5be140b0a",
+  "started_utc": "2026-12-05T10:31:02.569416+00:00",
+  "baseline_probe": false,
+  "seed": null,
+  "seed_note": "Directed cases; no pseudorandom stimulus",
+  "commands": [
+    {
+      "label": "git-head",
+      "status": "PASS",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "C:\\rk-soc-261205-f9ff5b\\merged-soc",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "C:\\rk-soc-261205-f9ff5b\\executor-merged\\checker_preflight\\entry",
+      "log": "C:\\rk-soc-261205-f9ff5b\\executor-merged\\checker_preflight\\entry\\git-head.log",
+      "started_at": 33318.8334182,
+      "deadline": 33333.8334182,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 33318.8428219,
+          "pid": 26688,
+          "creation_filetime": 134409402625750650,
+          "handle": 508
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 33318.8428543
+        },
+        {
+          "event": "resumed",
+          "at": 33318.8428609
+        },
+        {
+          "event": "member_retained",
+          "at": 33318.8633466,
+          "pid": 25460,
+          "creation_filetime": 134409402625806274,
+          "handle": 516
+        },
+        {
+          "event": "root_signalled_observed",
+          "at": 33318.8838347,
+          "job_count_from_prior_snapshot": 1
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 33318.9041794
+        },
+        {
+          "event": "job_closed",
+          "at": 33318.9042111,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 26688,
+          "creation_filetime": 134409402625750650,
+          "handle": 508,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 33318.9041624
+        },
+        {
+          "pid": 25460,
+          "creation_filetime": 134409402625806274,
+          "handle": 516,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 33318.9041706
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 33318.9041724,
+      "finished_at": 33318.9046901,
+      "unresolved_owned": [],
+      "log_sha256": "4ef1595b29f80dabf900da93296ace6808b20211405848dd0edf5789b9af85e3"
+    },
+    {
+      "label": "git-status",
+      "status": "PASS",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "C:\\rk-soc-261205-f9ff5b\\merged-soc",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "C:\\rk-soc-261205-f9ff5b\\executor-merged\\checker_preflight\\entry",
+      "log": "C:\\rk-soc-261205-f9ff5b\\executor-merged\\checker_preflight\\entry\\git-status.log",
+      "started_at": 33318.9090921,
+      "deadline": 33333.9090921,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 33318.9165166,
+          "pid": 17696,
+          "creation_filetime": 134409402626495148,
+          "handle": 544
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 33318.916548
+        },
+        {
+          "event": "resumed",
+          "at": 33318.9165544
+        },
+        {
+          "event": "member_retained",
+          "at": 33318.9369949,
+          "pid": 21948,
+          "creation_filetime": 134409402626542822,
+          "handle": 552
+        },
+        {
+          "event": "member_retained",
+          "at": 33318.9370083,
+          "pid": 25408,
+          "creation_filetime": 134409402626716011,
+          "handle": 528
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 33318.978006
+        },
+        {
+          "event": "job_closed",
+          "at": 33318.9780324,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 17696,
+          "creation_filetime": 134409402626495148,
+          "handle": 544,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 33318.9779814
+        },
+        {
+          "pid": 21948,
+          "creation_filetime": 134409402626542822,
+          "handle": 552,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 33318.9779908
+        },
+        {
+          "pid": 25408,
+          "creation_filetime": 134409402626716011,
+          "handle": 528,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 33318.9779976
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 33318.9779997,
+      "finished_at": 33318.978487,
+      "unresolved_owned": [],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "cases": [],
+  "overall": "FAIL",
+  "observed_head": "5fa85d0db3ec959defdf602d9c614fd145dfcb14",
+  "worktree_status": "",
+  "input_files": [
+    {
+      "path": "C:\\rk-soc-261205-f9ff5b\\merged-soc\\tb\\axi_protocol_checker.sv",
+      "sha256": "ee3b33c9c4d0e345b0b9b4b0e8466e156318885935e76861c90ce71e74141d58",
+      "raw_git_blob": "40e587676a903057d6930dcf1f6daf770c70ba70",
+      "lf_normalized_git_blob": "40e587676a903057d6930dcf1f6daf770c70ba70"
+    },
+    {
+      "path": "C:\\rk-soc-261205-f9ff5b\\merged-soc\\tb\\axi_lite_if.sv",
+      "sha256": "7e8d906167077405525085b29e4f7fdd8aee5b18007102b1d982fb65dec43466",
+      "raw_git_blob": "d1b92342e05c972a14d1a3fde095e3e52a8c84a3",
+      "lf_normalized_git_blob": "d1b92342e05c972a14d1a3fde095e3e52a8c84a3"
+    },
+    {
+      "path": "C:\\rk-soc-261205-f9ff5b\\merged-soc\\tb\\checker_response_order_test.sv",
+      "sha256": "d6b0c83b758cee4d564d07a627f279e533f59f511da2ca36de9d1c7f59be50ca",
+      "raw_git_blob": "6b3d82afe0b1aea41b68d7dbf7b771ae46c9d8a5",
+      "lf_normalized_git_blob": "6b3d82afe0b1aea41b68d7dbf7b771ae46c9d8a5"
+    }
+  ],
+  "error": "Missing required executable: vlib",
+  "finished_utc": "2026-12-05T10:31:02.718785+00:00",
+  "case_inventory": [
+    {
+      "case": 0,
+      "name": "legal_aw_first_w_first_together_and_read_backpressure",
+      "status": "NOT RUN"
+    },
+    {
+      "case": 1,
+      "name": "b_without_aw_or_w_held",
+      "status": "NOT RUN"
+    },
+    {
+      "case": 2,
+      "name": "b_after_only_aw_held",
+      "status": "NOT RUN"
+    },
+    {
+      "case": 3,
+      "name": "b_after_only_w_held",
+      "status": "NOT RUN"
+    },
+    {
+      "case": 4,
+      "name": "r_without_ar_held",
+      "status": "NOT RUN"
+    },
+    {
+      "case": 5,
+      "name": "same_edge_aw_w_b",
+      "status": "NOT RUN"
+    },
+    {
+      "case": 6,
+      "name": "same_edge_ar_r",
+      "status": "NOT RUN"
+    },
+    {
+      "case": 7,
+      "name": "older_aw_same_edge_w_b",
+      "status": "NOT RUN"
+    },
+    {
+      "case": 8,
+      "name": "older_w_same_edge_aw_b",
+      "status": "NOT RUN"
+    }
+  ],
+  "suppressed_cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "failed_cases": []
+}
