@@ -1,0 +1,1077 @@
+{
+  "schema": "soc-execution-evidence-v1",
+  "controller": {
+    "argv": [
+      "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+      "-B",
+      "C:\\rk-soc-261205-f9ff5b\\merged-soc\\scripts\\soc_runner.py",
+      "qualification",
+      "--output-dir",
+      "C:\\rk-soc-261205-f9ff5b\\executor-merged",
+      "--existing-output"
+    ],
+    "cwd": "C:\\rk-soc-261205-f9ff5b\\merged-soc",
+    "log": "C:\\rk-soc-261205-f9ff5b\\executor-merged\\controller.log",
+    "started_at": 33302.9493671,
+    "deadline": 33482.9493671,
+    "status": "COMPLETE",
+    "exit_code": 0,
+    "process_complete": true,
+    "events": [
+      {
+        "event": "created_suspended",
+        "at": 33302.9589568,
+        "pid": 24044,
+        "creation_filetime": 134409402466877347,
+        "handle": 444
+      },
+      {
+        "event": "contained_before_resume",
+        "at": 33302.9589992
+      },
+      {
+        "event": "resumed",
+        "at": 33302.9590043
+      },
+      {
+        "event": "member_retained",
+        "at": 33302.9796129,
+        "pid": 17292,
+        "creation_filetime": 134409402466971843,
+        "handle": 452
+      },
+      {
+        "event": "member_retained",
+        "at": 33303.1231184,
+        "pid": 12156,
+        "creation_filetime": 134409402468445402,
+        "handle": 296
+      },
+      {
+        "event": "member_retained",
+        "at": 33303.1231321,
+        "pid": 23536,
+        "creation_filetime": 134409402468516938,
+        "handle": 468
+      },
+      {
+        "event": "member_retained",
+        "at": 33303.2667221,
+        "pid": 24372,
+        "creation_filetime": 134409402470024483,
+        "handle": 472
+      },
+      {
+        "event": "member_retained",
+        "at": 33303.2871961,
+        "pid": 28576,
+        "creation_filetime": 134409402470080688,
+        "handle": 476
+      },
+      {
+        "event": "member_retained",
+        "at": 33303.3075493,
+        "pid": 15544,
+        "creation_filetime": 134409402470268123,
+        "handle": 480
+      },
+      {
+        "event": "member_retained",
+        "at": 33303.3487191,
+        "pid": 23380,
+        "creation_filetime": 134409402470825116,
+        "handle": 448
+      },
+      {
+        "event": "member_retained",
+        "at": 33303.369496,
+        "pid": 28528,
+        "creation_filetime": 134409402470877792,
+        "handle": 484
+      },
+      {
+        "event": "member_retained",
+        "at": 33303.3695082,
+        "pid": 23292,
+        "creation_filetime": 134409402471052967,
+        "handle": 488
+      },
+      {
+        "event": "member_retained",
+        "at": 33303.4311986,
+        "pid": 12192,
+        "creation_filetime": 134409402471563118,
+        "handle": 492
+      },
+      {
+        "event": "member_retained",
+        "at": 33303.4312111,
+        "pid": 24672,
+        "creation_filetime": 134409402471635223,
+        "handle": 496
+      },
+      {
+        "event": "member_retained",
+        "at": 33303.5765665,
+        "pid": 28172,
+        "creation_filetime": 134409402472992149,
+        "handle": 508
+      },
+      {
+        "event": "member_retained",
+        "at": 33303.5765788,
+        "pid": 26984,
+        "creation_filetime": 134409402473066271,
+        "handle": 500
+      },
+      {
+        "event": "member_retained",
+        "at": 33303.7405615,
+        "pid": 25572,
+        "creation_filetime": 134409402474576112,
+        "handle": 512
+      },
+      {
+        "event": "member_retained",
+        "at": 33303.7405746,
+        "pid": 19924,
+        "creation_filetime": 134409402474671517,
+        "handle": 516
+      },
+      {
+        "event": "member_retained",
+        "at": 33305.2684869,
+        "pid": 26432,
+        "creation_filetime": 134409402489912816,
+        "handle": 520
+      },
+      {
+        "event": "member_retained",
+        "at": 33305.2685007,
+        "pid": 24860,
+        "creation_filetime": 134409402490033552,
+        "handle": 524
+      },
+      {
+        "event": "member_retained",
+        "at": 33305.392321,
+        "pid": 27536,
+        "creation_filetime": 134409402491151504,
+        "handle": 528
+      },
+      {
+        "event": "member_retained",
+        "at": 33310.2995682,
+        "pid": 23612,
+        "creation_filetime": 134409402540353515,
+        "handle": 536
+      },
+      {
+        "event": "member_retained",
+        "at": 33310.3201335,
+        "pid": 26568,
+        "creation_filetime": 134409402540437480,
+        "handle": 532
+      },
+      {
+        "event": "member_retained",
+        "at": 33310.4234111,
+        "pid": 22620,
+        "creation_filetime": 134409402541549975,
+        "handle": 540
+      },
+      {
+        "event": "member_retained",
+        "at": 33315.3540658,
+        "pid": 26728,
+        "creation_filetime": 134409402590784196,
+        "handle": 464
+      },
+      {
+        "event": "member_retained",
+        "at": 33315.3540869,
+        "pid": 7620,
+        "creation_filetime": 134409402590823207,
+        "handle": 544
+      },
+      {
+        "event": "member_retained",
+        "at": 33315.4784481,
+        "pid": 24908,
+        "creation_filetime": 134409402592114100,
+        "handle": 548
+      },
+      {
+        "event": "member_retained",
+        "at": 33315.4990073,
+        "pid": 27248,
+        "creation_filetime": 134409402592186965,
+        "handle": 552
+      },
+      {
+        "event": "member_retained",
+        "at": 33315.6223814,
+        "pid": 26940,
+        "creation_filetime": 134409402593490049,
+        "handle": 556
+      },
+      {
+        "event": "member_retained",
+        "at": 33315.6223949,
+        "pid": 17108,
+        "creation_filetime": 134409402593524372,
+        "handle": 560
+      },
+      {
+        "event": "member_retained",
+        "at": 33317.1613129,
+        "pid": 28264,
+        "creation_filetime": 134409402608788656,
+        "handle": 568
+      },
+      {
+        "event": "member_retained",
+        "at": 33317.1613294,
+        "pid": 23688,
+        "creation_filetime": 134409402608935609,
+        "handle": 572
+      },
+      {
+        "event": "member_retained",
+        "at": 33317.2857706,
+        "pid": 19960,
+        "creation_filetime": 134409402610056039,
+        "handle": 564
+      },
+      {
+        "event": "member_retained",
+        "at": 33318.0064856,
+        "pid": 23176,
+        "creation_filetime": 134409402617385673,
+        "handle": 580
+      },
+      {
+        "event": "member_retained",
+        "at": 33318.027007,
+        "pid": 24692,
+        "creation_filetime": 134409402617517813,
+        "handle": 584
+      },
+      {
+        "event": "member_retained",
+        "at": 33318.1720137,
+        "pid": 11376,
+        "creation_filetime": 134409402618921019,
+        "handle": 588
+      },
+      {
+        "event": "member_retained",
+        "at": 33318.1720313,
+        "pid": 26904,
+        "creation_filetime": 134409402618988030,
+        "handle": 592
+      },
+      {
+        "event": "member_retained",
+        "at": 33318.3186065,
+        "pid": 27488,
+        "creation_filetime": 134409402620449250,
+        "handle": 596
+      },
+      {
+        "event": "member_retained",
+        "at": 33318.3186659,
+        "pid": 7824,
+        "creation_filetime": 134409402620499750,
+        "handle": 600
+      },
+      {
+        "event": "member_retained",
+        "at": 33318.3393091,
+        "pid": 25680,
+        "creation_filetime": 134409402620674208,
+        "handle": 604
+      },
+      {
+        "event": "member_retained",
+        "at": 33318.3809348,
+        "pid": 24268,
+        "creation_filetime": 134409402620984157,
+        "handle": 576
+      },
+      {
+        "event": "member_retained",
+        "at": 33318.3809486,
+        "pid": 27168,
+        "creation_filetime": 134409402621034296,
+        "handle": 608
+      },
+      {
+        "event": "member_retained",
+        "at": 33318.4020114,
+        "pid": 25912,
+        "creation_filetime": 134409402621210202,
+        "handle": 612
+      },
+      {
+        "event": "member_retained",
+        "at": 33318.5278402,
+        "pid": 25404,
+        "creation_filetime": 134409402622598296,
+        "handle": 616
+      },
+      {
+        "event": "member_retained",
+        "at": 33318.5484651,
+        "pid": 18636,
+        "creation_filetime": 134409402622705657,
+        "handle": 620
+      },
+      {
+        "event": "member_retained",
+        "at": 33318.6935908,
+        "pid": 11196,
+        "creation_filetime": 134409402624160279,
+        "handle": 624
+      },
+      {
+        "event": "member_retained",
+        "at": 33318.6936102,
+        "pid": 25760,
+        "creation_filetime": 134409402624261805,
+        "handle": 628
+      },
+      {
+        "event": "member_retained",
+        "at": 33318.841251,
+        "pid": 26688,
+        "creation_filetime": 134409402625750650,
+        "handle": 632
+      },
+      {
+        "event": "member_retained",
+        "at": 33318.8618765,
+        "pid": 25460,
+        "creation_filetime": 134409402625806274,
+        "handle": 636
+      },
+      {
+        "event": "member_retained",
+        "at": 33318.9244453,
+        "pid": 17696,
+        "creation_filetime": 134409402626495148,
+        "handle": 640
+      },
+      {
+        "event": "member_retained",
+        "at": 33318.9244679,
+        "pid": 21948,
+        "creation_filetime": 134409402626542822,
+        "handle": 644
+      },
+      {
+        "event": "member_retained",
+        "at": 33318.9453999,
+        "pid": 25408,
+        "creation_filetime": 134409402626716011,
+        "handle": 648
+      },
+      {
+        "event": "member_retained",
+        "at": 33319.0916385,
+        "pid": 20332,
+        "creation_filetime": 134409402628183654,
+        "handle": 652
+      },
+      {
+        "event": "member_retained",
+        "at": 33319.1128736,
+        "pid": 26208,
+        "creation_filetime": 134409402628308126,
+        "handle": 656
+      },
+      {
+        "event": "member_retained",
+        "at": 33319.2385478,
+        "pid": 26344,
+        "creation_filetime": 134409402629709786,
+        "handle": 660
+      },
+      {
+        "event": "member_retained",
+        "at": 33319.259239,
+        "pid": 2552,
+        "creation_filetime": 134409402629818370,
+        "handle": 664
+      },
+      {
+        "event": "member_retained",
+        "at": 33319.4052888,
+        "pid": 6456,
+        "creation_filetime": 134409402631285085,
+        "handle": 668
+      },
+      {
+        "event": "member_retained",
+        "at": 33319.4053065,
+        "pid": 27016,
+        "creation_filetime": 134409402631352121,
+        "handle": 672
+      },
+      {
+        "event": "member_retained",
+        "at": 33319.4264468,
+        "pid": 2788,
+        "creation_filetime": 134409402631521486,
+        "handle": 676
+      },
+      {
+        "event": "member_retained",
+        "at": 33319.4679353,
+        "pid": 28148,
+        "creation_filetime": 134409402631838896,
+        "handle": 680
+      },
+      {
+        "event": "member_retained",
+        "at": 33319.4679489,
+        "pid": 26956,
+        "creation_filetime": 134409402631888997,
+        "handle": 684
+      },
+      {
+        "event": "member_retained",
+        "at": 33319.4886612,
+        "pid": 18124,
+        "creation_filetime": 134409402632066646,
+        "handle": 688
+      },
+      {
+        "event": "root_signalled_observed",
+        "at": 33321.9782501,
+        "job_count_from_prior_snapshot": 1
+      },
+      {
+        "event": "completion_confirmed",
+        "at": 33321.9996238
+      },
+      {
+        "event": "job_closed",
+        "at": 33322.0041608,
+        "api_success": true,
+        "error": 0
+      }
+    ],
+    "owned": [
+      {
+        "pid": 24044,
+        "creation_filetime": 134409402466877347,
+        "handle": 444,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9988443
+      },
+      {
+        "pid": 17292,
+        "creation_filetime": 134409402466971843,
+        "handle": 452,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9988724
+      },
+      {
+        "pid": 12156,
+        "creation_filetime": 134409402468445402,
+        "handle": 296,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9988931
+      },
+      {
+        "pid": 23536,
+        "creation_filetime": 134409402468516938,
+        "handle": 468,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.998912
+      },
+      {
+        "pid": 24372,
+        "creation_filetime": 134409402470024483,
+        "handle": 472,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.998931
+      },
+      {
+        "pid": 28576,
+        "creation_filetime": 134409402470080688,
+        "handle": 476,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9989499
+      },
+      {
+        "pid": 15544,
+        "creation_filetime": 134409402470268123,
+        "handle": 480,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9989693
+      },
+      {
+        "pid": 23380,
+        "creation_filetime": 134409402470825116,
+        "handle": 448,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9989881
+      },
+      {
+        "pid": 28528,
+        "creation_filetime": 134409402470877792,
+        "handle": 484,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.999007
+      },
+      {
+        "pid": 23292,
+        "creation_filetime": 134409402471052967,
+        "handle": 488,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9990263
+      },
+      {
+        "pid": 12192,
+        "creation_filetime": 134409402471563118,
+        "handle": 492,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.999049
+      },
+      {
+        "pid": 24672,
+        "creation_filetime": 134409402471635223,
+        "handle": 496,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9990677
+      },
+      {
+        "pid": 28172,
+        "creation_filetime": 134409402472992149,
+        "handle": 508,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 7,
+        "at": 33321.999211
+      },
+      {
+        "pid": 26984,
+        "creation_filetime": 134409402473066271,
+        "handle": 500,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9992309
+      },
+      {
+        "pid": 25572,
+        "creation_filetime": 134409402474576112,
+        "handle": 512,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 124,
+        "at": 33321.99925
+      },
+      {
+        "pid": 19924,
+        "creation_filetime": 134409402474671517,
+        "handle": 516,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 124,
+        "at": 33321.9992686
+      },
+      {
+        "pid": 26432,
+        "creation_filetime": 134409402489912816,
+        "handle": 520,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9992875
+      },
+      {
+        "pid": 24860,
+        "creation_filetime": 134409402490033552,
+        "handle": 524,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 124,
+        "at": 33321.9993071
+      },
+      {
+        "pid": 27536,
+        "creation_filetime": 134409402491151504,
+        "handle": 528,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 124,
+        "at": 33321.9993263
+      },
+      {
+        "pid": 23612,
+        "creation_filetime": 134409402540353515,
+        "handle": 536,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9993451
+      },
+      {
+        "pid": 26568,
+        "creation_filetime": 134409402540437480,
+        "handle": 532,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 124,
+        "at": 33321.9993573
+      },
+      {
+        "pid": 22620,
+        "creation_filetime": 134409402541549975,
+        "handle": 540,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 124,
+        "at": 33321.9993635
+      },
+      {
+        "pid": 26728,
+        "creation_filetime": 134409402590784196,
+        "handle": 464,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9993699
+      },
+      {
+        "pid": 7620,
+        "creation_filetime": 134409402590823207,
+        "handle": 544,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9993762
+      },
+      {
+        "pid": 24908,
+        "creation_filetime": 134409402592114100,
+        "handle": 548,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9993825
+      },
+      {
+        "pid": 27248,
+        "creation_filetime": 134409402592186965,
+        "handle": 552,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9993892
+      },
+      {
+        "pid": 26940,
+        "creation_filetime": 134409402593490049,
+        "handle": 556,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 124,
+        "at": 33321.9993954
+      },
+      {
+        "pid": 17108,
+        "creation_filetime": 134409402593524372,
+        "handle": 560,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 124,
+        "at": 33321.9994019
+      },
+      {
+        "pid": 28264,
+        "creation_filetime": 134409402608788656,
+        "handle": 568,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9994085
+      },
+      {
+        "pid": 23688,
+        "creation_filetime": 134409402608935609,
+        "handle": 572,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9994147
+      },
+      {
+        "pid": 19960,
+        "creation_filetime": 134409402610056039,
+        "handle": 564,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9994209
+      },
+      {
+        "pid": 23176,
+        "creation_filetime": 134409402617385673,
+        "handle": 580,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 1,
+        "at": 33321.9994272
+      },
+      {
+        "pid": 24692,
+        "creation_filetime": 134409402617517813,
+        "handle": 584,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9994334
+      },
+      {
+        "pid": 11376,
+        "creation_filetime": 134409402618921019,
+        "handle": 588,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 1,
+        "at": 33321.9994401
+      },
+      {
+        "pid": 26904,
+        "creation_filetime": 134409402618988030,
+        "handle": 592,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9994464
+      },
+      {
+        "pid": 27488,
+        "creation_filetime": 134409402620449250,
+        "handle": 596,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9994526
+      },
+      {
+        "pid": 7824,
+        "creation_filetime": 134409402620499750,
+        "handle": 600,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9994588
+      },
+      {
+        "pid": 25680,
+        "creation_filetime": 134409402620674208,
+        "handle": 604,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9994651
+      },
+      {
+        "pid": 24268,
+        "creation_filetime": 134409402620984157,
+        "handle": 576,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9994718
+      },
+      {
+        "pid": 27168,
+        "creation_filetime": 134409402621034296,
+        "handle": 608,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.999478
+      },
+      {
+        "pid": 25912,
+        "creation_filetime": 134409402621210202,
+        "handle": 612,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9994841
+      },
+      {
+        "pid": 25404,
+        "creation_filetime": 134409402622598296,
+        "handle": 616,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 1,
+        "at": 33321.9994907
+      },
+      {
+        "pid": 18636,
+        "creation_filetime": 134409402622705657,
+        "handle": 620,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9994969
+      },
+      {
+        "pid": 11196,
+        "creation_filetime": 134409402624160279,
+        "handle": 624,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 1,
+        "at": 33321.9995035
+      },
+      {
+        "pid": 25760,
+        "creation_filetime": 134409402624261805,
+        "handle": 628,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9995097
+      },
+      {
+        "pid": 26688,
+        "creation_filetime": 134409402625750650,
+        "handle": 632,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9995159
+      },
+      {
+        "pid": 25460,
+        "creation_filetime": 134409402625806274,
+        "handle": 636,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9995223
+      },
+      {
+        "pid": 17696,
+        "creation_filetime": 134409402626495148,
+        "handle": 640,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9995285
+      },
+      {
+        "pid": 21948,
+        "creation_filetime": 134409402626542822,
+        "handle": 644,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9995351
+      },
+      {
+        "pid": 25408,
+        "creation_filetime": 134409402626716011,
+        "handle": 648,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9995414
+      },
+      {
+        "pid": 20332,
+        "creation_filetime": 134409402628183654,
+        "handle": 652,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 1,
+        "at": 33321.9995476
+      },
+      {
+        "pid": 26208,
+        "creation_filetime": 134409402628308126,
+        "handle": 656,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.999554
+      },
+      {
+        "pid": 26344,
+        "creation_filetime": 134409402629709786,
+        "handle": 660,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 1,
+        "at": 33321.9995603
+      },
+      {
+        "pid": 2552,
+        "creation_filetime": 134409402629818370,
+        "handle": 664,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9995668
+      },
+      {
+        "pid": 6456,
+        "creation_filetime": 134409402631285085,
+        "handle": 668,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.999573
+      },
+      {
+        "pid": 27016,
+        "creation_filetime": 134409402631352121,
+        "handle": 672,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9995792
+      },
+      {
+        "pid": 2788,
+        "creation_filetime": 134409402631521486,
+        "handle": 676,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9995858
+      },
+      {
+        "pid": 28148,
+        "creation_filetime": 134409402631838896,
+        "handle": 680,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9995919
+      },
+      {
+        "pid": 26956,
+        "creation_filetime": 134409402631888997,
+        "handle": 684,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9995982
+      },
+      {
+        "pid": 18124,
+        "creation_filetime": 134409402632066646,
+        "handle": 688,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 33321.9996047
+      }
+    ],
+    "error": null,
+    "job_active_observed": 0,
+    "observation_at": 33321.9996107,
+    "finished_at": 33322.0046518,
+    "unresolved_owned": []
+  },
+  "meaning": "actual completed controller observation; this file does not certify its own write",
+  "candidate_sha256": "3309013f9a6210baa196ec1067ea58596f228d61b8bfb0113f183c754f077a5e",
+  "controller_sha256": "a817e34568444df84ce411556141ac7fcc4056e550aa03b32b15da7225676f25",
+  "controller_log_sha256": "dcff8fbc3e0be099532a37a030b882fb6a857f42647f1055c14551cd8309ed1e"
+}

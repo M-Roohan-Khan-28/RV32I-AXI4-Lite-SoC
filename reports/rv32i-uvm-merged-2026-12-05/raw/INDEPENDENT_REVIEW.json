@@ -1,0 +1,41 @@
+{
+  "scope": "Independent read-only source, premerge evidence, exact source-lock delta review",
+  "findings_resolved": [
+    {
+      "defect": "Prepared external diagnostic did not accept new prelaunch_observations/source_validation_sink arguments",
+      "correction": "Task-local diagnostic forwards exactly those optional values",
+      "qualification": "old signature rejects; corrected signature accepts; actualWfirst1/1 passes"
+    }
+  ],
+  "material_findings_remaining": [],
+  "reviewed_heads": {
+    "SoC": "47f3feac5aed413137ef54c9616d5d8dfaff106f",
+    "AMBA": "c37e96562aaaa6a0a3ee846add49057ff863065d"
+  },
+  "premerge_validation": {
+    "inventory": 25,
+    "W_first": 4,
+    "AW_first": 4,
+    "simultaneous": 4,
+    "varying_stalls_AW_W_B_AR_R": [
+      22,
+      20,
+      29,
+      33,
+      36
+    ],
+    "reset_scenarios": 6,
+    "faults": 7,
+    "assertions": {
+      "legal": 1,
+      "negative": 11
+    },
+    "portable": {
+      "runs": 24,
+      "legal": 1,
+      "negative": 8
+    }
+  },
+  "merged_source_pending": true,
+  "source_byte_review": "76 SoC execution hashes identical; AMBA delta inventory pin only; seed/cases/deadlines unchanged"
+}

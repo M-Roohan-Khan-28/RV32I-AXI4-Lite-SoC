@@ -1,0 +1,115 @@
+{
+  "argv": [
+    "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "-B",
+    "C:\\rk-soc-261205-f9ff5b\\amba\\scripts\\controller_fixture_worker.py",
+    "--mode",
+    "unconfirmed",
+    "--output",
+    "C:\\rk-soc-261205-f9ff5b\\controller-merged-lock\\unconfirmed"
+  ],
+  "cwd": "C:\\rk-soc-261205-f9ff5b\\amba",
+  "log": "C:\\rk-soc-261205-f9ff5b\\controller-merged-lock\\unconfirmed\\worker.log",
+  "started_at": 33368.2787456,
+  "deadline": 33368.7787456,
+  "status": "FAIL",
+  "exit_code": 124,
+  "process_complete": true,
+  "events": [
+    {
+      "event": "created_suspended",
+      "at": 33368.3037005,
+      "pid": 21456,
+      "creation_filetime": 134409403120175704,
+      "handle": 464
+    },
+    {
+      "event": "contained_before_resume",
+      "at": 33368.3037578
+    },
+    {
+      "event": "resumed",
+      "at": 33368.3037692
+    },
+    {
+      "event": "member_retained",
+      "at": 33368.3812189,
+      "pid": 27916,
+      "creation_filetime": 134409403121124783,
+      "handle": 560
+    },
+    {
+      "event": "cleanup_enter",
+      "at": 33368.7791528
+    },
+    {
+      "event": "termination_requested",
+      "at": 33368.7794131,
+      "api_success": true,
+      "error": 0
+    },
+    {
+      "event": "cleanup_completion_confirmed",
+      "at": 33368.7998711
+    },
+    {
+      "event": "job_closed",
+      "at": 33368.7999116,
+      "api_success": true,
+      "error": 0
+    }
+  ],
+  "owned": [
+    {
+      "pid": 21456,
+      "creation_filetime": 134409403120175704,
+      "handle": 464,
+      "wait": 0,
+      "wait_error": 0,
+      "exit_api_success": true,
+      "exit_value": 124,
+      "at": 33368.7998414
+    },
+    {
+      "pid": 27916,
+      "creation_filetime": 134409403121124783,
+      "handle": 560,
+      "wait": 0,
+      "wait_error": 0,
+      "exit_api_success": true,
+      "exit_value": 124,
+      "at": 33368.7998583
+    }
+  ],
+  "error": "COMMAND_DEADLINE",
+  "job_active_observed": 0,
+  "observation_at": 33368.7998622,
+  "before_cleanup": {
+    "owned": [
+      {
+        "pid": 21456,
+        "creation_filetime": 134409403120175704,
+        "handle": 464,
+        "wait": 258,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 259,
+        "at": 33368.7725919
+      },
+      {
+        "pid": 27916,
+        "creation_filetime": 134409403121124783,
+        "handle": 560,
+        "wait": 258,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 259,
+        "at": 33368.7726092
+      }
+    ],
+    "job_count": 2,
+    "at": 33368.7726132
+  },
+  "finished_at": 33368.8007261,
+  "unresolved_owned": []
+}

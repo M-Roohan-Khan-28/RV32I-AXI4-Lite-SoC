@@ -1,0 +1,22 @@
+{
+  "accepted": true,
+  "counts": {
+    "PASS": 25,
+    "FAIL": 0,
+    "INCOMPLETE": 0,
+    "NOT RUN": 0
+  },
+  "worker_exit": 0,
+  "controller_exit": 0,
+  "outer_exit": 0,
+  "duration_seconds": 400.55855259999953,
+  "soc_inputs": 76,
+  "amba_inputs": 11,
+  "retained_worker_entries": 1143,
+  "retained_observer_entries": 1157,
+  "all_retained_signalled": true,
+  "unresolved": [],
+  "runner_revision": "8666cff8a5edac1380ff9a615b2e4564d6ec89f7",
+  "inventory_revision": "c37e96562aaaa6a0a3ee846add49057ff863065d",
+  "executor_revision": "91c33f81f0f8817886a7618e25b2260efb01e540"
+}

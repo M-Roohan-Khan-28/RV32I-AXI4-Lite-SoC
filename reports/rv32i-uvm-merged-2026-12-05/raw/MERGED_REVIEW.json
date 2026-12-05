@@ -1,0 +1,25 @@
+{
+  "source": "independent read-only reviewer",
+  "material_findings_remaining": [],
+  "reviewed_merged_source": {
+    "AMBA": "f41d9daf1d7e7260113c3709c7c83ebcdc77102a",
+    "SoC": "5fa85d0db3ec959defdf602d9c614fd145dfcb14"
+  },
+  "verified_counts": {
+    "required": 25,
+    "assertion_legal": 1,
+    "assertion_negative": 11,
+    "faults": 7,
+    "portable_runs": 24,
+    "portable_legal": 1,
+    "portable_negative": 8
+  },
+  "exits": {
+    "worker": 0,
+    "controller": 0,
+    "observer": 0
+  },
+  "source_hash_checks": 87,
+  "retained_handles_all_signalled": true,
+  "unresolved": []
+}

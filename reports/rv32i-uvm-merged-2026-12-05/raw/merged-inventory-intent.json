@@ -1,0 +1,30 @@
+﻿{
+    "precondition":  "merged-lock controller5/5; merged SoC executor32/32; reviewed input equivalence",
+    "estimated_increment_peak_bytes":  1610612736,
+    "command":  [
+                    "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+                    "-B",
+                    "C:\\rk-soc-261205-f9ff5b\\merged-soc\\scripts\\observe_execution.py",
+                    "--output",
+                    "C:\\rk-soc-261205-f9ff5b\\inventory-merged",
+                    "--cwd",
+                    "C:\\rk-soc-261205-f9ff5b\\merged-amba",
+                    "--budget",
+                    "7800",
+                    "--",
+                    "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+                    "-B",
+                    "C:\\rk-soc-261205-f9ff5b\\merged-amba\\scripts\\run_rv32_soc.py",
+                    "--soc-root",
+                    "C:\\rk-soc-261205-f9ff5b\\merged-soc",
+                    "--output",
+                    "C:\\rk-soc-261205-f9ff5b\\inventory-merged",
+                    "--qualification-json",
+                    "C:\\rk-soc-261205-f9ff5b\\executor-merged\\results.json",
+                    "--existing-output"
+                ],
+    "bound":  7800,
+    "amba":  "f41d9daf1d7e7260113c3709c7c83ebcdc77102a",
+    "seed":  682016495,
+    "soc":  "5fa85d0db3ec959defdf602d9c614fd145dfcb14"
+}

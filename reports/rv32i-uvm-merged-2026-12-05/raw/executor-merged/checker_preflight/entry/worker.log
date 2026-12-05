@@ -1,0 +1,7 @@
+FINALIZATION_OBSERVATION {"path": "C:\\rk-soc-261205-f9ff5b\\executor-merged\\checker_preflight\\entry\\RESULTS.json", "events": [{"phase": "caller_start", "at": 33318.982934, "deadline": 33323.982933}, {"phase": "operation_start", "at": 33318.9830965}, {"phase": "open_start", "at": 33318.9830982}, {"phase": "wait_enter", "at": 33318.9831565}, {"phase": "open_complete", "at": 33318.9837616}, {"phase": "write_complete", "at": 33318.9837642}, {"phase": "flush_complete", "at": 33318.9838811}, {"phase": "fsync_complete", "at": 33318.985016}, {"phase": "close_complete", "at": 33318.9852664}, {"phase": "operation_completed", "at": 33318.9852799, "error": null}, {"phase": "ack_emission_enter", "at": 33318.9852879}, {"phase": "ack_emission_return", "at": 33318.985307}, {"phase": "ack_received", "at": 33318.9854797, "received": true, "thread_alive": false}, {"phase": "caller_decision", "at": 33318.9854857, "accepted": true}], "dropped": 0}
+FAIL
+Repository: RV32I-AXI4-Lite-SoC
+Reviewed baseline: f39edbe0d23e28dafced897a7792bfd5be140b0a
+Observed HEAD: 5fa85d0db3ec959defdf602d9c614fd145dfcb14
+No random seed: directed monitor qualification.
+ERROR: Missing required executable: vlib

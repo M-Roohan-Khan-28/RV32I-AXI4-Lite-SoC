@@ -1,0 +1,24 @@
+﻿{
+    "source":  "5fa85d0db3ec959defdf602d9c614fd145dfcb14",
+    "command":  [
+                    "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+                    "-B",
+                    "C:\\rk-soc-261205-f9ff5b\\merged-soc\\scripts\\observe_execution.py",
+                    "--output",
+                    "C:\\rk-soc-261205-f9ff5b\\executor-merged",
+                    "--cwd",
+                    "C:\\rk-soc-261205-f9ff5b\\merged-soc",
+                    "--budget",
+                    "180",
+                    "--",
+                    "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+                    "-B",
+                    "C:\\rk-soc-261205-f9ff5b\\merged-soc\\scripts\\soc_runner.py",
+                    "qualification",
+                    "--output-dir",
+                    "C:\\rk-soc-261205-f9ff5b\\executor-merged",
+                    "--existing-output"
+                ],
+    "reason":  "Exact merged source revision required by qualification provenance contract; production bytes unchanged",
+    "bound":  180
+}

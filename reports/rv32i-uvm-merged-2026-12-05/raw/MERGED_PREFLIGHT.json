@@ -1,0 +1,238 @@
+{
+  "amba": "f41d9daf1d7e7260113c3709c7c83ebcdc77102a",
+  "soc": "5fa85d0db3ec959defdf602d9c614fd145dfcb14",
+  "amba_input_checks": [
+    {
+      "path": "scripts/advanced_sim.py",
+      "sha256": "94170c9d30d48fb96ab698832062d078a7659f66b6b23c82c711d50b7d163d93"
+    },
+    {
+      "path": "scripts/ahb_mutations.py",
+      "sha256": "23b5b113e15ba73f83d0515c477b0e26ae9fdd564c6faa00bd85890831ef3faf"
+    },
+    {
+      "path": "scripts/ahb_program.py",
+      "sha256": "f629dd12073c5f9b4065d79b7a5c39e9164a93a1035f39a9ae762826a4018c85"
+    },
+    {
+      "path": "scripts/axil_accounting.py",
+      "sha256": "32b600716c5b9facbd6827cc0f7230589744dd6167a3deb4a0a5be561079f409"
+    },
+    {
+      "path": "scripts/cache_mutations.py",
+      "sha256": "ce951f54964f9dc7c83a2e4385558f7dde2edef8643d43a2222c9f2343eb5cfc"
+    },
+    {
+      "path": "scripts/cache_program.py",
+      "sha256": "5b0871da9062fe99afcadb5a39959dee1751989e1bb21316047feb77fc832619"
+    },
+    {
+      "path": "scripts/controller_fixture_worker.py",
+      "sha256": "68150d83e42995624d0eae18d0e917feea605ed53c2654c0075a9a12bdbb0c1b"
+    },
+    {
+      "path": "scripts/dma_accounting.py",
+      "sha256": "3834009f94a8fb4dbffc4a9405327e55ae7fe650a47f3c9fac189306105cbfc4"
+    },
+    {
+      "path": "scripts/dma_mutations.py",
+      "sha256": "6b09cfdad04f069b1394048c8a677478d0b17c88e5e58d41ff6a494db919b5ab"
+    },
+    {
+      "path": "scripts/journal_fixture.py",
+      "sha256": "dc460caad7c49d508a7d55acd94fd1ae0147c913188e7fb06b030f2982f4dbef"
+    },
+    {
+      "path": "scripts/journal_qualification_controller.py",
+      "sha256": "fe067dde020d6dbd36ecc621a8afc4c4065f3b79fcdf881d104687dcc0402a2d"
+    },
+    {
+      "path": "scripts/observe_rv32_focused_controls.py",
+      "sha256": "5112ddccd855a2969fec24a9a73b8c2b44895635fdcb7b68652dbfdcafc9ddc5"
+    },
+    {
+      "path": "scripts/observe_rv32_reporting_io.py",
+      "sha256": "8b85edf5dc749ec5d41537ca61e5572c2a209d8b12a33de5f4cead2d1e17cc38"
+    },
+    {
+      "path": "scripts/portfolio_suites.json",
+      "sha256": "d55696eb9a301bc3a17a195be1b4a9fe1cf88dc32ee6db565f6cd0c8ed7a3cc0"
+    },
+    {
+      "path": "scripts/qualify_ahb_runner.py",
+      "sha256": "1571a7ee221c689d53ed67a9832b35711dee5de31b0137d0ba55e24cefbce011"
+    },
+    {
+      "path": "scripts/qualify_alu_runner.py",
+      "sha256": "e4e4c3b6e3fd0367b7e76d9b67a4d09376811c3000746f6ea23d35aaed82b621"
+    },
+    {
+      "path": "scripts/qualify_axi4_response_negative.py",
+      "sha256": "eadf13a29f5eccd379a6ec24c37903eccac319953857acc86d26d3b026e8e13a"
+    },
+    {
+      "path": "scripts/qualify_cache_runner.py",
+      "sha256": "1eeefc85fcd2119d90d9719ef5ffda49d17fdb80a389ba79b1e5b2e4c1dbcc18"
+    },
+    {
+      "path": "scripts/qualify_prelaunch_git_reporting.py",
+      "sha256": "834a1607e87210847ede82ff13e98d81dcc4af68c68bffbb9665bea127aebe6d"
+    },
+    {
+      "path": "scripts/qualify_run_journal.py",
+      "sha256": "9e7e33465292573ffac473b07937527d38f83a2bb348aa227e909b401ea0a6ef"
+    },
+    {
+      "path": "scripts/qualify_rv32_controller.py",
+      "sha256": "9e7ea7d7033e20850ac79cc9d2b09c7fad201228f657ee4a851d31c7b28b90fd"
+    },
+    {
+      "path": "scripts/qualify_rv32_controller_controls.py",
+      "sha256": "3dc54a87be9773ad6a82e6c3e9b80efacfd32dfea2123f50d6a1c76b031079c5"
+    },
+    {
+      "path": "scripts/qualify_rv32_failure_controls.py",
+      "sha256": "85e59bbf02aad72beb2e9cd0fb90e628a42a1062816fbdf6eff86899d76bf39e"
+    },
+    {
+      "path": "scripts/qualify_rv32_failure_reporting.py",
+      "sha256": "adcbe106729b3abe9617ad11863b17b0698afdfc6287b0e1662f6e7e39e6e354"
+    },
+    {
+      "path": "scripts/qualify_rv32_prerequisite.py",
+      "sha256": "cc7e3b08693cf86e1b84df6bc798ed900275e899dad726d6fa0c8b656a2dc546"
+    },
+    {
+      "path": "scripts/qualify_rv32_stall_link.py",
+      "sha256": "8738e912cdbb37c8b7ee7d252a928d2b0cf89420b6b6d4b32dd48eaa0421c4aa"
+    },
+    {
+      "path": "scripts/qualify_vga_runner.py",
+      "sha256": "c373fdb7c7ac9ba0a6ce31569fb5d7b51a0bbf11b3975bf98911e315075d99e5"
+    },
+    {
+      "path": "scripts/render_alu_uvm_waves.py",
+      "sha256": "888070f2291cb5877f78e4debe56a76b803333a7bb0cf5fcf8a56ff6dc08c34f"
+    },
+    {
+      "path": "scripts/render_apb_uvm_waves.py",
+      "sha256": "0d263e9357c78602ab617281584d3b4ca825f039332abeb889de6775b35192b8"
+    },
+    {
+      "path": "scripts/render_axil_uvm_waves.py",
+      "sha256": "5f5d7a93c7a9e518d47c33f38b1783ea0543167a0dd36f5f632e13076bbb5b5e"
+    },
+    {
+      "path": "scripts/render_dma_uvm_waves.py",
+      "sha256": "f24324022540eadace26fe8ebd3af80218e1d4758e688cd5d2dcb04af2d86719"
+    },
+    {
+      "path": "scripts/run_ahb_uvm.py",
+      "sha256": "8d47f20dcd0101dff5b5519e5bc7d03077c4ad10ec0aaa44736597e3fd744af3"
+    },
+    {
+      "path": "scripts/run_alu_uvm.py",
+      "sha256": "91fd9df6898c9fa5805d83f0d71ea14f6a15dd660c8a4b50abd83ba4a66524cb"
+    },
+    {
+      "path": "scripts/run_amba.ps1",
+      "sha256": "ba6b080920974092f6a43cbe06cd4ac5e0d3544516ea0a0cb0e6125e28927654"
+    },
+    {
+      "path": "scripts/run_apb.ps1",
+      "sha256": "9865e057ac0bd8e7883ded8c29754d92c3b507bc6518dfb56aa8c2fe4a09f7bd"
+    },
+    {
+      "path": "scripts/run_apb_uvm.py",
+      "sha256": "f7807367412cccd4bd9b3eda241b7449b9af2650b71083467097819889a011a7"
+    },
+    {
+      "path": "scripts/run_axil_request_control.py",
+      "sha256": "50988c1fa4de96e9c56ab12b8136e1fb2e6f0e8c2222adb87ae26723cacaed21"
+    },
+    {
+      "path": "scripts/run_axil_uvm.py",
+      "sha256": "208a65ec2f72c83318b39e46bab25b6776df5e670e39718d116213c6be9fc63b"
+    },
+    {
+      "path": "scripts/run_cache_uvm.py",
+      "sha256": "29777d89c0b9c77622687364170914e987630f564d7696c751a6f0b9ffcd5f9a"
+    },
+    {
+      "path": "scripts/run_dma_uvm.py",
+      "sha256": "376fe9cfd721332a5d6c0ea43945345bbfb81a65b7b12272a6838f8f8244fda5"
+    },
+    {
+      "path": "scripts/run_journal.py",
+      "sha256": "baceb6b25b3e43885967941bda362f711516b388c0d33a113fdc7e26b22c8ccc"
+    },
+    {
+      "path": "scripts/run_portfolio_regression.ps1",
+      "sha256": "1deb3982f1afa83175e11e645d9fb313bdbc539a30cf1c9f772a21252c1c5656"
+    },
+    {
+      "path": "scripts/run_rv32_soc.py",
+      "sha256": "d993c8c177e5fc82eff08efa13044a34acf9184aed1dad12c32534353e7c053e"
+    },
+    {
+      "path": "scripts/run_rv32_uvm.py",
+      "sha256": "d4f519d1c70cbcef2c0293d0a7566d84ce9823197b132d30dbcbfc31d3afe3c3"
+    },
+    {
+      "path": "scripts/run_vga_uvm.py",
+      "sha256": "f45657f0dac888cebb60072eec0124fd837c011fe5b866bc701095f14fd36ff4"
+    },
+    {
+      "path": "scripts/vga_mutations.py",
+      "sha256": "5748a4d2ebe612d986204e2621306fe5690b91fca758ce55445bfb202e98dc62"
+    },
+    {
+      "path": "scripts/vga_write_receipts.py",
+      "sha256": "837120fcbdd7554633e3ce050e84a5962dca163ca636db6fa9c621305dfab068"
+    },
+    {
+      "path": "verification/rv32_uvm/cpu_reference.sv",
+      "sha256": "75f5a9c47297176472cd2eea68addcadf410acf4c766f91a0a2a161bf1a959d6"
+    },
+    {
+      "path": "verification/rv32_uvm/inventory.json",
+      "sha256": "7b3fd62e5bb0f8c7ac8d3b6e534d8525706f17a14a2458275ae88bb54c5b4535"
+    },
+    {
+      "path": "verification/rv32_uvm/rv32_capability.sv",
+      "sha256": "2ab1b9ebc7eab4174c7cdff478c0364c7f288371de03b00ce1c2fa5cba82484d"
+    },
+    {
+      "path": "verification/rv32_uvm/rv32_soc_assertions.sv",
+      "sha256": "5e54e89bf74ddaae03c3157afa0dda362b10ddf530646f6820e01195a686ff96"
+    },
+    {
+      "path": "verification/rv32_uvm/rv32_soc_uvm.sv",
+      "sha256": "047265c8ef372ffb1804cda9bf6554d9a0acfb50d1cb8ee44fd9b8e1494ffe44"
+    },
+    {
+      "path": "verification/rv32_uvm/SOURCE_PROVENANCE.json",
+      "sha256": "0612e2e83f178096d53771419b10232b85a2fead8874c676cf54d8096580f49e"
+    },
+    {
+      "path": "verification/rv32_uvm/programs/alignment.hex",
+      "sha256": "2b9cb4dd068d5af23bddc88d2450b660069e5144c973fedd918e6bfa8a826dc2"
+    },
+    {
+      "path": "verification/rv32_uvm/programs/bus_error.hex",
+      "sha256": "49c5c6c749740782dd676177a2236e57f403d54f0b06a18f9dad402b8893d094"
+    },
+    {
+      "path": "verification/rv32_uvm/programs/illegal.hex",
+      "sha256": "6ff294c7bd600cfc56e4fe806facf4337f4cd360dc3bb56f873552e340eafb7a"
+    }
+  ],
+  "worktrees_clean": true,
+  "current_bytes": 947159445,
+  "next_peak_increment_estimate_bytes": 1610612736,
+  "free": {
+    "C:/": 23739809792,
+    "D:/": 11502510080
+  },
+  "prior_gates": "merged executor32 and controller5 accepted; Wfirst/fullpremerge inputs matched apart from qualified source lock"
+}
