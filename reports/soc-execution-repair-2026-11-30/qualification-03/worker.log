@@ -1,0 +1,17 @@
+QUALIFICATION_CASE_PASS success_exit
+QUALIFICATION_CASE_PASS intentional_nonzero
+QUALIFICATION_CASE_PASS startup_failure
+QUALIFICATION_CASE_PASS compiler_timeout
+QUALIFICATION_CASE_PASS root_exit_descendant
+QUALIFICATION_CASE_PASS descendant_output
+QUALIFICATION_CASE_PASS missing_marker
+QUALIFICATION_CASE_PASS unexpected_fatal
+QUALIFICATION_CASE_PASS finalization_error
+QUALIFICATION_CASE_PASS suppressed_inventory
+QUALIFICATION_CASE_PASS aggregate_deadline
+QUALIFICATION_CASE_PASS unconfirmed_completion_decision
+QUALIFICATION_CASE_PASS short_descendant_completion
+QUALIFICATION_CASE_PASS stage_preflight
+QUALIFICATION_CASE_PASS checker_preflight
+QUALIFICATION_CASE_PASS aggregate_preflight
+{"status": "PASS", "counts": {"PASS": 16, "FAIL": 0, "NOT RUN": 0}}

@@ -1,0 +1,61 @@
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+Start time: 15:33:23 on Nov 30,2026
+vlog -sv "+incdir+D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\tb" "+incdir+D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\tb" D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\rtl\cpu\rv32_pkg.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\rtl\cpu\alu.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\rtl\cpu\register_file.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\rtl\cpu\instruction_decoder.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\rtl\cpu\immediate_generator.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\rtl\cpu\control_unit.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\rtl\cpu\branch_unit.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\rtl\cpu\pc.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\rtl\cpu\load_store_unit.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\rtl\cpu\riscv_core.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\rtl\memory\instruction_memory.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\tb\axi_lite_if.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\rtl\memory\sram.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\rtl\axi\axi_lite_master.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\rtl\axi\axi_lite_slave.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\rtl\riscv_soc_top.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\tb\axi_delay.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\tb\axi_varying_delay.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\tb\axi_protocol_checker.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\tb\tb_pkg.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\tb\cpu_tb_pkg.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\tb\tb_top.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\tb\tests\unit_test.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\tb\tests\register_file_test.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\tb\tests\decode_test.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\tb\tests\control_test.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\tb\tests\cpu_test.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\tb\tests\sram_test.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\tb\tests\axi_slave_test.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\tb\tests\axi_master_test.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\tb\tests\axi_reset_test.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\tb\tests\soc_integration_test.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\tb\tests\cpu_isa_test.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\tb\tests\delayed_core_test.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\tb\tests\varying_latency_core_test.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\tb\tests\fault_test.sv 
+-- Compiling package rv32_pkg
+-- Compiling module alu
+-- Importing package rv32_pkg
+-- Compiling module register_file
+-- Compiling module instruction_decoder
+-- Compiling module immediate_generator
+-- Compiling module control_unit
+-- Compiling module branch_unit
+-- Compiling module pc
+-- Compiling module load_store_unit
+-- Compiling module riscv_core
+-- Compiling module instruction_memory
+-- Compiling interface axi_lite_if
+-- Compiling module sram
+-- Compiling module axi_lite_master
+-- Compiling module axi_lite_slave
+-- Compiling module riscv_soc_top
+-- Compiling module axi_delay
+-- Compiling module axi_varying_delay
+-- Compiling module axi_protocol_checker
+-- Compiling package tb_pkg
+-- Compiling package cpu_tb_pkg
+-- Compiling module tb_top
+-- Importing package tb_pkg
+-- Compiling module unit_test
+-- Compiling module register_file_test
+-- Compiling module decode_test
+-- Compiling module control_test
+-- Compiling module cpu_test
+-- Compiling module sram_test
+-- Compiling module axi_slave_test
+-- Compiling module axi_master_test
+-- Compiling module axi_reset_test
+-- Compiling module soc_integration_test
+-- Compiling module cpu_isa_test
+-- Importing package cpu_tb_pkg
+-- Compiling module delayed_core_test
+-- Compiling module varying_latency_core_test
+-- Compiling module fault_test
+
+Top level modules:
+	tb_top
+	unit_test
+	register_file_test
+	decode_test
+	control_test
+	cpu_test
+	sram_test
+	axi_slave_test
+	axi_master_test
+	axi_reset_test
+	soc_integration_test
+	cpu_isa_test
+	delayed_core_test
+	varying_latency_core_test
+	fault_test
+End time: 15:33:24 on Nov 30,2026, Elapsed time: 0:00:01
+Errors: 0, Warnings: 0

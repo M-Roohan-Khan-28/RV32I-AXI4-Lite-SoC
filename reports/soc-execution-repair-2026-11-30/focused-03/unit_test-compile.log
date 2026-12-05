@@ -1,0 +1,12 @@
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+Start time: 15:32:34 on Nov 30,2026
+vlog -sv "+incdir+D:\rk-soc-261130-9d6c42\repair-261130-a41e07\repo\tb" D:\rk-soc-261130-9d6c42\repair-261130-a41e07\repo\rtl\cpu\rv32_pkg.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\repo\rtl\cpu\alu.sv D:\rk-soc-261130-9d6c42\repair-261130-a41e07\repo\tb\tests\unit_test.sv 
+-- Compiling package rv32_pkg
+-- Compiling module alu
+-- Importing package rv32_pkg
+-- Compiling module unit_test
+
+Top level modules:
+	unit_test
+End time: 15:32:34 on Nov 30,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0

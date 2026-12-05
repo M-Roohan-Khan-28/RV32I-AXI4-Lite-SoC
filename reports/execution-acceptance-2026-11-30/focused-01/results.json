@@ -1,0 +1,1971 @@
+{
+  "status": "PASS",
+  "inventory": [
+    "finalization_timely",
+    "finalization_immediate_error",
+    "finalization_late",
+    "finalization_delayed_ack",
+    "finalization_missing_ack",
+    "provisional_failed_worker",
+    "provisional_failed_enclosure",
+    "qualification_wrong_revision",
+    "qualification_wrong_hash",
+    "qualification_missing_case",
+    "qualification_duplicate_case",
+    "qualification_wrong_outcome",
+    "qualification_missing_observation",
+    "qualification_provisional_only",
+    "qualification_rejection_suppresses"
+  ],
+  "complete_inventory": false,
+  "cases": [
+    {
+      "name": "finalization_timely",
+      "status": "PASS",
+      "started_at": 3374679.8523316,
+      "kind": "real file I/O",
+      "caller_elapsed": 0.029888200107961893,
+      "finished_at": 3374679.8856273
+    },
+    {
+      "name": "finalization_immediate_error",
+      "status": "PASS",
+      "started_at": 3374679.8856626,
+      "kind": "real file I/O",
+      "diagnostic": "FINALIZATION_ERROR: PermissionError(13, 'Permission denied')",
+      "observations": [
+        {
+          "phase": "caller_start",
+          "at": 3374679.8931438,
+          "deadline": 3374684.8931422
+        },
+        {
+          "phase": "operation_start",
+          "at": 3374679.893344
+        },
+        {
+          "phase": "open_start",
+          "at": 3374679.8933453
+        },
+        {
+          "phase": "operation_completed",
+          "at": 3374679.8934522,
+          "error": "PermissionError(13, 'Permission denied')"
+        },
+        {
+          "phase": "ack_emission_enter",
+          "at": 3374679.8934538
+        },
+        {
+          "phase": "ack_emission_return",
+          "at": 3374679.8934566
+        },
+        {
+          "phase": "wait_enter",
+          "at": 3374679.8935282
+        },
+        {
+          "phase": "ack_received",
+          "at": 3374679.8935326,
+          "received": true,
+          "thread_alive": false
+        },
+        {
+          "phase": "caller_decision",
+          "at": 3374679.8935359,
+          "accepted": false
+        }
+      ],
+      "caller_elapsed": 0.0005420995876193047,
+      "finished_at": 3374679.8936601
+    },
+    {
+      "name": "finalization_late",
+      "status": "PASS",
+      "started_at": 3374679.8936702,
+      "kind": "controlled in-memory thread/ack timing; no filesystem attribution",
+      "diagnostic": "FINALIZATION_UNCONFIRMED",
+      "observations": [
+        {
+          "phase": "caller_start",
+          "at": 3374679.8984422,
+          "deadline": 3374680.0984383
+        },
+        {
+          "phase": "operation_start",
+          "at": 3374679.8987462
+        },
+        {
+          "phase": "wait_enter",
+          "at": 3374679.8987684
+        },
+        {
+          "phase": "ack_received",
+          "at": 3374680.0998269,
+          "received": false,
+          "thread_alive": true
+        },
+        {
+          "phase": "caller_decision",
+          "at": 3374680.0998355,
+          "accepted": false
+        }
+      ],
+      "caller_elapsed": 0.20147080020979047,
+      "later_callback_completed": true,
+      "later_observations": [
+        {
+          "phase": "caller_start",
+          "at": 3374679.8984422,
+          "deadline": 3374680.0984383
+        },
+        {
+          "phase": "operation_start",
+          "at": 3374679.8987462
+        },
+        {
+          "phase": "wait_enter",
+          "at": 3374679.8987684
+        },
+        {
+          "phase": "ack_received",
+          "at": 3374680.0998269,
+          "received": false,
+          "thread_alive": true
+        },
+        {
+          "phase": "caller_decision",
+          "at": 3374680.0998355,
+          "accepted": false
+        },
+        {
+          "phase": "operation_completed",
+          "at": 3374680.2992394,
+          "error": null
+        },
+        {
+          "phase": "ack_emission_enter",
+          "at": 3374680.2992416
+        },
+        {
+          "phase": "ack_emission_return",
+          "at": 3374680.2992436
+        }
+      ],
+      "finished_at": 3374680.749854
+    },
+    {
+      "name": "finalization_delayed_ack",
+      "status": "PASS",
+      "started_at": 3374680.7499842,
+      "kind": "controlled in-memory thread/ack timing; no filesystem attribution",
+      "diagnostic": "FINALIZATION_UNCONFIRMED",
+      "observations": [
+        {
+          "phase": "caller_start",
+          "at": 3374680.7522891,
+          "deadline": 3374680.9522836003
+        },
+        {
+          "phase": "operation_start",
+          "at": 3374680.7527727
+        },
+        {
+          "phase": "operation_completed",
+          "at": 3374680.752796,
+          "error": null
+        },
+        {
+          "phase": "injected_delayed_ack",
+          "at": 3374680.7527986
+        },
+        {
+          "phase": "wait_enter",
+          "at": 3374680.7528484
+        },
+        {
+          "phase": "ack_received",
+          "at": 3374680.9593361,
+          "received": false,
+          "thread_alive": true
+        },
+        {
+          "phase": "caller_decision",
+          "at": 3374680.9593405,
+          "accepted": false
+        }
+      ],
+      "caller_elapsed": 0.20709680020809174,
+      "later_callback_completed": true,
+      "later_observations": [
+        {
+          "phase": "caller_start",
+          "at": 3374680.7522891,
+          "deadline": 3374680.9522836003
+        },
+        {
+          "phase": "operation_start",
+          "at": 3374680.7527727
+        },
+        {
+          "phase": "operation_completed",
+          "at": 3374680.752796,
+          "error": null
+        },
+        {
+          "phase": "injected_delayed_ack",
+          "at": 3374680.7527986
+        },
+        {
+          "phase": "wait_enter",
+          "at": 3374680.7528484
+        },
+        {
+          "phase": "ack_received",
+          "at": 3374680.9593361,
+          "received": false,
+          "thread_alive": true
+        },
+        {
+          "phase": "caller_decision",
+          "at": 3374680.9593405,
+          "accepted": false
+        },
+        {
+          "phase": "ack_emission_enter",
+          "at": 3374681.1534332
+        },
+        {
+          "phase": "ack_emission_return",
+          "at": 3374681.1534556
+        }
+      ],
+      "finished_at": 3374681.409847
+    },
+    {
+      "name": "finalization_missing_ack",
+      "status": "PASS",
+      "started_at": 3374681.4099856,
+      "kind": "controlled in-memory thread/ack timing; no filesystem attribution",
+      "diagnostic": "FINALIZATION_UNCONFIRMED",
+      "observations": [
+        {
+          "phase": "caller_start",
+          "at": 3374681.4140911,
+          "deadline": 3374681.6140852002
+        },
+        {
+          "phase": "operation_start",
+          "at": 3374681.4146015
+        },
+        {
+          "phase": "operation_completed",
+          "at": 3374681.4146202,
+          "error": null
+        },
+        {
+          "phase": "injected_missing_ack",
+          "at": 3374681.4146227
+        },
+        {
+          "phase": "wait_enter",
+          "at": 3374681.4147055
+        },
+        {
+          "phase": "ack_received",
+          "at": 3374681.6292242,
+          "received": false,
+          "thread_alive": false
+        },
+        {
+          "phase": "caller_decision",
+          "at": 3374681.6292288,
+          "accepted": false
+        }
+      ],
+      "caller_elapsed": 0.21521739987656474,
+      "later_callback_completed": true,
+      "later_observations": [
+        {
+          "phase": "caller_start",
+          "at": 3374681.4140911,
+          "deadline": 3374681.6140852002
+        },
+        {
+          "phase": "operation_start",
+          "at": 3374681.4146015
+        },
+        {
+          "phase": "operation_completed",
+          "at": 3374681.4146202,
+          "error": null
+        },
+        {
+          "phase": "injected_missing_ack",
+          "at": 3374681.4146227
+        },
+        {
+          "phase": "wait_enter",
+          "at": 3374681.4147055
+        },
+        {
+          "phase": "ack_received",
+          "at": 3374681.6292242,
+          "received": false,
+          "thread_alive": false
+        },
+        {
+          "phase": "caller_decision",
+          "at": 3374681.6292288,
+          "accepted": false
+        }
+      ],
+      "finished_at": 3374682.0796711
+    },
+    {
+      "name": "provisional_failed_worker",
+      "status": "PASS",
+      "started_at": 3374682.0798039,
+      "kind": "synthetic decision fixture; no HDL or native cleanup claim",
+      "diagnostic": "QUALIFICATION_WORKER_FAILED",
+      "old_accepts": true,
+      "corrected_accepts": false,
+      "simulator_launches": [],
+      "fixture": {
+        "candidate": {
+          "status": "PASS",
+          "acceptance": "CANDIDATE_ONLY",
+          "inventory": [
+            "historical_case_0",
+            "historical_case_1",
+            "historical_case_2",
+            "historical_case_3",
+            "historical_case_4",
+            "historical_case_5",
+            "historical_case_6",
+            "historical_case_7",
+            "historical_case_8",
+            "historical_case_9",
+            "historical_case_10",
+            "historical_case_11",
+            "historical_case_12",
+            "historical_case_13",
+            "historical_case_14",
+            "historical_case_15"
+          ],
+          "complete_inventory": true,
+          "cases": [
+            {
+              "name": "historical_case_0",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_1",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_2",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_3",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_4",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_5",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_6",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_7",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_8",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_9",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_10",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_11",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_12",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_13",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_14",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_15",
+              "status": "PASS"
+            }
+          ],
+          "counts": {
+            "PASS": 16,
+            "FAIL": 0,
+            "NOT RUN": 0
+          },
+          "provenance": {
+            "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "inputs": {
+              "executor": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            }
+          }
+        },
+        "controller": {
+          "acceptance": "CANDIDATE_ONLY",
+          "worker": {
+            "status": "COMPLETE",
+            "process_complete": true,
+            "exit_code": 1,
+            "unresolved_owned": [],
+            "owned": [
+              {
+                "wait": 0
+              }
+            ]
+          }
+        },
+        "observation": {
+          "schema": "soc-execution-evidence-v1",
+          "controller": {
+            "status": "COMPLETE",
+            "process_complete": true,
+            "exit_code": 0,
+            "unresolved_owned": [],
+            "owned": [
+              {
+                "wait": 0
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "inputs": {
+          "executor": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "expected_names": [
+        "historical_case_0",
+        "historical_case_1",
+        "historical_case_2",
+        "historical_case_3",
+        "historical_case_4",
+        "historical_case_5",
+        "historical_case_6",
+        "historical_case_7",
+        "historical_case_8",
+        "historical_case_9",
+        "historical_case_10",
+        "historical_case_11",
+        "historical_case_12",
+        "historical_case_13",
+        "historical_case_14",
+        "historical_case_15"
+      ],
+      "finished_at": 3374682.0856656
+    },
+    {
+      "name": "provisional_failed_enclosure",
+      "status": "PASS",
+      "started_at": 3374682.085762,
+      "kind": "synthetic decision fixture; no HDL or native cleanup claim",
+      "diagnostic": "QUALIFICATION_ENCLOSING_EXECUTION_FAILED",
+      "old_accepts": true,
+      "corrected_accepts": false,
+      "simulator_launches": [],
+      "fixture": {
+        "candidate": {
+          "status": "PASS",
+          "acceptance": "CANDIDATE_ONLY",
+          "inventory": [
+            "historical_case_0",
+            "historical_case_1",
+            "historical_case_2",
+            "historical_case_3",
+            "historical_case_4",
+            "historical_case_5",
+            "historical_case_6",
+            "historical_case_7",
+            "historical_case_8",
+            "historical_case_9",
+            "historical_case_10",
+            "historical_case_11",
+            "historical_case_12",
+            "historical_case_13",
+            "historical_case_14",
+            "historical_case_15"
+          ],
+          "complete_inventory": true,
+          "cases": [
+            {
+              "name": "historical_case_0",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_1",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_2",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_3",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_4",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_5",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_6",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_7",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_8",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_9",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_10",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_11",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_12",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_13",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_14",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_15",
+              "status": "PASS"
+            }
+          ],
+          "counts": {
+            "PASS": 16,
+            "FAIL": 0,
+            "NOT RUN": 0
+          },
+          "provenance": {
+            "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "inputs": {
+              "executor": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            }
+          }
+        },
+        "controller": {
+          "acceptance": "CANDIDATE_ONLY",
+          "worker": {
+            "status": "COMPLETE",
+            "process_complete": true,
+            "exit_code": 0,
+            "unresolved_owned": [],
+            "owned": [
+              {
+                "wait": 0
+              }
+            ]
+          }
+        },
+        "observation": {
+          "schema": "soc-execution-evidence-v1",
+          "controller": {
+            "status": "COMPLETE",
+            "process_complete": true,
+            "exit_code": 1,
+            "unresolved_owned": [],
+            "owned": [
+              {
+                "wait": 0
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "inputs": {
+          "executor": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "expected_names": [
+        "historical_case_0",
+        "historical_case_1",
+        "historical_case_2",
+        "historical_case_3",
+        "historical_case_4",
+        "historical_case_5",
+        "historical_case_6",
+        "historical_case_7",
+        "historical_case_8",
+        "historical_case_9",
+        "historical_case_10",
+        "historical_case_11",
+        "historical_case_12",
+        "historical_case_13",
+        "historical_case_14",
+        "historical_case_15"
+      ],
+      "finished_at": 3374682.0883745
+    },
+    {
+      "name": "qualification_wrong_revision",
+      "status": "PASS",
+      "started_at": 3374682.0884661,
+      "kind": "synthetic decision fixture; no HDL or native cleanup claim",
+      "diagnostic": "QUALIFICATION_PROVENANCE_MISMATCH",
+      "old_accepts": true,
+      "corrected_accepts": false,
+      "simulator_launches": [],
+      "fixture": {
+        "candidate": {
+          "status": "PASS",
+          "acceptance": "CANDIDATE_ONLY",
+          "inventory": [
+            "historical_case_0",
+            "historical_case_1",
+            "historical_case_2",
+            "historical_case_3",
+            "historical_case_4",
+            "historical_case_5",
+            "historical_case_6",
+            "historical_case_7",
+            "historical_case_8",
+            "historical_case_9",
+            "historical_case_10",
+            "historical_case_11",
+            "historical_case_12",
+            "historical_case_13",
+            "historical_case_14",
+            "historical_case_15"
+          ],
+          "complete_inventory": true,
+          "cases": [
+            {
+              "name": "historical_case_0",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_1",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_2",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_3",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_4",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_5",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_6",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_7",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_8",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_9",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_10",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_11",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_12",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_13",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_14",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_15",
+              "status": "PASS"
+            }
+          ],
+          "counts": {
+            "PASS": 16,
+            "FAIL": 0,
+            "NOT RUN": 0
+          },
+          "provenance": {
+            "revision": "cccccccccccccccccccccccccccccccccccccccc",
+            "inputs": {
+              "executor": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            }
+          }
+        },
+        "controller": {
+          "acceptance": "CANDIDATE_ONLY",
+          "worker": {
+            "status": "COMPLETE",
+            "process_complete": true,
+            "exit_code": 0,
+            "unresolved_owned": [],
+            "owned": [
+              {
+                "wait": 0
+              }
+            ]
+          }
+        },
+        "observation": {
+          "schema": "soc-execution-evidence-v1",
+          "controller": {
+            "status": "COMPLETE",
+            "process_complete": true,
+            "exit_code": 0,
+            "unresolved_owned": [],
+            "owned": [
+              {
+                "wait": 0
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "inputs": {
+          "executor": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "expected_names": [
+        "historical_case_0",
+        "historical_case_1",
+        "historical_case_2",
+        "historical_case_3",
+        "historical_case_4",
+        "historical_case_5",
+        "historical_case_6",
+        "historical_case_7",
+        "historical_case_8",
+        "historical_case_9",
+        "historical_case_10",
+        "historical_case_11",
+        "historical_case_12",
+        "historical_case_13",
+        "historical_case_14",
+        "historical_case_15"
+      ],
+      "finished_at": 3374682.0935
+    },
+    {
+      "name": "qualification_wrong_hash",
+      "status": "PASS",
+      "started_at": 3374682.0935746,
+      "kind": "synthetic decision fixture; no HDL or native cleanup claim",
+      "diagnostic": "QUALIFICATION_PROVENANCE_MISMATCH",
+      "old_accepts": true,
+      "corrected_accepts": false,
+      "simulator_launches": [],
+      "fixture": {
+        "candidate": {
+          "status": "PASS",
+          "acceptance": "CANDIDATE_ONLY",
+          "inventory": [
+            "historical_case_0",
+            "historical_case_1",
+            "historical_case_2",
+            "historical_case_3",
+            "historical_case_4",
+            "historical_case_5",
+            "historical_case_6",
+            "historical_case_7",
+            "historical_case_8",
+            "historical_case_9",
+            "historical_case_10",
+            "historical_case_11",
+            "historical_case_12",
+            "historical_case_13",
+            "historical_case_14",
+            "historical_case_15"
+          ],
+          "complete_inventory": true,
+          "cases": [
+            {
+              "name": "historical_case_0",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_1",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_2",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_3",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_4",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_5",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_6",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_7",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_8",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_9",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_10",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_11",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_12",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_13",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_14",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_15",
+              "status": "PASS"
+            }
+          ],
+          "counts": {
+            "PASS": 16,
+            "FAIL": 0,
+            "NOT RUN": 0
+          },
+          "provenance": {
+            "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "inputs": {
+              "executor": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+            }
+          }
+        },
+        "controller": {
+          "acceptance": "CANDIDATE_ONLY",
+          "worker": {
+            "status": "COMPLETE",
+            "process_complete": true,
+            "exit_code": 0,
+            "unresolved_owned": [],
+            "owned": [
+              {
+                "wait": 0
+              }
+            ]
+          }
+        },
+        "observation": {
+          "schema": "soc-execution-evidence-v1",
+          "controller": {
+            "status": "COMPLETE",
+            "process_complete": true,
+            "exit_code": 0,
+            "unresolved_owned": [],
+            "owned": [
+              {
+                "wait": 0
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "inputs": {
+          "executor": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "expected_names": [
+        "historical_case_0",
+        "historical_case_1",
+        "historical_case_2",
+        "historical_case_3",
+        "historical_case_4",
+        "historical_case_5",
+        "historical_case_6",
+        "historical_case_7",
+        "historical_case_8",
+        "historical_case_9",
+        "historical_case_10",
+        "historical_case_11",
+        "historical_case_12",
+        "historical_case_13",
+        "historical_case_14",
+        "historical_case_15"
+      ],
+      "finished_at": 3374682.0957149
+    },
+    {
+      "name": "qualification_missing_case",
+      "status": "PASS",
+      "started_at": 3374682.095809,
+      "kind": "synthetic decision fixture; no HDL or native cleanup claim",
+      "diagnostic": "QUALIFICATION_CASE_NAMES_MISMATCH",
+      "old_accepts": true,
+      "corrected_accepts": false,
+      "simulator_launches": [],
+      "fixture": {
+        "candidate": {
+          "status": "PASS",
+          "acceptance": "CANDIDATE_ONLY",
+          "inventory": [
+            "historical_case_0",
+            "historical_case_1",
+            "historical_case_2",
+            "historical_case_3",
+            "historical_case_4",
+            "historical_case_5",
+            "historical_case_6",
+            "historical_case_7",
+            "historical_case_8",
+            "historical_case_9",
+            "historical_case_10",
+            "historical_case_11",
+            "historical_case_12",
+            "historical_case_13",
+            "historical_case_14",
+            "historical_case_15"
+          ],
+          "complete_inventory": true,
+          "cases": [
+            {
+              "name": "historical_case_0",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_1",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_2",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_3",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_4",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_5",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_6",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_7",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_8",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_9",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_10",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_11",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_12",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_13",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_14",
+              "status": "PASS"
+            }
+          ],
+          "counts": {
+            "PASS": 16,
+            "FAIL": 0,
+            "NOT RUN": 0
+          },
+          "provenance": {
+            "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "inputs": {
+              "executor": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            }
+          }
+        },
+        "controller": {
+          "acceptance": "CANDIDATE_ONLY",
+          "worker": {
+            "status": "COMPLETE",
+            "process_complete": true,
+            "exit_code": 0,
+            "unresolved_owned": [],
+            "owned": [
+              {
+                "wait": 0
+              }
+            ]
+          }
+        },
+        "observation": {
+          "schema": "soc-execution-evidence-v1",
+          "controller": {
+            "status": "COMPLETE",
+            "process_complete": true,
+            "exit_code": 0,
+            "unresolved_owned": [],
+            "owned": [
+              {
+                "wait": 0
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "inputs": {
+          "executor": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "expected_names": [
+        "historical_case_0",
+        "historical_case_1",
+        "historical_case_2",
+        "historical_case_3",
+        "historical_case_4",
+        "historical_case_5",
+        "historical_case_6",
+        "historical_case_7",
+        "historical_case_8",
+        "historical_case_9",
+        "historical_case_10",
+        "historical_case_11",
+        "historical_case_12",
+        "historical_case_13",
+        "historical_case_14",
+        "historical_case_15"
+      ],
+      "finished_at": 3374682.1010917
+    },
+    {
+      "name": "qualification_duplicate_case",
+      "status": "PASS",
+      "started_at": 3374682.1011932,
+      "kind": "synthetic decision fixture; no HDL or native cleanup claim",
+      "diagnostic": "QUALIFICATION_CASE_NAMES_MISMATCH",
+      "old_accepts": true,
+      "corrected_accepts": false,
+      "simulator_launches": [],
+      "fixture": {
+        "candidate": {
+          "status": "PASS",
+          "acceptance": "CANDIDATE_ONLY",
+          "inventory": [
+            "historical_case_0",
+            "historical_case_1",
+            "historical_case_2",
+            "historical_case_3",
+            "historical_case_4",
+            "historical_case_5",
+            "historical_case_6",
+            "historical_case_7",
+            "historical_case_8",
+            "historical_case_9",
+            "historical_case_10",
+            "historical_case_11",
+            "historical_case_12",
+            "historical_case_13",
+            "historical_case_14",
+            "historical_case_15"
+          ],
+          "complete_inventory": true,
+          "cases": [
+            {
+              "name": "historical_case_0",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_1",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_2",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_3",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_4",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_5",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_6",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_7",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_8",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_9",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_10",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_11",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_12",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_13",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_14",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_0",
+              "status": "PASS"
+            }
+          ],
+          "counts": {
+            "PASS": 16,
+            "FAIL": 0,
+            "NOT RUN": 0
+          },
+          "provenance": {
+            "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "inputs": {
+              "executor": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            }
+          }
+        },
+        "controller": {
+          "acceptance": "CANDIDATE_ONLY",
+          "worker": {
+            "status": "COMPLETE",
+            "process_complete": true,
+            "exit_code": 0,
+            "unresolved_owned": [],
+            "owned": [
+              {
+                "wait": 0
+              }
+            ]
+          }
+        },
+        "observation": {
+          "schema": "soc-execution-evidence-v1",
+          "controller": {
+            "status": "COMPLETE",
+            "process_complete": true,
+            "exit_code": 0,
+            "unresolved_owned": [],
+            "owned": [
+              {
+                "wait": 0
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "inputs": {
+          "executor": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "expected_names": [
+        "historical_case_0",
+        "historical_case_1",
+        "historical_case_2",
+        "historical_case_3",
+        "historical_case_4",
+        "historical_case_5",
+        "historical_case_6",
+        "historical_case_7",
+        "historical_case_8",
+        "historical_case_9",
+        "historical_case_10",
+        "historical_case_11",
+        "historical_case_12",
+        "historical_case_13",
+        "historical_case_14",
+        "historical_case_15"
+      ],
+      "finished_at": 3374682.1035103
+    },
+    {
+      "name": "qualification_wrong_outcome",
+      "status": "PASS",
+      "started_at": 3374682.1036122,
+      "kind": "synthetic decision fixture; no HDL or native cleanup claim",
+      "diagnostic": "QUALIFICATION_CASE_OUTCOME_FAILED",
+      "old_accepts": true,
+      "corrected_accepts": false,
+      "simulator_launches": [],
+      "fixture": {
+        "candidate": {
+          "status": "PASS",
+          "acceptance": "CANDIDATE_ONLY",
+          "inventory": [
+            "historical_case_0",
+            "historical_case_1",
+            "historical_case_2",
+            "historical_case_3",
+            "historical_case_4",
+            "historical_case_5",
+            "historical_case_6",
+            "historical_case_7",
+            "historical_case_8",
+            "historical_case_9",
+            "historical_case_10",
+            "historical_case_11",
+            "historical_case_12",
+            "historical_case_13",
+            "historical_case_14",
+            "historical_case_15"
+          ],
+          "complete_inventory": true,
+          "cases": [
+            {
+              "name": "historical_case_0",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_1",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_2",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_3",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_4",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_5",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_6",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_7",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_8",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_9",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_10",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_11",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_12",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_13",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_14",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_15",
+              "status": "NOT RUN"
+            }
+          ],
+          "counts": {
+            "PASS": 16,
+            "FAIL": 0,
+            "NOT RUN": 0
+          },
+          "provenance": {
+            "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "inputs": {
+              "executor": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            }
+          }
+        },
+        "controller": {
+          "acceptance": "CANDIDATE_ONLY",
+          "worker": {
+            "status": "COMPLETE",
+            "process_complete": true,
+            "exit_code": 0,
+            "unresolved_owned": [],
+            "owned": [
+              {
+                "wait": 0
+              }
+            ]
+          }
+        },
+        "observation": {
+          "schema": "soc-execution-evidence-v1",
+          "controller": {
+            "status": "COMPLETE",
+            "process_complete": true,
+            "exit_code": 0,
+            "unresolved_owned": [],
+            "owned": [
+              {
+                "wait": 0
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "inputs": {
+          "executor": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "expected_names": [
+        "historical_case_0",
+        "historical_case_1",
+        "historical_case_2",
+        "historical_case_3",
+        "historical_case_4",
+        "historical_case_5",
+        "historical_case_6",
+        "historical_case_7",
+        "historical_case_8",
+        "historical_case_9",
+        "historical_case_10",
+        "historical_case_11",
+        "historical_case_12",
+        "historical_case_13",
+        "historical_case_14",
+        "historical_case_15"
+      ],
+      "finished_at": 3374682.10795
+    },
+    {
+      "name": "qualification_missing_observation",
+      "status": "PASS",
+      "started_at": 3374682.1080245,
+      "kind": "synthetic decision fixture; no HDL or native cleanup claim",
+      "diagnostic": "QUALIFICATION_OBSERVATION_MISSING",
+      "old_accepts": true,
+      "corrected_accepts": false,
+      "simulator_launches": [],
+      "fixture": {
+        "candidate": {
+          "status": "PASS",
+          "acceptance": "CANDIDATE_ONLY",
+          "inventory": [
+            "historical_case_0",
+            "historical_case_1",
+            "historical_case_2",
+            "historical_case_3",
+            "historical_case_4",
+            "historical_case_5",
+            "historical_case_6",
+            "historical_case_7",
+            "historical_case_8",
+            "historical_case_9",
+            "historical_case_10",
+            "historical_case_11",
+            "historical_case_12",
+            "historical_case_13",
+            "historical_case_14",
+            "historical_case_15"
+          ],
+          "complete_inventory": true,
+          "cases": [
+            {
+              "name": "historical_case_0",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_1",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_2",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_3",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_4",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_5",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_6",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_7",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_8",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_9",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_10",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_11",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_12",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_13",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_14",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_15",
+              "status": "PASS"
+            }
+          ],
+          "counts": {
+            "PASS": 16,
+            "FAIL": 0,
+            "NOT RUN": 0
+          },
+          "provenance": {
+            "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "inputs": {
+              "executor": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            }
+          }
+        },
+        "controller": {
+          "acceptance": "CANDIDATE_ONLY",
+          "worker": {
+            "status": "COMPLETE",
+            "process_complete": true,
+            "exit_code": 0,
+            "unresolved_owned": [],
+            "owned": [
+              {
+                "wait": 0
+              }
+            ]
+          }
+        },
+        "observation": null
+      },
+      "expected": {
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "inputs": {
+          "executor": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "expected_names": [
+        "historical_case_0",
+        "historical_case_1",
+        "historical_case_2",
+        "historical_case_3",
+        "historical_case_4",
+        "historical_case_5",
+        "historical_case_6",
+        "historical_case_7",
+        "historical_case_8",
+        "historical_case_9",
+        "historical_case_10",
+        "historical_case_11",
+        "historical_case_12",
+        "historical_case_13",
+        "historical_case_14",
+        "historical_case_15"
+      ],
+      "finished_at": 3374682.1121613
+    },
+    {
+      "name": "qualification_provisional_only",
+      "status": "PASS",
+      "started_at": 3374682.1122056,
+      "kind": "synthetic decision fixture; no HDL or native cleanup claim",
+      "diagnostic": "QUALIFICATION_CANDIDATE_INVALID",
+      "old_accepts": true,
+      "corrected_accepts": false,
+      "simulator_launches": [],
+      "fixture": {
+        "candidate": {
+          "status": "PASS",
+          "inventory": [
+            "historical_case_0",
+            "historical_case_1",
+            "historical_case_2",
+            "historical_case_3",
+            "historical_case_4",
+            "historical_case_5",
+            "historical_case_6",
+            "historical_case_7",
+            "historical_case_8",
+            "historical_case_9",
+            "historical_case_10",
+            "historical_case_11",
+            "historical_case_12",
+            "historical_case_13",
+            "historical_case_14",
+            "historical_case_15"
+          ],
+          "complete_inventory": true,
+          "cases": [
+            {
+              "name": "historical_case_0",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_1",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_2",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_3",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_4",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_5",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_6",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_7",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_8",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_9",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_10",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_11",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_12",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_13",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_14",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_15",
+              "status": "PASS"
+            }
+          ],
+          "counts": {
+            "PASS": 16,
+            "FAIL": 0,
+            "NOT RUN": 0
+          },
+          "provenance": {
+            "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "inputs": {
+              "executor": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            }
+          }
+        },
+        "controller": {
+          "acceptance": "CANDIDATE_ONLY",
+          "worker": {
+            "status": "COMPLETE",
+            "process_complete": true,
+            "exit_code": 0,
+            "unresolved_owned": [],
+            "owned": [
+              {
+                "wait": 0
+              }
+            ]
+          }
+        },
+        "observation": {
+          "schema": "soc-execution-evidence-v1",
+          "controller": {
+            "status": "COMPLETE",
+            "process_complete": true,
+            "exit_code": 0,
+            "unresolved_owned": [],
+            "owned": [
+              {
+                "wait": 0
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "inputs": {
+          "executor": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "expected_names": [
+        "historical_case_0",
+        "historical_case_1",
+        "historical_case_2",
+        "historical_case_3",
+        "historical_case_4",
+        "historical_case_5",
+        "historical_case_6",
+        "historical_case_7",
+        "historical_case_8",
+        "historical_case_9",
+        "historical_case_10",
+        "historical_case_11",
+        "historical_case_12",
+        "historical_case_13",
+        "historical_case_14",
+        "historical_case_15"
+      ],
+      "finished_at": 3374682.1148171
+    },
+    {
+      "name": "qualification_rejection_suppresses",
+      "status": "PASS",
+      "started_at": 3374682.1148681,
+      "kind": "synthetic decision fixture; no HDL or native cleanup claim",
+      "diagnostic": "QUALIFICATION_OBSERVATION_MISSING",
+      "old_accepts": true,
+      "corrected_accepts": false,
+      "simulator_launches": [],
+      "fixture": {
+        "candidate": {
+          "status": "PASS",
+          "acceptance": "CANDIDATE_ONLY",
+          "inventory": [
+            "historical_case_0",
+            "historical_case_1",
+            "historical_case_2",
+            "historical_case_3",
+            "historical_case_4",
+            "historical_case_5",
+            "historical_case_6",
+            "historical_case_7",
+            "historical_case_8",
+            "historical_case_9",
+            "historical_case_10",
+            "historical_case_11",
+            "historical_case_12",
+            "historical_case_13",
+            "historical_case_14",
+            "historical_case_15"
+          ],
+          "complete_inventory": true,
+          "cases": [
+            {
+              "name": "historical_case_0",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_1",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_2",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_3",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_4",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_5",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_6",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_7",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_8",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_9",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_10",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_11",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_12",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_13",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_14",
+              "status": "PASS"
+            },
+            {
+              "name": "historical_case_15",
+              "status": "PASS"
+            }
+          ],
+          "counts": {
+            "PASS": 16,
+            "FAIL": 0,
+            "NOT RUN": 0
+          },
+          "provenance": {
+            "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "inputs": {
+              "executor": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            }
+          }
+        },
+        "controller": {
+          "acceptance": "CANDIDATE_ONLY",
+          "worker": {
+            "status": "COMPLETE",
+            "process_complete": true,
+            "exit_code": 0,
+            "unresolved_owned": [],
+            "owned": [
+              {
+                "wait": 0
+              }
+            ]
+          }
+        },
+        "observation": null
+      },
+      "expected": {
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "inputs": {
+          "executor": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "expected_names": [
+        "historical_case_0",
+        "historical_case_1",
+        "historical_case_2",
+        "historical_case_3",
+        "historical_case_4",
+        "historical_case_5",
+        "historical_case_6",
+        "historical_case_7",
+        "historical_case_8",
+        "historical_case_9",
+        "historical_case_10",
+        "historical_case_11",
+        "historical_case_12",
+        "historical_case_13",
+        "historical_case_14",
+        "historical_case_15"
+      ],
+      "finished_at": 3374682.1192121
+    }
+  ],
+  "started_at": 3374679.6788036,
+  "error": null,
+  "acceptance": "CANDIDATE_ONLY",
+  "provenance": {
+    "revision": "91c33f81f0f8817886a7618e25b2260efb01e540",
+    "inputs": {
+      "scripts/soc_exec.py": "fbcb3c75cad6ec520952093de37ce17217f57fcc0c6a320cb777c134bb5b33b1",
+      "scripts/soc_runner.py": "35692fe663fedc8bd707a9f7f8f1cc7eec74c590439746d262b5823d982904f4",
+      "scripts/qualify_soc_exec.py": "b5117ed04a8696fd49f8206ae6f06160018847d66b4827f14bc65d234eff6b5e",
+      "scripts/execution_evidence.py": "9fdc3e544a06fcef02fccfae4b79e9636fbb181a1e2f83f8fa280af4393ebd28",
+      "scripts/acceptance_controls.py": "6f8da763479b5b551fbddd1dc7dee0b0451d714a2da8d3b8d2d42ebf21e696a0",
+      "scripts/qualification_inventory.json": "38ba93bf382a2ea6043bb3aaaae63140a077a8cbb433757559a2cc6db407700f",
+      "scripts/observe_execution.py": "c238ded377b796dfe6d72b221cd16ef0f2e276de7708256790fd04099c53020f",
+      "scripts/run_checker_response_order.py": "9e0252517d8b1feabceafd8584a63a82f6378aeaec1453a4bf3a482fa6d45c10"
+    },
+    "python": {
+      "version": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+      "sha256": "cce21c0e8710e304273e98ac4b2b0f5aceb639acbcd2343cbaa5c4e81619c45b"
+    }
+  },
+  "finished_at": 3374682.1192767,
+  "counts": {
+    "PASS": 15,
+    "FAIL": 0,
+    "NOT RUN": 0
+  }
+}

@@ -1,0 +1,4628 @@
+{
+  "status": "PASS",
+  "source_revision": "9bcad21cd10b8e2edc2d721a881f927645f7dcbb",
+  "source_dirty": false,
+  "expected_runs": 24,
+  "passed_runs": 24,
+  "runs": [
+    {
+      "name": "unit_test",
+      "status": "PASS"
+    },
+    {
+      "name": "register_file_test",
+      "status": "PASS"
+    },
+    {
+      "name": "decode_test",
+      "status": "PASS"
+    },
+    {
+      "name": "control_test",
+      "status": "PASS"
+    },
+    {
+      "name": "cpu_test",
+      "status": "PASS"
+    },
+    {
+      "name": "sram_test",
+      "status": "PASS"
+    },
+    {
+      "name": "axi_slave_test",
+      "status": "PASS"
+    },
+    {
+      "name": "axi_master_test",
+      "status": "PASS"
+    },
+    {
+      "name": "axi_reset_test",
+      "status": "PASS"
+    },
+    {
+      "name": "soc_integration_test",
+      "status": "PASS"
+    },
+    {
+      "name": "cpu_isa_test",
+      "status": "PASS"
+    },
+    {
+      "name": "delayed_core_test",
+      "status": "PASS"
+    },
+    {
+      "name": "fault_test",
+      "status": "PASS"
+    },
+    {
+      "name": "tb_top",
+      "status": "PASS"
+    },
+    {
+      "name": "cpu_arithmetic",
+      "status": "PASS"
+    },
+    {
+      "name": "cpu_branch",
+      "status": "PASS"
+    },
+    {
+      "name": "cpu_load_store",
+      "status": "PASS"
+    },
+    {
+      "name": "master_address_first",
+      "status": "PASS"
+    },
+    {
+      "name": "master_together",
+      "status": "PASS"
+    },
+    {
+      "name": "oop_seed_17",
+      "status": "PASS"
+    },
+    {
+      "name": "oop_seed_2026",
+      "status": "PASS"
+    },
+    {
+      "name": "varying_latency_1",
+      "status": "PASS"
+    },
+    {
+      "name": "varying_latency_17",
+      "status": "PASS"
+    },
+    {
+      "name": "varying_latency_2026",
+      "status": "PASS"
+    }
+  ],
+  "checker_qualification": {
+    "status": "PASS",
+    "positive": 1,
+    "expected_negative": 8,
+    "exit_code": 0
+  },
+  "started_at": 3371483.5277059,
+  "budgets": {
+    "stage": 330,
+    "checker": 900,
+    "regression": 3900,
+    "qualification": 180
+  },
+  "commands": [
+    {
+      "label": "git-head",
+      "status": "PASS",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03",
+      "log": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\git-head.log",
+      "started_at": 3371483.5277227,
+      "deadline": 3371498.5277227,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3371483.5380735,
+          "pid": 44212,
+          "creation_filetime": 134405084030557709,
+          "handle": 472
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3371483.5381116
+        },
+        {
+          "event": "resumed",
+          "at": 3371483.5381191
+        },
+        {
+          "event": "member_retained",
+          "at": 3371483.5586423,
+          "pid": 48868,
+          "creation_filetime": 134405084030633184,
+          "handle": 480
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3371483.5793708
+        },
+        {
+          "event": "job_closed",
+          "at": 3371483.5794247,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 44212,
+          "creation_filetime": 134405084030557709,
+          "handle": 472,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371483.5793475
+        },
+        {
+          "pid": 48868,
+          "creation_filetime": 134405084030633184,
+          "handle": 480,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371483.5793598
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3371483.5793626,
+      "finished_at": 3371483.5880266,
+      "unresolved_owned": [],
+      "log_sha256": "871fdb192199f2097768af71f69de42d3459a8d800329a9e8f633b39ac83f120"
+    },
+    {
+      "label": "git-status",
+      "status": "PASS",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03",
+      "log": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\git-status.log",
+      "started_at": 3371483.592689,
+      "deadline": 3371498.592689,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3371483.601039,
+          "pid": 26400,
+          "creation_filetime": 134405084031208013,
+          "handle": 344
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3371483.6010746
+        },
+        {
+          "event": "resumed",
+          "at": 3371483.6010812
+        },
+        {
+          "event": "member_retained",
+          "at": 3371483.6215227,
+          "pid": 37224,
+          "creation_filetime": 134405084031262761,
+          "handle": 476
+        },
+        {
+          "event": "member_retained",
+          "at": 3371483.6417237,
+          "pid": 46384,
+          "creation_filetime": 134405084031449837,
+          "handle": 204
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3371483.6621701
+        },
+        {
+          "event": "job_closed",
+          "at": 3371483.6621961,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 26400,
+          "creation_filetime": 134405084031208013,
+          "handle": 344,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371483.6621419
+        },
+        {
+          "pid": 37224,
+          "creation_filetime": 134405084031262761,
+          "handle": 476,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371483.6621529
+        },
+        {
+          "pid": 46384,
+          "creation_filetime": 134405084031449837,
+          "handle": 204,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371483.6621608
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3371483.6621633,
+      "finished_at": 3371483.6677936,
+      "unresolved_owned": [],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "vsim-version",
+      "status": "PASS",
+      "argv": [
+        "C:\\intelFPGA\\20.1\\modelsim_ase\\win32aloem\\vsim.exe",
+        "-version"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03",
+      "log": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\vsim-version.log",
+      "started_at": 3371483.6818359,
+      "deadline": 3371498.6818359,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3371483.6881547,
+          "pid": 35868,
+          "creation_filetime": 134405084032065240,
+          "handle": 524
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3371483.6881872
+        },
+        {
+          "event": "resumed",
+          "at": 3371483.6881925
+        },
+        {
+          "event": "member_retained",
+          "at": 3371483.7085401,
+          "pid": 45720,
+          "creation_filetime": 134405084032155749,
+          "handle": 532
+        },
+        {
+          "event": "member_retained",
+          "at": 3371483.7288201,
+          "pid": 10308,
+          "creation_filetime": 134405084032356521,
+          "handle": 184
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3371483.7698214
+        },
+        {
+          "event": "job_closed",
+          "at": 3371483.7698426,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 35868,
+          "creation_filetime": 134405084032065240,
+          "handle": 524,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371483.7697929
+        },
+        {
+          "pid": 45720,
+          "creation_filetime": 134405084032155749,
+          "handle": 532,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371483.7698025
+        },
+        {
+          "pid": 10308,
+          "creation_filetime": 134405084032356521,
+          "handle": 184,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371483.7698145
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3371483.7698169,
+      "finished_at": 3371483.7777236,
+      "unresolved_owned": [],
+      "log_sha256": "4bff1859a2d3314df968dd16dfa3573085263d79574e9d1d777774136b6675d0"
+    },
+    {
+      "label": "unit_test-vlib",
+      "status": "PASS",
+      "argv": [
+        "C:\\intelFPGA\\20.1\\modelsim_ase\\win32aloem\\vlib.exe",
+        "work"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\build",
+      "log": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\unit_test-vlib.log",
+      "started_at": 3371483.8899365,
+      "deadline": 3371513.8899365,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3371483.8966563,
+          "pid": 47520,
+          "creation_filetime": 134405084034144843,
+          "handle": 504
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3371483.8967068
+        },
+        {
+          "event": "resumed",
+          "at": 3371483.8967112
+        },
+        {
+          "event": "member_retained",
+          "at": 3371483.9174,
+          "pid": 48988,
+          "creation_filetime": 134405084034235883,
+          "handle": 544
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3371484.0001757
+        },
+        {
+          "event": "job_closed",
+          "at": 3371484.0003296,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 47520,
+          "creation_filetime": 134405084034144843,
+          "handle": 504,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371484.0000585
+        },
+        {
+          "pid": 48988,
+          "creation_filetime": 134405084034235883,
+          "handle": 544,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371484.0001426
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3371484.0001544,
+      "finished_at": 3371484.0039797,
+      "unresolved_owned": [],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "unit_test-compile",
+      "status": "PASS",
+      "argv": [
+        "C:\\intelFPGA\\20.1\\modelsim_ase\\win32aloem\\vlog.exe",
+        "-sv",
+        "+incdir+D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\tb",
+        "+incdir+D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\tb",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\rtl\\cpu\\rv32_pkg.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\rtl\\cpu\\alu.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\rtl\\cpu\\register_file.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\rtl\\cpu\\instruction_decoder.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\rtl\\cpu\\immediate_generator.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\rtl\\cpu\\control_unit.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\rtl\\cpu\\branch_unit.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\rtl\\cpu\\pc.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\rtl\\cpu\\load_store_unit.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\rtl\\cpu\\riscv_core.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\rtl\\memory\\instruction_memory.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\tb\\axi_lite_if.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\rtl\\memory\\sram.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\rtl\\axi\\axi_lite_master.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\rtl\\axi\\axi_lite_slave.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\rtl\\riscv_soc_top.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\tb\\axi_delay.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\tb\\axi_varying_delay.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\tb\\axi_protocol_checker.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\tb\\tb_pkg.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\tb\\cpu_tb_pkg.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\tb\\tb_top.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\tb\\tests\\unit_test.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\tb\\tests\\register_file_test.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\tb\\tests\\decode_test.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\tb\\tests\\control_test.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\tb\\tests\\cpu_test.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\tb\\tests\\sram_test.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\tb\\tests\\axi_slave_test.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\tb\\tests\\axi_master_test.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\tb\\tests\\axi_reset_test.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\tb\\tests\\soc_integration_test.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\tb\\tests\\cpu_isa_test.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\tb\\tests\\delayed_core_test.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\tb\\tests\\varying_latency_core_test.sv",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\tb\\tests\\fault_test.sv"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\build",
+      "log": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\unit_test-compile.log",
+      "started_at": 3371484.0087778,
+      "deadline": 3371604.0087778,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3371484.0178338,
+          "pid": 45912,
+          "creation_filetime": 134405084035369642,
+          "handle": 560
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3371484.0178884
+        },
+        {
+          "event": "resumed",
+          "at": 3371484.0178943
+        },
+        {
+          "event": "member_retained",
+          "at": 3371484.0382199,
+          "pid": 48000,
+          "creation_filetime": 134405084035442356,
+          "handle": 572
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3371484.594667
+        },
+        {
+          "event": "job_closed",
+          "at": 3371484.5947039,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 45912,
+          "creation_filetime": 134405084035369642,
+          "handle": 560,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371484.594631
+        },
+        {
+          "pid": 48000,
+          "creation_filetime": 134405084035442356,
+          "handle": 572,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371484.5946543
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3371484.5946597,
+      "finished_at": 3371484.6004845,
+      "unresolved_owned": [],
+      "log_sha256": "89db41a6a7d7aef7f8e44410d14a2965dfbfdbc04b34c60e042931e96d8c54d0"
+    },
+    {
+      "label": "unit_test",
+      "status": "PASS",
+      "argv": [
+        "C:\\intelFPGA\\20.1\\modelsim_ase\\win32aloem\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "exit",
+        "unit_test",
+        "-do",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\scripts\\batch.do"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\build",
+      "log": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\unit_test.log",
+      "started_at": 3371484.6148046,
+      "deadline": 3371604.6148046,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3371484.6208862,
+          "pid": 10444,
+          "creation_filetime": 134405084041394033,
+          "handle": 588
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3371484.6209319
+        },
+        {
+          "event": "resumed",
+          "at": 3371484.6209397
+        },
+        {
+          "event": "member_retained",
+          "at": 3371484.6416126,
+          "pid": 44276,
+          "creation_filetime": 134405084041471305,
+          "handle": 596
+        },
+        {
+          "event": "member_retained",
+          "at": 3371484.6621669,
+          "pid": 25828,
+          "creation_filetime": 134405084041731909,
+          "handle": 544
+        },
+        {
+          "event": "member_retained",
+          "at": 3371484.7230878,
+          "pid": 48864,
+          "creation_filetime": 134405084042363022,
+          "handle": 592
+        },
+        {
+          "event": "member_retained",
+          "at": 3371484.7641312,
+          "pid": 38628,
+          "creation_filetime": 134405084042689755,
+          "handle": 512
+        },
+        {
+          "event": "member_retained",
+          "at": 3371485.5029217,
+          "pid": 32268,
+          "creation_filetime": 134405084050076008,
+          "handle": 600
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3371486.0579613
+        },
+        {
+          "event": "job_closed",
+          "at": 3371486.0580498,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 10444,
+          "creation_filetime": 134405084041394033,
+          "handle": 588,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371486.0577921
+        },
+        {
+          "pid": 44276,
+          "creation_filetime": 134405084041471305,
+          "handle": 596,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371486.0578288
+        },
+        {
+          "pid": 25828,
+          "creation_filetime": 134405084041731909,
+          "handle": 544,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371486.0578576
+        },
+        {
+          "pid": 48864,
+          "creation_filetime": 134405084042363022,
+          "handle": 592,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371486.0578844
+        },
+        {
+          "pid": 38628,
+          "creation_filetime": 134405084042689755,
+          "handle": 512,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371486.0579105
+        },
+        {
+          "pid": 32268,
+          "creation_filetime": 134405084050076008,
+          "handle": 600,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371486.0579373
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3371486.0579476,
+      "finished_at": 3371486.066578,
+      "unresolved_owned": [],
+      "log_sha256": "253a35f318e7d7a7b8ed2452ca703797f3cd1b84a3fff5711ac6094597820f6d"
+    },
+    {
+      "label": "register_file_test",
+      "status": "PASS",
+      "argv": [
+        "C:\\intelFPGA\\20.1\\modelsim_ase\\win32aloem\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "exit",
+        "register_file_test",
+        "-do",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\scripts\\batch.do"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\build",
+      "log": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\register_file_test.log",
+      "started_at": 3371486.0874187,
+      "deadline": 3371606.0874187,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3371486.095312,
+          "pid": 46308,
+          "creation_filetime": 134405084056121345,
+          "handle": 608
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3371486.0953523
+        },
+        {
+          "event": "resumed",
+          "at": 3371486.0953624
+        },
+        {
+          "event": "member_retained",
+          "at": 3371486.1158542,
+          "pid": 34484,
+          "creation_filetime": 134405084056227493,
+          "handle": 616
+        },
+        {
+          "event": "member_retained",
+          "at": 3371486.1361529,
+          "pid": 42288,
+          "creation_filetime": 134405084056468964,
+          "handle": 596
+        },
+        {
+          "event": "member_retained",
+          "at": 3371486.1971222,
+          "pid": 1984,
+          "creation_filetime": 134405084057191048,
+          "handle": 592
+        },
+        {
+          "event": "member_retained",
+          "at": 3371486.2383356,
+          "pid": 39060,
+          "creation_filetime": 134405084057494551,
+          "handle": 588
+        },
+        {
+          "event": "member_retained",
+          "at": 3371487.3751299,
+          "pid": 31100,
+          "creation_filetime": 134405084068971573,
+          "handle": 544
+        },
+        {
+          "event": "member_retained",
+          "at": 3371487.7869886,
+          "pid": 7188,
+          "creation_filetime": 134405084073029825,
+          "handle": 504
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3371488.2229649
+        },
+        {
+          "event": "job_closed",
+          "at": 3371488.2230279,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 46308,
+          "creation_filetime": 134405084056121345,
+          "handle": 608,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371488.222792
+        },
+        {
+          "pid": 34484,
+          "creation_filetime": 134405084056227493,
+          "handle": 616,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371488.2228402
+        },
+        {
+          "pid": 42288,
+          "creation_filetime": 134405084056468964,
+          "handle": 596,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371488.2228605
+        },
+        {
+          "pid": 1984,
+          "creation_filetime": 134405084057191048,
+          "handle": 592,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371488.2228813
+        },
+        {
+          "pid": 39060,
+          "creation_filetime": 134405084057494551,
+          "handle": 588,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371488.222902
+        },
+        {
+          "pid": 31100,
+          "creation_filetime": 134405084068971573,
+          "handle": 544,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371488.2229233
+        },
+        {
+          "pid": 7188,
+          "creation_filetime": 134405084073029825,
+          "handle": 504,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371488.2229468
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3371488.2229544,
+      "finished_at": 3371488.2315865,
+      "unresolved_owned": [],
+      "log_sha256": "a8e027f3f293eb4504b7dea40a0da3e0652558d5e110b6500fbb748830fb953b"
+    },
+    {
+      "label": "decode_test",
+      "status": "PASS",
+      "argv": [
+        "C:\\intelFPGA\\20.1\\modelsim_ase\\win32aloem\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "exit",
+        "decode_test",
+        "-do",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\scripts\\batch.do"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\build",
+      "log": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\decode_test.log",
+      "started_at": 3371488.263038,
+      "deadline": 3371608.263038,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3371488.2762616,
+          "pid": 18204,
+          "creation_filetime": 134405084077907093,
+          "handle": 584
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3371488.2763328
+        },
+        {
+          "event": "resumed",
+          "at": 3371488.2763436
+        },
+        {
+          "event": "member_retained",
+          "at": 3371488.2965976,
+          "pid": 18948,
+          "creation_filetime": 134405084078085660,
+          "handle": 540
+        },
+        {
+          "event": "member_retained",
+          "at": 3371488.3383998,
+          "pid": 22464,
+          "creation_filetime": 134405084078551043,
+          "handle": 536
+        },
+        {
+          "event": "member_retained",
+          "at": 3371488.4641087,
+          "pid": 31904,
+          "creation_filetime": 134405084079679895,
+          "handle": 564
+        },
+        {
+          "event": "member_retained",
+          "at": 3371488.5058564,
+          "pid": 39344,
+          "creation_filetime": 134405084080092887,
+          "handle": 480
+        },
+        {
+          "event": "member_retained",
+          "at": 3371489.7724821,
+          "pid": 9772,
+          "creation_filetime": 134405084092767346,
+          "handle": 528
+        },
+        {
+          "event": "member_retained",
+          "at": 3371490.1638888,
+          "pid": 39036,
+          "creation_filetime": 134405084096722090,
+          "handle": 476
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3371490.5165133
+        },
+        {
+          "event": "job_closed",
+          "at": 3371490.5166349,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 18204,
+          "creation_filetime": 134405084077907093,
+          "handle": 584,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371490.5162674
+        },
+        {
+          "pid": 18948,
+          "creation_filetime": 134405084078085660,
+          "handle": 540,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371490.5163142
+        },
+        {
+          "pid": 22464,
+          "creation_filetime": 134405084078551043,
+          "handle": 536,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371490.5163498
+        },
+        {
+          "pid": 31904,
+          "creation_filetime": 134405084079679895,
+          "handle": 564,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371490.5163834
+        },
+        {
+          "pid": 39344,
+          "creation_filetime": 134405084080092887,
+          "handle": 480,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371490.5164169
+        },
+        {
+          "pid": 9772,
+          "creation_filetime": 134405084092767346,
+          "handle": 528,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371490.5164511
+        },
+        {
+          "pid": 39036,
+          "creation_filetime": 134405084096722090,
+          "handle": 476,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371490.5164845
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3371490.5164955,
+      "finished_at": 3371490.5197552,
+      "unresolved_owned": [],
+      "log_sha256": "fc036c6c96ea8b37b06f735aa5ddab19d91d1f332e31d79053371fb60c58be4d"
+    },
+    {
+      "label": "control_test",
+      "status": "PASS",
+      "argv": [
+        "C:\\intelFPGA\\20.1\\modelsim_ase\\win32aloem\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "exit",
+        "control_test",
+        "-do",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\scripts\\batch.do"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\build",
+      "log": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\control_test.log",
+      "started_at": 3371490.5492361,
+      "deadline": 3371610.5492361,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3371490.5592441,
+          "pid": 25996,
+          "creation_filetime": 134405084100751292,
+          "handle": 472
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3371490.559304
+        },
+        {
+          "event": "resumed",
+          "at": 3371490.5593163
+        },
+        {
+          "event": "member_retained",
+          "at": 3371490.5796423,
+          "pid": 46724,
+          "creation_filetime": 134405084100868594,
+          "handle": 348
+        },
+        {
+          "event": "member_retained",
+          "at": 3371490.6001695,
+          "pid": 48692,
+          "creation_filetime": 134405084101182601,
+          "handle": 500
+        },
+        {
+          "event": "member_retained",
+          "at": 3371490.6833692,
+          "pid": 42912,
+          "creation_filetime": 134405084102004755,
+          "handle": 548
+        },
+        {
+          "event": "member_retained",
+          "at": 3371490.7248093,
+          "pid": 27912,
+          "creation_filetime": 134405084102356744,
+          "handle": 580
+        },
+        {
+          "event": "member_retained",
+          "at": 3371491.9075787,
+          "pid": 48248,
+          "creation_filetime": 134405084114222150,
+          "handle": 576
+        },
+        {
+          "event": "member_retained",
+          "at": 3371492.3000588,
+          "pid": 32048,
+          "creation_filetime": 134405084118227068,
+          "handle": 504
+        },
+        {
+          "event": "root_signalled_observed",
+          "at": 3371492.6731821,
+          "job_count_from_prior_snapshot": 1
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3371492.6938204
+        },
+        {
+          "event": "job_closed",
+          "at": 3371492.6939589,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 25996,
+          "creation_filetime": 134405084100751292,
+          "handle": 472,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371492.6934989
+        },
+        {
+          "pid": 46724,
+          "creation_filetime": 134405084100868594,
+          "handle": 348,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371492.6935496
+        },
+        {
+          "pid": 48692,
+          "creation_filetime": 134405084101182601,
+          "handle": 500,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371492.6935922
+        },
+        {
+          "pid": 42912,
+          "creation_filetime": 134405084102004755,
+          "handle": 548,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371492.6936357
+        },
+        {
+          "pid": 27912,
+          "creation_filetime": 134405084102356744,
+          "handle": 580,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371492.6936854
+        },
+        {
+          "pid": 48248,
+          "creation_filetime": 134405084114222150,
+          "handle": 576,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371492.6937357
+        },
+        {
+          "pid": 32048,
+          "creation_filetime": 134405084118227068,
+          "handle": 504,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371492.6937857
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3371492.6937996,
+      "finished_at": 3371492.6971467,
+      "unresolved_owned": [],
+      "log_sha256": "7e0d0ae3d2641bbe46d98ad1316ea37adf187e0310e07a96e64a0a891390f032"
+    },
+    {
+      "label": "cpu_test",
+      "status": "PASS",
+      "argv": [
+        "C:\\intelFPGA\\20.1\\modelsim_ase\\win32aloem\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "exit",
+        "cpu_test",
+        "-do",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\scripts\\batch.do"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\build",
+      "log": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\cpu_test.log",
+      "started_at": 3371492.7334257,
+      "deadline": 3371612.7334257,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3371492.7544349,
+          "pid": 37232,
+          "creation_filetime": 134405084122625854,
+          "handle": 508
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3371492.7545067
+        },
+        {
+          "event": "resumed",
+          "at": 3371492.7545168
+        },
+        {
+          "event": "member_retained",
+          "at": 3371492.7753196,
+          "pid": 10396,
+          "creation_filetime": 134405084122829773,
+          "handle": 352
+        },
+        {
+          "event": "member_retained",
+          "at": 3371492.7960852,
+          "pid": 14436,
+          "creation_filetime": 134405084123138469,
+          "handle": 348
+        },
+        {
+          "event": "member_retained",
+          "at": 3371492.8790493,
+          "pid": 23508,
+          "creation_filetime": 134405084124011103,
+          "handle": 472
+        },
+        {
+          "event": "member_retained",
+          "at": 3371492.9206348,
+          "pid": 48700,
+          "creation_filetime": 134405084124335739,
+          "handle": 552
+        },
+        {
+          "event": "member_retained",
+          "at": 3371494.3396692,
+          "pid": 6356,
+          "creation_filetime": 134405084138486236,
+          "handle": 536
+        },
+        {
+          "event": "member_retained",
+          "at": 3371494.8990836,
+          "pid": 21864,
+          "creation_filetime": 134405084144177160,
+          "handle": 504
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3371495.3565557
+        },
+        {
+          "event": "job_closed",
+          "at": 3371495.3566474,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 37232,
+          "creation_filetime": 134405084122625854,
+          "handle": 508,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371495.3563615
+        },
+        {
+          "pid": 10396,
+          "creation_filetime": 134405084122829773,
+          "handle": 352,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371495.3563991
+        },
+        {
+          "pid": 14436,
+          "creation_filetime": 134405084123138469,
+          "handle": 348,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371495.3564277
+        },
+        {
+          "pid": 23508,
+          "creation_filetime": 134405084124011103,
+          "handle": 472,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371495.3564544
+        },
+        {
+          "pid": 48700,
+          "creation_filetime": 134405084124335739,
+          "handle": 552,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371495.3564804
+        },
+        {
+          "pid": 6356,
+          "creation_filetime": 134405084138486236,
+          "handle": 536,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371495.356508
+        },
+        {
+          "pid": 21864,
+          "creation_filetime": 134405084144177160,
+          "handle": 504,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371495.3565343
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3371495.3565425,
+      "finished_at": 3371495.3591104,
+      "unresolved_owned": [],
+      "log_sha256": "bc5bd1d386e73fc82d5b95fce263cccc6d846fac57c93c85f27f4d046706070f"
+    },
+    {
+      "label": "sram_test",
+      "status": "PASS",
+      "argv": [
+        "C:\\intelFPGA\\20.1\\modelsim_ase\\win32aloem\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "exit",
+        "sram_test",
+        "-do",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\scripts\\batch.do"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\build",
+      "log": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\sram_test.log",
+      "started_at": 3371495.3928216,
+      "deadline": 3371615.3928216,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3371495.4116311,
+          "pid": 1408,
+          "creation_filetime": 134405084149207534,
+          "handle": 348
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3371495.41168
+        },
+        {
+          "event": "resumed",
+          "at": 3371495.4116893
+        },
+        {
+          "event": "member_retained",
+          "at": 3371495.4321651,
+          "pid": 34096,
+          "creation_filetime": 134405084149402265,
+          "handle": 536
+        },
+        {
+          "event": "member_retained",
+          "at": 3371495.4734657,
+          "pid": 14364,
+          "creation_filetime": 134405084149764404,
+          "handle": 552
+        },
+        {
+          "event": "member_retained",
+          "at": 3371495.555783,
+          "pid": 37068,
+          "creation_filetime": 134405084150638575,
+          "handle": 504
+        },
+        {
+          "event": "member_retained",
+          "at": 3371495.5975454,
+          "pid": 47364,
+          "creation_filetime": 134405084151001710,
+          "handle": 564
+        },
+        {
+          "event": "member_retained",
+          "at": 3371497.0597314,
+          "pid": 12092,
+          "creation_filetime": 134405084165765995,
+          "handle": 616
+        },
+        {
+          "event": "member_retained",
+          "at": 3371497.7935781,
+          "pid": 33520,
+          "creation_filetime": 134405084173150922,
+          "handle": 544
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3371498.2699819
+        },
+        {
+          "event": "job_closed",
+          "at": 3371498.2700417,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 1408,
+          "creation_filetime": 134405084149207534,
+          "handle": 348,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371498.2698205
+        },
+        {
+          "pid": 34096,
+          "creation_filetime": 134405084149402265,
+          "handle": 536,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371498.2698625
+        },
+        {
+          "pid": 14364,
+          "creation_filetime": 134405084149764404,
+          "handle": 552,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371498.2698939
+        },
+        {
+          "pid": 37068,
+          "creation_filetime": 134405084150638575,
+          "handle": 504,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371498.2699118
+        },
+        {
+          "pid": 47364,
+          "creation_filetime": 134405084151001710,
+          "handle": 564,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371498.26993
+        },
+        {
+          "pid": 12092,
+          "creation_filetime": 134405084165765995,
+          "handle": 616,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371498.2699493
+        },
+        {
+          "pid": 33520,
+          "creation_filetime": 134405084173150922,
+          "handle": 544,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371498.2699667
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3371498.269973,
+      "finished_at": 3371498.2752463,
+      "unresolved_owned": [],
+      "log_sha256": "48f534377ba96ac9800b155dd08de0f60471f03401fc437970ec9ce99799d5e6"
+    },
+    {
+      "label": "axi_slave_test",
+      "status": "PASS",
+      "argv": [
+        "C:\\intelFPGA\\20.1\\modelsim_ase\\win32aloem\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "exit",
+        "axi_slave_test",
+        "-do",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\scripts\\batch.do"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\build",
+      "log": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\axi_slave_test.log",
+      "started_at": 3371498.3129283,
+      "deadline": 3371618.3129283,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3371498.3305252,
+          "pid": 44312,
+          "creation_filetime": 134405084178388503,
+          "handle": 512
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3371498.3305843
+        },
+        {
+          "event": "resumed",
+          "at": 3371498.3305941
+        },
+        {
+          "event": "member_retained",
+          "at": 3371498.3512142,
+          "pid": 26680,
+          "creation_filetime": 134405084178589090,
+          "handle": 352
+        },
+        {
+          "event": "member_retained",
+          "at": 3371498.3923427,
+          "pid": 1968,
+          "creation_filetime": 134405084179000606,
+          "handle": 592
+        },
+        {
+          "event": "member_retained",
+          "at": 3371498.4954191,
+          "pid": 25112,
+          "creation_filetime": 134405084180015732,
+          "handle": 476
+        },
+        {
+          "event": "member_retained",
+          "at": 3371498.5365361,
+          "pid": 31636,
+          "creation_filetime": 134405084180411216,
+          "handle": 348
+        },
+        {
+          "event": "member_retained",
+          "at": 3371500.1041061,
+          "pid": 17980,
+          "creation_filetime": 134405084196127374,
+          "handle": 504
+        },
+        {
+          "event": "member_retained",
+          "at": 3371500.5994392,
+          "pid": 13752,
+          "creation_filetime": 134405084201032631,
+          "handle": 472
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3371500.9720409
+        },
+        {
+          "event": "job_closed",
+          "at": 3371500.9721593,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 44312,
+          "creation_filetime": 134405084178388503,
+          "handle": 512,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371500.9718077
+        },
+        {
+          "pid": 26680,
+          "creation_filetime": 134405084178589090,
+          "handle": 352,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371500.9718514
+        },
+        {
+          "pid": 1968,
+          "creation_filetime": 134405084179000606,
+          "handle": 592,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371500.9718861
+        },
+        {
+          "pid": 25112,
+          "creation_filetime": 134405084180015732,
+          "handle": 476,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371500.9719192
+        },
+        {
+          "pid": 31636,
+          "creation_filetime": 134405084180411216,
+          "handle": 348,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371500.9719515
+        },
+        {
+          "pid": 17980,
+          "creation_filetime": 134405084196127374,
+          "handle": 504,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371500.971985
+        },
+        {
+          "pid": 13752,
+          "creation_filetime": 134405084201032631,
+          "handle": 472,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371500.9720176
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3371500.9720269,
+      "finished_at": 3371500.9756403,
+      "unresolved_owned": [],
+      "log_sha256": "e0b568231508212c692504a08f38fa7aafd10ad455695546dd7ccda3c727c9e3"
+    },
+    {
+      "label": "axi_master_test",
+      "status": "PASS",
+      "argv": [
+        "C:\\intelFPGA\\20.1\\modelsim_ase\\win32aloem\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "exit",
+        "axi_master_test",
+        "-do",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\scripts\\batch.do"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\build",
+      "log": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\axi_master_test.log",
+      "started_at": 3371501.0101642,
+      "deadline": 3371621.0101642,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3371501.0275158,
+          "pid": 39092,
+          "creation_filetime": 134405084205381107,
+          "handle": 564
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3371501.0275611
+        },
+        {
+          "event": "resumed",
+          "at": 3371501.0275701
+        },
+        {
+          "event": "member_retained",
+          "at": 3371501.0479207,
+          "pid": 30032,
+          "creation_filetime": 134405084205557807,
+          "handle": 500
+        },
+        {
+          "event": "member_retained",
+          "at": 3371501.0684332,
+          "pid": 33824,
+          "creation_filetime": 134405084205856931,
+          "handle": 536
+        },
+        {
+          "event": "member_retained",
+          "at": 3371501.1716342,
+          "pid": 45636,
+          "creation_filetime": 134405084206760052,
+          "handle": 504
+        },
+        {
+          "event": "member_retained",
+          "at": 3371501.1927454,
+          "pid": 44060,
+          "creation_filetime": 134405084207104160,
+          "handle": 344
+        },
+        {
+          "event": "member_retained",
+          "at": 3371502.3932588,
+          "pid": 22072,
+          "creation_filetime": 134405084219001952,
+          "handle": 544
+        },
+        {
+          "event": "member_retained",
+          "at": 3371502.9090319,
+          "pid": 8088,
+          "creation_filetime": 134405084224193155,
+          "handle": 472
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3371503.3034128
+        },
+        {
+          "event": "job_closed",
+          "at": 3371503.303457,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 39092,
+          "creation_filetime": 134405084205381107,
+          "handle": 564,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371503.3033057
+        },
+        {
+          "pid": 30032,
+          "creation_filetime": 134405084205557807,
+          "handle": 500,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371503.3033285
+        },
+        {
+          "pid": 33824,
+          "creation_filetime": 134405084205856931,
+          "handle": 536,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371503.3033478
+        },
+        {
+          "pid": 45636,
+          "creation_filetime": 134405084206760052,
+          "handle": 504,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371503.3033636
+        },
+        {
+          "pid": 44060,
+          "creation_filetime": 134405084207104160,
+          "handle": 344,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371503.3033791
+        },
+        {
+          "pid": 22072,
+          "creation_filetime": 134405084219001952,
+          "handle": 544,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371503.3033908
+        },
+        {
+          "pid": 8088,
+          "creation_filetime": 134405084224193155,
+          "handle": 472,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371503.3034019
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3371503.3034061,
+      "finished_at": 3371503.3056293,
+      "unresolved_owned": [],
+      "log_sha256": "75377fce619ad5b0c8e4aa57507e647fa1079672658d9316ba7330015ae7d9a9"
+    },
+    {
+      "label": "axi_reset_test",
+      "status": "PASS",
+      "argv": [
+        "C:\\intelFPGA\\20.1\\modelsim_ase\\win32aloem\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "exit",
+        "axi_reset_test",
+        "-do",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\scripts\\batch.do"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\build",
+      "log": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\axi_reset_test.log",
+      "started_at": 3371503.3312594,
+      "deadline": 3371623.3312594,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3371503.3446626,
+          "pid": 27228,
+          "creation_filetime": 134405084228572922,
+          "handle": 580
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3371503.3447109
+        },
+        {
+          "event": "resumed",
+          "at": 3371503.3447197
+        },
+        {
+          "event": "member_retained",
+          "at": 3371503.365675,
+          "pid": 29596,
+          "creation_filetime": 134405084228727702,
+          "handle": 612
+        },
+        {
+          "event": "member_retained",
+          "at": 3371503.3861372,
+          "pid": 31508,
+          "creation_filetime": 134405084229090549,
+          "handle": 624
+        },
+        {
+          "event": "member_retained",
+          "at": 3371503.5105759,
+          "pid": 15792,
+          "creation_filetime": 134405084230158578,
+          "handle": 348
+        },
+        {
+          "event": "member_retained",
+          "at": 3371503.5308125,
+          "pid": 35112,
+          "creation_filetime": 134405084230502947,
+          "handle": 628
+        },
+        {
+          "event": "member_retained",
+          "at": 3371504.8125091,
+          "pid": 8648,
+          "creation_filetime": 134405084243300006,
+          "handle": 608
+        },
+        {
+          "event": "member_retained",
+          "at": 3371505.696927,
+          "pid": 36540,
+          "creation_filetime": 134405084252157920,
+          "handle": 548
+        },
+        {
+          "event": "root_signalled_observed",
+          "at": 3371506.3109342,
+          "job_count_from_prior_snapshot": 1
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3371506.3317276
+        },
+        {
+          "event": "job_closed",
+          "at": 3371506.3318438,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 27228,
+          "creation_filetime": 134405084228572922,
+          "handle": 580,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371506.3315132
+        },
+        {
+          "pid": 29596,
+          "creation_filetime": 134405084228727702,
+          "handle": 612,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371506.3315471
+        },
+        {
+          "pid": 31508,
+          "creation_filetime": 134405084229090549,
+          "handle": 624,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371506.3315859
+        },
+        {
+          "pid": 15792,
+          "creation_filetime": 134405084230158578,
+          "handle": 348,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371506.3316105
+        },
+        {
+          "pid": 35112,
+          "creation_filetime": 134405084230502947,
+          "handle": 628,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371506.3316348
+        },
+        {
+          "pid": 8648,
+          "creation_filetime": 134405084243300006,
+          "handle": 608,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371506.331665
+        },
+        {
+          "pid": 36540,
+          "creation_filetime": 134405084252157920,
+          "handle": 548,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371506.3317022
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3371506.3317123,
+      "finished_at": 3371506.3351338,
+      "unresolved_owned": [],
+      "log_sha256": "97178f14f237f9e77dad76e729f509296a465a421a18b7b4a322506b79d51d5d"
+    },
+    {
+      "label": "soc_integration_test",
+      "status": "PASS",
+      "argv": [
+        "C:\\intelFPGA\\20.1\\modelsim_ase\\win32aloem\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "exit",
+        "soc_integration_test",
+        "+WAVE_FILE=D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\integration.vcd",
+        "-do",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\scripts\\batch.do"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\build",
+      "log": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\soc_integration_test.log",
+      "started_at": 3371506.3772195,
+      "deadline": 3371626.3772195,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3371506.3901004,
+          "pid": 45388,
+          "creation_filetime": 134405084259030848,
+          "handle": 468
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3371506.3901513
+        },
+        {
+          "event": "resumed",
+          "at": 3371506.3901627
+        },
+        {
+          "event": "member_retained",
+          "at": 3371506.410651,
+          "pid": 47236,
+          "creation_filetime": 134405084259191899,
+          "handle": 636
+        },
+        {
+          "event": "member_retained",
+          "at": 3371506.4520536,
+          "pid": 46464,
+          "creation_filetime": 134405084259562070,
+          "handle": 536
+        },
+        {
+          "event": "member_retained",
+          "at": 3371506.534525,
+          "pid": 29944,
+          "creation_filetime": 134405084260571999,
+          "handle": 348
+        },
+        {
+          "event": "member_retained",
+          "at": 3371506.6032679,
+          "pid": 45596,
+          "creation_filetime": 134405084261203327,
+          "handle": 620
+        },
+        {
+          "event": "member_retained",
+          "at": 3371507.8542432,
+          "pid": 40780,
+          "creation_filetime": 134405084273688908,
+          "handle": 564
+        },
+        {
+          "event": "member_retained",
+          "at": 3371508.3299358,
+          "pid": 29740,
+          "creation_filetime": 134405084278442976,
+          "handle": 604
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3371508.7653474
+        },
+        {
+          "event": "job_closed",
+          "at": 3371508.7653881,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 45388,
+          "creation_filetime": 134405084259030848,
+          "handle": 468,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371508.7652664
+        },
+        {
+          "pid": 47236,
+          "creation_filetime": 134405084259191899,
+          "handle": 636,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371508.7652821
+        },
+        {
+          "pid": 46464,
+          "creation_filetime": 134405084259562070,
+          "handle": 536,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371508.7652938
+        },
+        {
+          "pid": 29944,
+          "creation_filetime": 134405084260571999,
+          "handle": 348,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371508.7653049
+        },
+        {
+          "pid": 45596,
+          "creation_filetime": 134405084261203327,
+          "handle": 620,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371508.7653159
+        },
+        {
+          "pid": 40780,
+          "creation_filetime": 134405084273688908,
+          "handle": 564,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371508.7653267
+        },
+        {
+          "pid": 29740,
+          "creation_filetime": 134405084278442976,
+          "handle": 604,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371508.7653377
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3371508.7653412,
+      "finished_at": 3371508.7684346,
+      "unresolved_owned": [],
+      "log_sha256": "50a1ebea99707ac3977a45705bd0172e15e38f773b645d366544b5d9cb2cc93a"
+    },
+    {
+      "label": "cpu_isa_test",
+      "status": "PASS",
+      "argv": [
+        "C:\\intelFPGA\\20.1\\modelsim_ase\\win32aloem\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "exit",
+        "cpu_isa_test",
+        "-do",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\scripts\\batch.do"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\build",
+      "log": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\cpu_isa_test.log",
+      "started_at": 3371508.7957676,
+      "deadline": 3371628.7957676,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3371508.8094758,
+          "pid": 45668,
+          "creation_filetime": 134405084283224710,
+          "handle": 580
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3371508.8095378
+        },
+        {
+          "event": "resumed",
+          "at": 3371508.8095457
+        },
+        {
+          "event": "member_retained",
+          "at": 3371508.8299396,
+          "pid": 1860,
+          "creation_filetime": 134405084283373232,
+          "handle": 608
+        },
+        {
+          "event": "member_retained",
+          "at": 3371508.8506406,
+          "pid": 29556,
+          "creation_filetime": 134405084283725148,
+          "handle": 648
+        },
+        {
+          "event": "member_retained",
+          "at": 3371508.9334297,
+          "pid": 40456,
+          "creation_filetime": 134405084284545086,
+          "handle": 652
+        },
+        {
+          "event": "member_retained",
+          "at": 3371508.9748277,
+          "pid": 45840,
+          "creation_filetime": 134405084284884947,
+          "handle": 624
+        },
+        {
+          "event": "member_retained",
+          "at": 3371517.4363644,
+          "pid": 17876,
+          "creation_filetime": 134405084369484067,
+          "handle": 528
+        },
+        {
+          "event": "member_retained",
+          "at": 3371517.8686768,
+          "pid": 28480,
+          "creation_filetime": 134405084373780775,
+          "handle": 536
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3371518.3028149
+        },
+        {
+          "event": "job_closed",
+          "at": 3371518.3035082,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 45668,
+          "creation_filetime": 134405084283224710,
+          "handle": 580,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371518.3026189
+        },
+        {
+          "pid": 1860,
+          "creation_filetime": 134405084283373232,
+          "handle": 608,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371518.3026555
+        },
+        {
+          "pid": 29556,
+          "creation_filetime": 134405084283725148,
+          "handle": 648,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371518.3026833
+        },
+        {
+          "pid": 40456,
+          "creation_filetime": 134405084284545086,
+          "handle": 652,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371518.3027125
+        },
+        {
+          "pid": 45840,
+          "creation_filetime": 134405084284884947,
+          "handle": 624,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371518.3027394
+        },
+        {
+          "pid": 17876,
+          "creation_filetime": 134405084369484067,
+          "handle": 528,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371518.3027663
+        },
+        {
+          "pid": 28480,
+          "creation_filetime": 134405084373780775,
+          "handle": 536,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371518.3027934
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3371518.3028023,
+      "finished_at": 3371518.3071476,
+      "unresolved_owned": [],
+      "log_sha256": "938509c7844789f8d4055d89164782ae2a403dc5d383c1db3538e923676de3bc"
+    },
+    {
+      "label": "delayed_core_test",
+      "status": "PASS",
+      "argv": [
+        "C:\\intelFPGA\\20.1\\modelsim_ase\\win32aloem\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "exit",
+        "delayed_core_test",
+        "-do",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\scripts\\batch.do"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\build",
+      "log": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\delayed_core_test.log",
+      "started_at": 3371518.3300162,
+      "deadline": 3371638.3300162,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3371518.3440208,
+          "pid": 48956,
+          "creation_filetime": 134405084378553899,
+          "handle": 480
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3371518.3440911
+        },
+        {
+          "event": "resumed",
+          "at": 3371518.3441046
+        },
+        {
+          "event": "member_retained",
+          "at": 3371518.3647521,
+          "pid": 13072,
+          "creation_filetime": 134405084378725931,
+          "handle": 572
+        },
+        {
+          "event": "member_retained",
+          "at": 3371518.3855299,
+          "pid": 17160,
+          "creation_filetime": 134405084379044071,
+          "handle": 560
+        },
+        {
+          "event": "member_retained",
+          "at": 3371518.467669,
+          "pid": 35228,
+          "creation_filetime": 134405084379879515,
+          "handle": 576
+        },
+        {
+          "event": "member_retained",
+          "at": 3371518.508885,
+          "pid": 46184,
+          "creation_filetime": 134405084380245655,
+          "handle": 632
+        },
+        {
+          "event": "member_retained",
+          "at": 3371519.6884309,
+          "pid": 48804,
+          "creation_filetime": 134405084392085147,
+          "handle": 588
+        },
+        {
+          "event": "member_retained",
+          "at": 3371520.3086654,
+          "pid": 44604,
+          "creation_filetime": 134405084398287536,
+          "handle": 636
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3371520.8281417
+        },
+        {
+          "event": "job_closed",
+          "at": 3371520.8282386,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 48956,
+          "creation_filetime": 134405084378553899,
+          "handle": 480,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371520.8279345
+        },
+        {
+          "pid": 13072,
+          "creation_filetime": 134405084378725931,
+          "handle": 572,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371520.827963
+        },
+        {
+          "pid": 17160,
+          "creation_filetime": 134405084379044071,
+          "handle": 560,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371520.8279916
+        },
+        {
+          "pid": 35228,
+          "creation_filetime": 134405084379879515,
+          "handle": 576,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371520.8280209
+        },
+        {
+          "pid": 46184,
+          "creation_filetime": 134405084380245655,
+          "handle": 632,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371520.8280556
+        },
+        {
+          "pid": 48804,
+          "creation_filetime": 134405084392085147,
+          "handle": 588,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371520.8280855
+        },
+        {
+          "pid": 44604,
+          "creation_filetime": 134405084398287536,
+          "handle": 636,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371520.8281143
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3371520.8281251,
+      "finished_at": 3371520.834622,
+      "unresolved_owned": [],
+      "log_sha256": "ef70adef17d119e004cce83c00516ca46f0a635af3ba6dfb8cdeaaac7819889d"
+    },
+    {
+      "label": "fault_test",
+      "status": "PASS",
+      "argv": [
+        "C:\\intelFPGA\\20.1\\modelsim_ase\\win32aloem\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "exit",
+        "fault_test",
+        "-do",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\scripts\\batch.do"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\build",
+      "log": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\fault_test.log",
+      "started_at": 3371520.8805893,
+      "deadline": 3371640.8805893,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3371520.8940855,
+          "pid": 37072,
+          "creation_filetime": 134405084404080010,
+          "handle": 640
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3371520.8941369
+        },
+        {
+          "event": "resumed",
+          "at": 3371520.8941502
+        },
+        {
+          "event": "member_retained",
+          "at": 3371520.914794,
+          "pid": 26636,
+          "creation_filetime": 134405084404225153,
+          "handle": 544
+        },
+        {
+          "event": "member_retained",
+          "at": 3371520.9356912,
+          "pid": 49128,
+          "creation_filetime": 134405084404586090,
+          "handle": 656
+        },
+        {
+          "event": "member_retained",
+          "at": 3371521.0794655,
+          "pid": 11752,
+          "creation_filetime": 134405084405828214,
+          "handle": 560
+        },
+        {
+          "event": "member_retained",
+          "at": 3371521.121658,
+          "pid": 45996,
+          "creation_filetime": 134405084406326538,
+          "handle": 504
+        },
+        {
+          "event": "member_retained",
+          "at": 3371523.6134958,
+          "pid": 21888,
+          "creation_filetime": 134405084431285001,
+          "handle": 592
+        },
+        {
+          "event": "member_retained",
+          "at": 3371524.1729657,
+          "pid": 2140,
+          "creation_filetime": 134405084436938513,
+          "handle": 480
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3371524.6307937
+        },
+        {
+          "event": "job_closed",
+          "at": 3371524.6308314,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 37072,
+          "creation_filetime": 134405084404080010,
+          "handle": 640,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371524.6307144
+        },
+        {
+          "pid": 26636,
+          "creation_filetime": 134405084404225153,
+          "handle": 544,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371524.6307295
+        },
+        {
+          "pid": 49128,
+          "creation_filetime": 134405084404586090,
+          "handle": 656,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371524.6307411
+        },
+        {
+          "pid": 11752,
+          "creation_filetime": 134405084405828214,
+          "handle": 560,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371524.6307519
+        },
+        {
+          "pid": 45996,
+          "creation_filetime": 134405084406326538,
+          "handle": 504,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371524.630763
+        },
+        {
+          "pid": 21888,
+          "creation_filetime": 134405084431285001,
+          "handle": 592,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371524.6307737
+        },
+        {
+          "pid": 2140,
+          "creation_filetime": 134405084436938513,
+          "handle": 480,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371524.6307843
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3371524.630788,
+      "finished_at": 3371524.6328591,
+      "unresolved_owned": [],
+      "log_sha256": "c6fc9119913b087d0a800509cb95c2510590377ca657e750dcf88f5be41a50da"
+    },
+    {
+      "label": "tb_top",
+      "status": "PASS",
+      "argv": [
+        "C:\\intelFPGA\\20.1\\modelsim_ase\\win32aloem\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "exit",
+        "tb_top",
+        "-sv_seed",
+        "1",
+        "-do",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\scripts\\batch.do"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\build",
+      "log": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\tb_top.log",
+      "started_at": 3371524.6751183,
+      "deadline": 3371644.6751183,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3371524.6964142,
+          "pid": 26632,
+          "creation_filetime": 134405084442056544,
+          "handle": 628
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3371524.6964579
+        },
+        {
+          "event": "resumed",
+          "at": 3371524.6964674
+        },
+        {
+          "event": "member_retained",
+          "at": 3371524.7170848,
+          "pid": 41088,
+          "creation_filetime": 134405084442259097,
+          "handle": 512
+        },
+        {
+          "event": "member_retained",
+          "at": 3371524.7379736,
+          "pid": 33200,
+          "creation_filetime": 134405084442557862,
+          "handle": 600
+        },
+        {
+          "event": "member_retained",
+          "at": 3371524.8209293,
+          "pid": 39896,
+          "creation_filetime": 134405084443379697,
+          "handle": 472
+        },
+        {
+          "event": "member_retained",
+          "at": 3371524.8616525,
+          "pid": 4108,
+          "creation_filetime": 134405084443693192,
+          "handle": 468
+        },
+        {
+          "event": "member_retained",
+          "at": 3371529.5066992,
+          "pid": 47288,
+          "creation_filetime": 134405084490167175,
+          "handle": 576
+        },
+        {
+          "event": "member_retained",
+          "at": 3371530.0329878,
+          "pid": 40300,
+          "creation_filetime": 134405084495496671,
+          "handle": 596
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3371531.283555
+        },
+        {
+          "event": "job_closed",
+          "at": 3371531.2836174,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 26632,
+          "creation_filetime": 134405084442056544,
+          "handle": 628,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371531.2834392
+        },
+        {
+          "pid": 41088,
+          "creation_filetime": 134405084442259097,
+          "handle": 512,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371531.2834618
+        },
+        {
+          "pid": 33200,
+          "creation_filetime": 134405084442557862,
+          "handle": 600,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371531.2834787
+        },
+        {
+          "pid": 39896,
+          "creation_filetime": 134405084443379697,
+          "handle": 472,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371531.2834946
+        },
+        {
+          "pid": 4108,
+          "creation_filetime": 134405084443693192,
+          "handle": 468,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371531.2835099
+        },
+        {
+          "pid": 47288,
+          "creation_filetime": 134405084490167175,
+          "handle": 576,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371531.2835256
+        },
+        {
+          "pid": 40300,
+          "creation_filetime": 134405084495496671,
+          "handle": 596,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371531.2835411
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3371531.2835464,
+      "finished_at": 3371531.2868555,
+      "unresolved_owned": [],
+      "log_sha256": "72b79991f7ca569df800bfe82dd79bf04955e8869d94d2a11d464f72fb9aa2aa"
+    },
+    {
+      "label": "cpu_arithmetic",
+      "status": "PASS",
+      "argv": [
+        "C:\\intelFPGA\\20.1\\modelsim_ase\\win32aloem\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "exit",
+        "cpu_isa_test",
+        "-gPROGRAM=programs/arithmetic.hex",
+        "-do",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\scripts\\batch.do"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\build",
+      "log": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\cpu_arithmetic.log",
+      "started_at": 3371531.3232087,
+      "deadline": 3371651.3232087,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3371531.3409443,
+          "pid": 2520,
+          "creation_filetime": 134405084508495461,
+          "handle": 656
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3371531.3410193
+        },
+        {
+          "event": "resumed",
+          "at": 3371531.3410323
+        },
+        {
+          "event": "member_retained",
+          "at": 3371531.3617814,
+          "pid": 47140,
+          "creation_filetime": 134405084508707397,
+          "handle": 664
+        },
+        {
+          "event": "member_retained",
+          "at": 3371531.4033898,
+          "pid": 34068,
+          "creation_filetime": 134405084509110268,
+          "handle": 592
+        },
+        {
+          "event": "member_retained",
+          "at": 3371531.4854625,
+          "pid": 18624,
+          "creation_filetime": 134405084510074266,
+          "handle": 604
+        },
+        {
+          "event": "member_retained",
+          "at": 3371531.5268659,
+          "pid": 31276,
+          "creation_filetime": 134405084510456803,
+          "handle": 660
+        },
+        {
+          "event": "member_retained",
+          "at": 3371532.6870258,
+          "pid": 29048,
+          "creation_filetime": 134405084521940064,
+          "handle": 588
+        },
+        {
+          "event": "member_retained",
+          "at": 3371533.038653,
+          "pid": 38496,
+          "creation_filetime": 134405084525526506,
+          "handle": 204
+        },
+        {
+          "event": "root_signalled_observed",
+          "at": 3371533.3905736,
+          "job_count_from_prior_snapshot": 1
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3371533.4113955
+        },
+        {
+          "event": "job_closed",
+          "at": 3371533.4116667,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 2520,
+          "creation_filetime": 134405084508495461,
+          "handle": 656,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371533.4113207
+        },
+        {
+          "pid": 47140,
+          "creation_filetime": 134405084508707397,
+          "handle": 664,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371533.4113347
+        },
+        {
+          "pid": 34068,
+          "creation_filetime": 134405084509110268,
+          "handle": 592,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371533.4113452
+        },
+        {
+          "pid": 18624,
+          "creation_filetime": 134405084510074266,
+          "handle": 604,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371533.4113549
+        },
+        {
+          "pid": 31276,
+          "creation_filetime": 134405084510456803,
+          "handle": 660,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371533.4113646
+        },
+        {
+          "pid": 29048,
+          "creation_filetime": 134405084521940064,
+          "handle": 588,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371533.4113745
+        },
+        {
+          "pid": 38496,
+          "creation_filetime": 134405084525526506,
+          "handle": 204,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371533.4113852
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3371533.4113893,
+      "finished_at": 3371533.413879,
+      "unresolved_owned": [],
+      "log_sha256": "3f804fb633c37a2cb59a7423f773bb6279e04f4d97b7858201a3382b4dc59c26"
+    },
+    {
+      "label": "cpu_branch",
+      "status": "PASS",
+      "argv": [
+        "C:\\intelFPGA\\20.1\\modelsim_ase\\win32aloem\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "exit",
+        "cpu_isa_test",
+        "-gPROGRAM=programs/branch.hex",
+        "-do",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\scripts\\batch.do"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\build",
+      "log": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\cpu_branch.log",
+      "started_at": 3371533.442457,
+      "deadline": 3371653.442457,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3371533.45179,
+          "pid": 16136,
+          "creation_filetime": 134405084529681498,
+          "handle": 664
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3371533.4518583
+        },
+        {
+          "event": "resumed",
+          "at": 3371533.451864
+        },
+        {
+          "event": "member_retained",
+          "at": 3371533.4727668,
+          "pid": 4948,
+          "creation_filetime": 134405084529793212,
+          "handle": 592
+        },
+        {
+          "event": "member_retained",
+          "at": 3371533.4933877,
+          "pid": 34928,
+          "creation_filetime": 134405084530052563,
+          "handle": 556
+        },
+        {
+          "event": "member_retained",
+          "at": 3371533.5754797,
+          "pid": 47068,
+          "creation_filetime": 134405084530928588,
+          "handle": 540
+        },
+        {
+          "event": "member_retained",
+          "at": 3371533.6168129,
+          "pid": 3040,
+          "creation_filetime": 134405084531336642,
+          "handle": 504
+        },
+        {
+          "event": "member_retained",
+          "at": 3371534.926918,
+          "pid": 47596,
+          "creation_filetime": 134405084544448171,
+          "handle": 668
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3371535.762712
+        },
+        {
+          "event": "job_closed",
+          "at": 3371535.762844,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 16136,
+          "creation_filetime": 134405084529681498,
+          "handle": 664,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371535.7624163
+        },
+        {
+          "pid": 4948,
+          "creation_filetime": 134405084529793212,
+          "handle": 592,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371535.7624651
+        },
+        {
+          "pid": 34928,
+          "creation_filetime": 134405084530052563,
+          "handle": 556,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371535.7625072
+        },
+        {
+          "pid": 47068,
+          "creation_filetime": 134405084530928588,
+          "handle": 540,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371535.762547
+        },
+        {
+          "pid": 3040,
+          "creation_filetime": 134405084531336642,
+          "handle": 504,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371535.7625922
+        },
+        {
+          "pid": 47596,
+          "creation_filetime": 134405084544448171,
+          "handle": 668,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371535.762636
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3371535.7626487,
+      "finished_at": 3371535.7657656,
+      "unresolved_owned": [],
+      "log_sha256": "12852879fa8af7263b906459d60e1cadfae9f16af0d32fd01844c80e7650e503"
+    },
+    {
+      "label": "cpu_load_store",
+      "status": "PASS",
+      "argv": [
+        "C:\\intelFPGA\\20.1\\modelsim_ase\\win32aloem\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "exit",
+        "cpu_isa_test",
+        "-gPROGRAM=programs/load_store.hex",
+        "-do",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\scripts\\batch.do"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\build",
+      "log": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\cpu_load_store.log",
+      "started_at": 3371535.8069382,
+      "deadline": 3371655.8069382,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3371535.8200134,
+          "pid": 48676,
+          "creation_filetime": 134405084553343394,
+          "handle": 552
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3371535.8200583
+        },
+        {
+          "event": "resumed",
+          "at": 3371535.8200665
+        },
+        {
+          "event": "member_retained",
+          "at": 3371535.8410044,
+          "pid": 15740,
+          "creation_filetime": 134405084553486812,
+          "handle": 348
+        },
+        {
+          "event": "member_retained",
+          "at": 3371535.8825524,
+          "pid": 45316,
+          "creation_filetime": 134405084553851238,
+          "handle": 680
+        },
+        {
+          "event": "member_retained",
+          "at": 3371535.9652133,
+          "pid": 39940,
+          "creation_filetime": 134405084554702684,
+          "handle": 688
+        },
+        {
+          "event": "member_retained",
+          "at": 3371535.9861731,
+          "pid": 13572,
+          "creation_filetime": 134405084555077312,
+          "handle": 676
+        },
+        {
+          "event": "member_retained",
+          "at": 3371537.0826583,
+          "pid": 9280,
+          "creation_filetime": 134405084566036842,
+          "handle": 600
+        },
+        {
+          "event": "member_retained",
+          "at": 3371537.4332086,
+          "pid": 4308,
+          "creation_filetime": 134405084569506437,
+          "handle": 660
+        },
+        {
+          "event": "root_signalled_observed",
+          "at": 3371537.7860435,
+          "job_count_from_prior_snapshot": 1
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3371537.806763
+        },
+        {
+          "event": "job_closed",
+          "at": 3371537.8070275,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 48676,
+          "creation_filetime": 134405084553343394,
+          "handle": 552,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371537.8066928
+        },
+        {
+          "pid": 15740,
+          "creation_filetime": 134405084553486812,
+          "handle": 348,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371537.8067061
+        },
+        {
+          "pid": 45316,
+          "creation_filetime": 134405084553851238,
+          "handle": 680,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371537.8067165
+        },
+        {
+          "pid": 39940,
+          "creation_filetime": 134405084554702684,
+          "handle": 688,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371537.8067258
+        },
+        {
+          "pid": 13572,
+          "creation_filetime": 134405084555077312,
+          "handle": 676,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371537.806735
+        },
+        {
+          "pid": 9280,
+          "creation_filetime": 134405084566036842,
+          "handle": 600,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371537.8067445
+        },
+        {
+          "pid": 4308,
+          "creation_filetime": 134405084569506437,
+          "handle": 660,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371537.8067537
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3371537.8067575,
+      "finished_at": 3371537.8100888,
+      "unresolved_owned": [],
+      "log_sha256": "448663aa52117ea03ac08802e9b8a15f591d332881cac12a539e32fbb01a15e7"
+    },
+    {
+      "label": "master_address_first",
+      "status": "PASS",
+      "argv": [
+        "C:\\intelFPGA\\20.1\\modelsim_ase\\win32aloem\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "exit",
+        "axi_master_test",
+        "-gAD=0",
+        "-gWD=7",
+        "-do",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\scripts\\batch.do"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\build",
+      "log": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\master_address_first.log",
+      "started_at": 3371537.8379948,
+      "deadline": 3371657.8379948,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3371537.8491899,
+          "pid": 44792,
+          "creation_filetime": 134405084573638399,
+          "handle": 624
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3371537.8492315
+        },
+        {
+          "event": "resumed",
+          "at": 3371537.8492411
+        },
+        {
+          "event": "member_retained",
+          "at": 3371537.8699132,
+          "pid": 28716,
+          "creation_filetime": 134405084573764377,
+          "handle": 648
+        },
+        {
+          "event": "member_retained",
+          "at": 3371537.8904342,
+          "pid": 35072,
+          "creation_filetime": 134405084574034512,
+          "handle": 620
+        },
+        {
+          "event": "member_retained",
+          "at": 3371538.4500572,
+          "pid": 43484,
+          "creation_filetime": 134405084579588035,
+          "handle": 592
+        },
+        {
+          "event": "member_retained",
+          "at": 3371539.2948702,
+          "pid": 24372,
+          "creation_filetime": 134405084588147424,
+          "handle": 608
+        },
+        {
+          "event": "member_retained",
+          "at": 3371539.6867266,
+          "pid": 46852,
+          "creation_filetime": 134405084592052456,
+          "handle": 584
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3371540.1678959
+        },
+        {
+          "event": "job_closed",
+          "at": 3371540.168045,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 44792,
+          "creation_filetime": 134405084573638399,
+          "handle": 624,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371540.1675651
+        },
+        {
+          "pid": 28716,
+          "creation_filetime": 134405084573764377,
+          "handle": 648,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371540.1676356
+        },
+        {
+          "pid": 35072,
+          "creation_filetime": 134405084574034512,
+          "handle": 620,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371540.1676932
+        },
+        {
+          "pid": 43484,
+          "creation_filetime": 134405084579588035,
+          "handle": 592,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371540.1677483
+        },
+        {
+          "pid": 24372,
+          "creation_filetime": 134405084588147424,
+          "handle": 608,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371540.1678034
+        },
+        {
+          "pid": 46852,
+          "creation_filetime": 134405084592052456,
+          "handle": 584,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371540.1678588
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3371540.1678734,
+      "finished_at": 3371540.1706395,
+      "unresolved_owned": [],
+      "log_sha256": "5bc77e0da93a652196be7503d268e11f1e12b281dcd3c1df526ee9b5fff37b36"
+    },
+    {
+      "label": "master_together",
+      "status": "PASS",
+      "argv": [
+        "C:\\intelFPGA\\20.1\\modelsim_ase\\win32aloem\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "exit",
+        "axi_master_test",
+        "-gAD=0",
+        "-gWD=0",
+        "-do",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\scripts\\batch.do"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\build",
+      "log": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\master_together.log",
+      "started_at": 3371540.2105786,
+      "deadline": 3371660.2105786,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3371540.2250524,
+          "pid": 17720,
+          "creation_filetime": 134405084597377330,
+          "handle": 692
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3371540.2251217
+        },
+        {
+          "event": "resumed",
+          "at": 3371540.2251318
+        },
+        {
+          "event": "member_retained",
+          "at": 3371540.245509,
+          "pid": 48344,
+          "creation_filetime": 134405084597536903,
+          "handle": 700
+        },
+        {
+          "event": "member_retained",
+          "at": 3371540.2866522,
+          "pid": 46952,
+          "creation_filetime": 134405084597900112,
+          "handle": 344
+        },
+        {
+          "event": "member_retained",
+          "at": 3371540.3690556,
+          "pid": 45288,
+          "creation_filetime": 134405084598830521,
+          "handle": 660
+        },
+        {
+          "event": "member_retained",
+          "at": 3371540.41046,
+          "pid": 43488,
+          "creation_filetime": 134405084599186999,
+          "handle": 712
+        },
+        {
+          "event": "member_retained",
+          "at": 3371541.6317825,
+          "pid": 28332,
+          "creation_filetime": 134405084611438782,
+          "handle": 720
+        },
+        {
+          "event": "member_retained",
+          "at": 3371542.0862113,
+          "pid": 30980,
+          "creation_filetime": 134405084616025971,
+          "handle": 688
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3371542.5046953
+        },
+        {
+          "event": "job_closed",
+          "at": 3371542.5047749,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 17720,
+          "creation_filetime": 134405084597377330,
+          "handle": 692,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371542.5045423
+        },
+        {
+          "pid": 48344,
+          "creation_filetime": 134405084597536903,
+          "handle": 700,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371542.504572
+        },
+        {
+          "pid": 46952,
+          "creation_filetime": 134405084597900112,
+          "handle": 344,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371542.5045942
+        },
+        {
+          "pid": 45288,
+          "creation_filetime": 134405084598830521,
+          "handle": 660,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371542.5046152
+        },
+        {
+          "pid": 43488,
+          "creation_filetime": 134405084599186999,
+          "handle": 712,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371542.5046358
+        },
+        {
+          "pid": 28332,
+          "creation_filetime": 134405084611438782,
+          "handle": 720,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371542.5046562
+        },
+        {
+          "pid": 30980,
+          "creation_filetime": 134405084616025971,
+          "handle": 688,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371542.5046772
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3371542.5046845,
+      "finished_at": 3371542.5078019,
+      "unresolved_owned": [],
+      "log_sha256": "91a1739f2f986f84f8d5d83abc6f0cc8352e5e1844876c66cd111f41f2098c10"
+    },
+    {
+      "label": "oop_seed_17",
+      "status": "PASS",
+      "argv": [
+        "C:\\intelFPGA\\20.1\\modelsim_ase\\win32aloem\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "exit",
+        "tb_top",
+        "-sv_seed",
+        "17",
+        "-do",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\scripts\\batch.do"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\build",
+      "log": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\oop_seed_17.log",
+      "started_at": 3371542.5436778,
+      "deadline": 3371662.5436778,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3371542.5614597,
+          "pid": 48596,
+          "creation_filetime": 134405084620715788,
+          "handle": 592
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3371542.5615205
+        },
+        {
+          "event": "resumed",
+          "at": 3371542.5615463
+        },
+        {
+          "event": "member_retained",
+          "at": 3371542.5822625,
+          "pid": 48036,
+          "creation_filetime": 134405084620899778,
+          "handle": 732
+        },
+        {
+          "event": "member_retained",
+          "at": 3371542.6030242,
+          "pid": 11436,
+          "creation_filetime": 134405084621200561,
+          "handle": 724
+        },
+        {
+          "event": "member_retained",
+          "at": 3371542.6852364,
+          "pid": 30188,
+          "creation_filetime": 134405084622010148,
+          "handle": 740
+        },
+        {
+          "event": "member_retained",
+          "at": 3371542.7268373,
+          "pid": 45052,
+          "creation_filetime": 134405084622371209,
+          "handle": 704
+        },
+        {
+          "event": "member_retained",
+          "at": 3371544.2985856,
+          "pid": 28328,
+          "creation_filetime": 134405084638207330,
+          "handle": 540
+        },
+        {
+          "event": "member_retained",
+          "at": 3371545.0218842,
+          "pid": 33256,
+          "creation_filetime": 134405084645220839,
+          "handle": 204
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3371546.4934128
+        },
+        {
+          "event": "job_closed",
+          "at": 3371546.4934587,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 48596,
+          "creation_filetime": 134405084620715788,
+          "handle": 592,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371546.4933206
+        },
+        {
+          "pid": 48036,
+          "creation_filetime": 134405084620899778,
+          "handle": 732,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371546.4933376
+        },
+        {
+          "pid": 11436,
+          "creation_filetime": 134405084621200561,
+          "handle": 724,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371546.493351
+        },
+        {
+          "pid": 30188,
+          "creation_filetime": 134405084622010148,
+          "handle": 740,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371546.4933633
+        },
+        {
+          "pid": 45052,
+          "creation_filetime": 134405084622371209,
+          "handle": 704,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371546.4933752
+        },
+        {
+          "pid": 28328,
+          "creation_filetime": 134405084638207330,
+          "handle": 540,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371546.4933875
+        },
+        {
+          "pid": 33256,
+          "creation_filetime": 134405084645220839,
+          "handle": 204,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371546.4934011
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3371546.4934057,
+      "finished_at": 3371546.4962825,
+      "unresolved_owned": [],
+      "log_sha256": "84e0e4c00bb4a1f98a217b7d791b6c11e99924f546259115d4b56d13401a8763"
+    },
+    {
+      "label": "oop_seed_2026",
+      "status": "PASS",
+      "argv": [
+        "C:\\intelFPGA\\20.1\\modelsim_ase\\win32aloem\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "exit",
+        "tb_top",
+        "-sv_seed",
+        "2026",
+        "-do",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\scripts\\batch.do"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\build",
+      "log": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\oop_seed_2026.log",
+      "started_at": 3371546.5285211,
+      "deadline": 3371666.5285211,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3371546.5430552,
+          "pid": 23740,
+          "creation_filetime": 134405084660555432,
+          "handle": 752
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3371546.5431039
+        },
+        {
+          "event": "resumed",
+          "at": 3371546.5431136
+        },
+        {
+          "event": "member_retained",
+          "at": 3371546.5634937,
+          "pid": 45796,
+          "creation_filetime": 134405084660710573,
+          "handle": 760
+        },
+        {
+          "event": "member_retained",
+          "at": 3371546.5839155,
+          "pid": 30328,
+          "creation_filetime": 134405084661049233,
+          "handle": 716
+        },
+        {
+          "event": "member_retained",
+          "at": 3371546.6872392,
+          "pid": 9672,
+          "creation_filetime": 134405084661992536,
+          "handle": 700
+        },
+        {
+          "event": "member_retained",
+          "at": 3371546.72842,
+          "pid": 24272,
+          "creation_filetime": 134405084662382763,
+          "handle": 660
+        },
+        {
+          "event": "member_retained",
+          "at": 3371547.8677896,
+          "pid": 38032,
+          "creation_filetime": 134405084673889067,
+          "handle": 768
+        },
+        {
+          "event": "member_retained",
+          "at": 3371548.2397468,
+          "pid": 46392,
+          "creation_filetime": 134405084677471509,
+          "handle": 720
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3371548.9420624
+        },
+        {
+          "event": "job_closed",
+          "at": 3371548.9420994,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 23740,
+          "creation_filetime": 134405084660555432,
+          "handle": 752,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371548.9419903
+        },
+        {
+          "pid": 45796,
+          "creation_filetime": 134405084660710573,
+          "handle": 760,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371548.9420042
+        },
+        {
+          "pid": 30328,
+          "creation_filetime": 134405084661049233,
+          "handle": 716,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371548.9420145
+        },
+        {
+          "pid": 9672,
+          "creation_filetime": 134405084661992536,
+          "handle": 700,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371548.9420245
+        },
+        {
+          "pid": 24272,
+          "creation_filetime": 134405084662382763,
+          "handle": 660,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371548.9420342
+        },
+        {
+          "pid": 38032,
+          "creation_filetime": 134405084673889067,
+          "handle": 768,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371548.9420442
+        },
+        {
+          "pid": 46392,
+          "creation_filetime": 134405084677471509,
+          "handle": 720,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371548.9420537
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3371548.942057,
+      "finished_at": 3371548.9443542,
+      "unresolved_owned": [],
+      "log_sha256": "50c91d4a9cc8f8a897eb750302cdf61b643ecbcff2d5c48c3dd36ab4ccad78e3"
+    },
+    {
+      "label": "varying_latency_1",
+      "status": "PASS",
+      "argv": [
+        "C:\\intelFPGA\\20.1\\modelsim_ase\\win32aloem\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "exit",
+        "varying_latency_core_test",
+        "-gSEED=1",
+        "-do",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\scripts\\batch.do"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\build",
+      "log": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\varying_latency_1.log",
+      "started_at": 3371548.9682904,
+      "deadline": 3371668.9682904,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3371548.9776892,
+          "pid": 38844,
+          "creation_filetime": 134405084684939024,
+          "handle": 776
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3371548.977731
+        },
+        {
+          "event": "resumed",
+          "at": 3371548.9777389
+        },
+        {
+          "event": "member_retained",
+          "at": 3371548.9984921,
+          "pid": 27748,
+          "creation_filetime": 134405084685059468,
+          "handle": 784
+        },
+        {
+          "event": "member_retained",
+          "at": 3371549.0190653,
+          "pid": 11440,
+          "creation_filetime": 134405084685354529,
+          "handle": 780
+        },
+        {
+          "event": "member_retained",
+          "at": 3371549.1009361,
+          "pid": 39296,
+          "creation_filetime": 134405084686174314,
+          "handle": 732
+        },
+        {
+          "event": "member_retained",
+          "at": 3371549.1419329,
+          "pid": 17320,
+          "creation_filetime": 134405084686493032,
+          "handle": 756
+        },
+        {
+          "event": "member_retained",
+          "at": 3371551.3937118,
+          "pid": 17044,
+          "creation_filetime": 134405084709070104,
+          "handle": 648
+        },
+        {
+          "event": "member_retained",
+          "at": 3371552.1714818,
+          "pid": 42864,
+          "creation_filetime": 134405084716853308,
+          "handle": 608
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3371552.6921587
+        },
+        {
+          "event": "job_closed",
+          "at": 3371552.6922054,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 38844,
+          "creation_filetime": 134405084684939024,
+          "handle": 776,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371552.6920631
+        },
+        {
+          "pid": 27748,
+          "creation_filetime": 134405084685059468,
+          "handle": 784,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371552.6920812
+        },
+        {
+          "pid": 11440,
+          "creation_filetime": 134405084685354529,
+          "handle": 780,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371552.6920949
+        },
+        {
+          "pid": 39296,
+          "creation_filetime": 134405084686174314,
+          "handle": 732,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371552.6921081
+        },
+        {
+          "pid": 17320,
+          "creation_filetime": 134405084686493032,
+          "handle": 756,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371552.6921214
+        },
+        {
+          "pid": 17044,
+          "creation_filetime": 134405084709070104,
+          "handle": 648,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371552.6921343
+        },
+        {
+          "pid": 42864,
+          "creation_filetime": 134405084716853308,
+          "handle": 608,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371552.6921472
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3371552.6921515,
+      "finished_at": 3371552.6941994,
+      "unresolved_owned": [],
+      "log_sha256": "8376db5bfc7b89da9cc8823ab00857bef6e06eb75c04f9a74007bf432c82426b"
+    },
+    {
+      "label": "varying_latency_17",
+      "status": "PASS",
+      "argv": [
+        "C:\\intelFPGA\\20.1\\modelsim_ase\\win32aloem\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "exit",
+        "varying_latency_core_test",
+        "-gSEED=17",
+        "-do",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\scripts\\batch.do"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\build",
+      "log": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\varying_latency_17.log",
+      "started_at": 3371552.7169278,
+      "deadline": 3371672.7169278,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3371552.7348817,
+          "pid": 23148,
+          "creation_filetime": 134405084722432010,
+          "handle": 548
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3371552.7349352
+        },
+        {
+          "event": "resumed",
+          "at": 3371552.7349447
+        },
+        {
+          "event": "member_retained",
+          "at": 3371552.7552651,
+          "pid": 47124,
+          "creation_filetime": 134405084722630181,
+          "handle": 612
+        },
+        {
+          "event": "member_retained",
+          "at": 3371552.7977718,
+          "pid": 49032,
+          "creation_filetime": 134405084723022236,
+          "handle": 660
+        },
+        {
+          "event": "member_retained",
+          "at": 3371552.9004634,
+          "pid": 33492,
+          "creation_filetime": 134405084724047901,
+          "handle": 500
+        },
+        {
+          "event": "member_retained",
+          "at": 3371552.9417116,
+          "pid": 11228,
+          "creation_filetime": 134405084724491929,
+          "handle": 700
+        },
+        {
+          "event": "member_retained",
+          "at": 3371554.3172409,
+          "pid": 16820,
+          "creation_filetime": 134405084738211482,
+          "handle": 720
+        },
+        {
+          "event": "member_retained",
+          "at": 3371554.94169,
+          "pid": 32760,
+          "creation_filetime": 134405084744544029,
+          "handle": 584
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3371555.3790536
+        },
+        {
+          "event": "job_closed",
+          "at": 3371555.379117,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 23148,
+          "creation_filetime": 134405084722432010,
+          "handle": 548,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371555.3788931
+        },
+        {
+          "pid": 47124,
+          "creation_filetime": 134405084722630181,
+          "handle": 612,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371555.3789203
+        },
+        {
+          "pid": 49032,
+          "creation_filetime": 134405084723022236,
+          "handle": 660,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371555.3789449
+        },
+        {
+          "pid": 33492,
+          "creation_filetime": 134405084724047901,
+          "handle": 500,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371555.3789687
+        },
+        {
+          "pid": 11228,
+          "creation_filetime": 134405084724491929,
+          "handle": 700,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371555.3789918
+        },
+        {
+          "pid": 16820,
+          "creation_filetime": 134405084738211482,
+          "handle": 720,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371555.3790154
+        },
+        {
+          "pid": 32760,
+          "creation_filetime": 134405084744544029,
+          "handle": 584,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371555.3790384
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3371555.3790443,
+      "finished_at": 3371555.3855656,
+      "unresolved_owned": [],
+      "log_sha256": "f6a90ec5350f325b4ea61e18a20154747f8eaaf290d00ed89d078f1fd02d8464"
+    },
+    {
+      "label": "varying_latency_2026",
+      "status": "PASS",
+      "argv": [
+        "C:\\intelFPGA\\20.1\\modelsim_ase\\win32aloem\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "exit",
+        "varying_latency_core_test",
+        "-gSEED=2026",
+        "-do",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\detached-03\\scripts\\batch.do"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\build",
+      "log": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\baseline-03\\varying_latency_2026.log",
+      "started_at": 3371555.4163716,
+      "deadline": 3371675.4163716,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3371555.4286777,
+          "pid": 29168,
+          "creation_filetime": 134405084749423014,
+          "handle": 660
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3371555.4287359
+        },
+        {
+          "event": "resumed",
+          "at": 3371555.428749
+        },
+        {
+          "event": "member_retained",
+          "at": 3371555.449408,
+          "pid": 22548,
+          "creation_filetime": 134405084749568293,
+          "handle": 584
+        },
+        {
+          "event": "member_retained",
+          "at": 3371555.4904974,
+          "pid": 19476,
+          "creation_filetime": 134405084749934504,
+          "handle": 760
+        },
+        {
+          "event": "member_retained",
+          "at": 3371555.5734287,
+          "pid": 48728,
+          "creation_filetime": 134405084750875118,
+          "handle": 752
+        },
+        {
+          "event": "member_retained",
+          "at": 3371555.6148336,
+          "pid": 7688,
+          "creation_filetime": 134405084751253706,
+          "handle": 732
+        },
+        {
+          "event": "member_retained",
+          "at": 3371556.8538083,
+          "pid": 48872,
+          "creation_filetime": 134405084763696907,
+          "handle": 756
+        },
+        {
+          "event": "member_retained",
+          "at": 3371557.5436749,
+          "pid": 21200,
+          "creation_filetime": 134405084770638831,
+          "handle": 676
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3371558.0403563
+        },
+        {
+          "event": "job_closed",
+          "at": 3371558.0404577,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 29168,
+          "creation_filetime": 134405084749423014,
+          "handle": 660,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371558.0401088
+        },
+        {
+          "pid": 22548,
+          "creation_filetime": 134405084749568293,
+          "handle": 584,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371558.0401359
+        },
+        {
+          "pid": 19476,
+          "creation_filetime": 134405084749934504,
+          "handle": 760,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371558.040168
+        },
+        {
+          "pid": 48728,
+          "creation_filetime": 134405084750875118,
+          "handle": 752,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371558.0402096
+        },
+        {
+          "pid": 7688,
+          "creation_filetime": 134405084751253706,
+          "handle": 732,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371558.0402512
+        },
+        {
+          "pid": 48872,
+          "creation_filetime": 134405084763696907,
+          "handle": 756,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371558.0402917
+        },
+        {
+          "pid": 21200,
+          "creation_filetime": 134405084770638831,
+          "handle": 676,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371558.0403321
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3371558.0403421,
+      "finished_at": 3371558.0431643,
+      "unresolved_owned": [],
+      "log_sha256": "af569d093e0ca92cf5f95e341bb9c5fac0e68ad05f3bcee2be34e5441b89311d"
+    }
+  ],
+  "error": null,
+  "input_hashes": {
+    "rtl/riscv_soc_top.sv": "4fe1242f6ed2a8f2c62d59db0cf6e2d70f3e1113731ea207059d662330bf2283",
+    "rtl/axi/axi_lite_master.sv": "1cb04af6f7c1fa33299bb4f7a60d19f32a6e8ff52cbc45bcf6c7eac04047ae5c",
+    "rtl/axi/axi_lite_slave.sv": "1ce68f13ff57c35b5c76e0668608b4d3dfabb0c2e7137ea1fce87293a3dc4c01",
+    "rtl/cpu/alu.sv": "03819a3750f22963c7374c91c547f4d93c9534bad9f743a78ad0931c585e06d2",
+    "rtl/cpu/branch_unit.sv": "700dfd8d7c020b8962df2d7ee97c8511d483139329c47fb4ffc77246c51df366",
+    "rtl/cpu/control_unit.sv": "e4fd9c12a65b249574855563ac4b82329fa8abc3bf6013a2c0f2ca59bb4556ef",
+    "rtl/cpu/immediate_generator.sv": "b4831f159ebf6c0c86044d01c3ce67a15479c480ce921c9fb242a6eb99258c5c",
+    "rtl/cpu/instruction_decoder.sv": "799e44ce3a83812f00ca79da3c3b4d448eb60bca43aed6fdea626e443037f637",
+    "rtl/cpu/load_store_unit.sv": "1adc3c9d5e94702dd5af864948da5f7a0a85611d75f7f5c4958c7307e770b556",
+    "rtl/cpu/pc.sv": "f24e75a31bdf59caa93a754405bc639ca0fc33fbaacae31d41d85f833e0235e9",
+    "rtl/cpu/register_file.sv": "193dc986f42cff33d27ff30e5573da7ceb20cedcd7c7fee390027d7b05f1b981",
+    "rtl/cpu/riscv_core.sv": "8b809ce48c13f358ca88e844b5d2440cdb28f0acdc6f464404afc0531eb732d0",
+    "rtl/cpu/rv32_pkg.sv": "71e73a3ab3d1f343a121cb6991d0d2c663f3caab556486744606c11e6ee8406d",
+    "rtl/memory/instruction_memory.sv": "f1fadb4741e2b11e614c6c664191ef1cfdce12e57d2eb4c2e7e95d75c4cbeb98",
+    "rtl/memory/sram.sv": "f0f39462ac5091626d137a198bf0af5a278d6a797d8fb1287638e3673ae1b93b",
+    "tb/axi_delay.sv": "e28a07ab7466d8cafed2c8e41c0cb6bedeca012231014039c0de1067b086fe22",
+    "tb/axi_lite_if.sv": "7e8d906167077405525085b29e4f7fdd8aee5b18007102b1d982fb65dec43466",
+    "tb/axi_protocol_checker.sv": "ee3b33c9c4d0e345b0b9b4b0e8466e156318885935e76861c90ce71e74141d58",
+    "tb/axi_varying_delay.sv": "cb8a237365f56747de7489ebb27fd4371c78c94ffb05a6db9918be13eaf0c31f",
+    "tb/checker_response_order_test.sv": "d6b0c83b758cee4d564d07a627f279e533f59f511da2ca36de9d1c7f59be50ca",
+    "tb/coverage.sv": "9010ae81b26da7a04d0599ce9837ac7ea2029d51526222e17b8392599b9ac383",
+    "tb/cpu_reference.sv": "75f5a9c47297176472cd2eea68addcadf410acf4c766f91a0a2a161bf1a959d6",
+    "tb/cpu_tb_pkg.sv": "4fb2ddc91c96fa5e498d99427a026069366193c8b90f64700652f0f58c0a9c23",
+    "tb/driver.sv": "d200e686f16a374db49b45de40941ee90c35bf39783178d336e97cdb479f1e51",
+    "tb/environment.sv": "9ddc5b411e74c3f4cf811ff0ce34be73ff80d426e7e087a225d9a6846f3a06cd",
+    "tb/generator.sv": "db86e8bebeae6242980342e6f8b72ead95fe3e909055e436cf87db81693a6b12",
+    "tb/monitor.sv": "be4f3219601627a76233404636e9e20533faead439b2f282e44248bcfd53862d",
+    "tb/scoreboard.sv": "026fab64d6604f58edc884cc1385dbebb2edd3fe7d881f5efa52c911a131ae5b",
+    "tb/tb_pkg.sv": "d245a0cc186ef737300496ff7565314fc6e9d300c06cd712930061e45d270f35",
+    "tb/tb_top.sv": "8f151af296ea4a6bc4b41717581e0e66e8e7e18128b16fd1c2fe451001fde9ed",
+    "tb/transaction.sv": "806ec8210e77008b96f51277211ec4add649a2b864bac25515d6be8538e825ac",
+    "tb/tests/axi_master_test.sv": "d7fd0fb0312f69841de1cac71bacb6c9d9e1d615ac91e6cb05c1042983e29839",
+    "tb/tests/axi_reset_test.sv": "d9b11ce17a86e82218fe089ec784fa3e31bd75654abdcbcc45392b34542d53ff",
+    "tb/tests/axi_slave_test.sv": "b307f4d175981112377a13fb8b10c07022dea7edc906c07417805086abd600de",
+    "tb/tests/axi_test.sv": "971c6ee1688010c39d47ea12a64bea07b938324c55e5e92094f931a1db60cd41",
+    "tb/tests/base_test.sv": "cfa3b9b0f1bfa96e3c264276d6c135d7c75ce87d04a0ee046c549df0f7b8117e",
+    "tb/tests/control_test.sv": "127b765d6bb703c91d5592e34727ffb440c91c13e54ede53d32a428b769562a6",
+    "tb/tests/cpu_isa_test.sv": "8d9443de05a02d2e659d8a4692e9d7eb1a5fa7dc6ae16d759a9f705e04c25a30",
+    "tb/tests/cpu_test.sv": "9111f401146a87db8facf057fa3db78be82f02ea9921ddb26d62b682101bf791",
+    "tb/tests/decode_test.sv": "b42d07cf7c366bf28d9eeb68d7fd814341efd9979011a988e468b2b2da2828d4",
+    "tb/tests/delayed_core_test.sv": "a7a61ecd4b26cf46a9df0b993ed3ed15628f65009099208d88b062596b2bfa48",
+    "tb/tests/fault_test.sv": "7ffb36f655eba6bcf5b93d988cb79472f0b2ef7d232331cf5b8b04cb2bd067f2",
+    "tb/tests/register_file_test.sv": "e887c4dd3a4ea0e70d40536721c269c3795d93ec00d43738253a7775bdbd0531",
+    "tb/tests/soc_integration_test.sv": "b9cd8c8e4873185538f16959091848b134d489f7b81d5cfa6f9fe2a8ab4e2e81",
+    "tb/tests/sram_test.sv": "0a78b4149013670a69aefe6982bc16dce30e9ec2c317ef62ecbbd35dff9a692d",
+    "tb/tests/unit_test.sv": "43511f04a788ab8ab00ad989a0f109a62ed5e08aba65cd42e26b53759fd0a6b3",
+    "tb/tests/varying_latency_core_test.sv": "4d9eab4ff692d002dcbee51f746b090aaf2e6e41621fb0589326ce4aba7a2825",
+    "programs/arithmetic.hex": "a311dad1171b3183f88abe48a3dc83a992620e07d7a75dbd79fde181d48346b9",
+    "programs/arithmetic.lst": "28f2c6819efb9ac4b4419ccc8a49cc5caf9985996388220f41553d29bb7714fe",
+    "programs/branch.hex": "8b7bd66ec9128ffc778cc177cf061b34565bd3a9128a8f35b459d834991f846f",
+    "programs/branch.lst": "10a556be96cafe8f0b84bbab1bb7aa1fe8d47a1cf2934225eb48821110224448",
+    "programs/integration.hex": "67666b7b9799a2c7b9d29049872b6d2507d9160934cfe963a054abba815617d1",
+    "programs/integration.S": "a4c0387d020b1b30722d9cb9206243f467a87ff15b85575e34b3385edc309873",
+    "programs/isa.hex": "24242cff0eef5c47728064a2d35b6c7024417d56c32086b89c6916803aafa06a",
+    "programs/isa.lst": "9f8f0c6d2ea2b880ebdf5d07eed1f022cb88562b8c411423cd2311fd88cebef4",
+    "programs/load_store.hex": "cddf3c60278ebc82aed79ccca3609a4eeaadc312dda1c30ecd4a2e0c90e7b139",
+    "programs/load_store.lst": "83662e4de33b2bc50a1a549834d7e876e9eef192b2c5c74f6960c5d9e065f5dc",
+    "scripts/batch.do": "4a97dff8c9e255f91cdc43ff5d22648b86c7cf6e55bcef6cc9d1ffdbbaab3101",
+    "scripts/cpu.f": "82fb0d2886670166fab5ab22462b4828f122ffd6de35a1c8f69cd284df57b300",
+    "scripts/filelist.f": "cac1415a054151e519fae02900a0949577da2f919da07632e473d62464643b60",
+    "scripts/generate_programs.js": "08af0b6733242b24bc42870c04f402216db7177aa011fef4f363e8667565394d",
+    "scripts/oop.f": "80b8f946e820eebed5c836cbca4ef7fa666297017ce319bb697b062af6598d4e",
+    "scripts/qualify_soc_exec.py": "3d9a5298aa5413ed502dc4aa86cd5152696610885e6f2825bd34d91a5dca4699",
+    "scripts/rtl.f": "d804d57eb3057eb4af7a4df569f8955bcd8656d295a03ec1e50a9551d1b63c57",
+    "scripts/run_checker_response_order.py": "54f4b0722f8ce83be2ffcbe2c8ead7e4b69125203f873566f7976040e7a7ec3a",
+    "scripts/run_questa.do": "5a463f327bc7c8998237ee125a7c039d6b48cc2f9dce90cb330e1f23d6654dca",
+    "scripts/run_regression.ps1": "38c02ad1b3947978b92723cf77149f6c392bac54c85f1084777db1eb86744d59",
+    "scripts/run_sim.sh": "4c46a42eee058590e224986d14e503391b2b24fe6e72336af16d2826024ed1d0",
+    "scripts/run_stage.ps1": "6375acd7a3591ca974c8a0d26aaa6ceafdd79bce9e170caee6073d1a86646833",
+    "scripts/run_xrun.sh": "275e212760513f9c214164752c2684e758ee16ca424a0c6f1230023e033e5cdd",
+    "scripts/soc_exec.py": "b1b6fde6a4981fbfa8df3d573476d677984c74740a7df55c4bd15524d1b1f0f9",
+    "scripts/soc_runner.py": "2b43f67bbcf7c86e76bee10b1756dbac2a651c4b12f170b6bf266b91b69faba7"
+  },
+  "simulator_version": "Model Technology ModelSim - INTEL FPGA STARTER EDITION vsim 2020.1 Simulator 2020.02 Feb 28 2020",
+  "finished_at": 3371586.9392736,
+  "suppressed": []
+}

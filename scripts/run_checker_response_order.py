@@ -8,7 +8,8 @@ failure, unrelated fatal, or missing marker is a failed qualification.
 --baseline-probe requires the reviewed old checker bytes
 and demonstrates the old checker blind spots; it is not a DUT PASS.
 """
-import argparse, datetime, hashlib, json, os, pathlib, re, shutil, subprocess, sys
+import argparse, datetime, hashlib, json, os, pathlib, re, shutil, sys
+from soc_exec import Session, save_json
 
 REPO_NAME = "RV32I-AXI4-Lite-SoC"
 BASELINE_SHA = "f39edbe0d23e28dafced897a7792bfd5be140b0a"
@@ -30,28 +31,43 @@ CASE_IDS = {
 def blob_hash(data):
     return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
 
+def reconcile_cases(report):
+    """An attempted command without an accepted result is FAIL, not suppressed."""
+    accepted = {"LEGAL_TRAFFIC_ACCEPTED", "EXPECTED_VIOLATION_DETECTED", "LEGACY_BLIND_SPOT_EXPOSED"}
+    results = {row['case']: row for row in report['cases']}
+    attempted = {int(row['label'][5:]) for row in report['commands']
+                 if re.fullmatch(r'case-[0-8]', row.get('label', ''))}
+    report['case_inventory'] = [
+        {'case': n, 'name': name,
+         'status': ('PASS' if results[n]['result'] in accepted else 'FAIL') if n in results
+                   else ('FAIL' if n in attempted else 'NOT RUN')}
+        for n, name in CASE_IDS.items()]
+    report['suppressed_cases'] = [r['case'] for r in report['case_inventory'] if r['status'] == 'NOT RUN']
+    report['failed_cases'] = [r['case'] for r in report['case_inventory'] if r['status'] == 'FAIL']
+
 def executable(name):
     directory = os.environ.get("MODELSIM_BIN")
     for candidate in ([str(pathlib.Path(directory) / (name + ".exe")),
-                       str(pathlib.Path(directory) / name)] if directory else []) + [name, name + ".exe"]:
+                       str(pathlib.Path(directory) / name)] if directory else [name, name + ".exe"]):
         found = shutil.which(candidate)
         if found:
             return found
     raise RuntimeError("Missing required executable: " + name)
 
-def main():
+def main(params=None, enclosing_deadline=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--repo-root", type=pathlib.Path, default=pathlib.Path(__file__).resolve().parents[1])
     parser.add_argument("--output-dir", type=pathlib.Path, required=True)
     parser.add_argument("--checker-source", type=pathlib.Path)
     parser.add_argument("--baseline-probe", action="store_true")
     parser.add_argument("--timeout-seconds", type=int, default=60)
-    args = parser.parse_args()
+    parser.add_argument("--existing-output", action="store_true", help=argparse.SUPPRESS)
+    args = parser.parse_args(params)
     root = args.repo_root.resolve()
     out = args.output_dir.resolve()
-    if out.exists():
+    if out.exists() and not args.existing_output:
         raise RuntimeError("Output directory already exists; choose a new evidence directory")
-    out.mkdir(parents=True)
+    out.mkdir(parents=True, exist_ok=args.existing_output)
     report = {
         "schema_version": 1,
         "kind": "monitor_negative_control_qualification",
@@ -65,24 +81,17 @@ def main():
         "cases": [],
         "overall": "FAIL",
     }
-    def run(command, label, timeout=None):
-        report["commands"].append({"label": label, "argv": command, "cwd": str(out)})
-        try:
-            result = subprocess.run(command, cwd=out, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                    timeout=timeout or args.timeout_seconds, check=False)
-        except subprocess.TimeoutExpired as exc:
-            (out / (label + ".log")).write_bytes(exc.stdout or b"")
-            raise RuntimeError("Timed out: " + label) from exc
-        data = result.stdout
-        (out / (label + ".log")).write_bytes(data)
-        return result.returncode, data.decode("utf-8", errors="replace")
+    session = Session(out, 885)
+    if enclosing_deadline is not None: session.deadline = min(session.deadline, enclosing_deadline)
+    def run(command, label, timeout=None, allowed=(0,)):
+        text = session.command(label, command, out, timeout or args.timeout_seconds, allowed=allowed)
+        return session.commands[-1]['exit_code'], text
     try:
         if args.timeout_seconds < 1:
             raise RuntimeError("Timeout must be positive")
-        head = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], check=True,
-                              capture_output=True, text=True).stdout.strip()
-        dirty = subprocess.run(["git", "-C", str(root), "status", "--porcelain"], check=True,
-                               capture_output=True, text=True).stdout
+        _, head = run(["git", "--no-optional-locks", "-C", str(root), "rev-parse", "HEAD"], "git-head", 15)
+        head = head.strip()
+        _, dirty = run(["git", "--no-optional-locks", "-C", str(root), "status", "--porcelain"], "git-status", 15)
         report["observed_head"] = head
         report["worktree_status"] = dirty
         checker = (args.checker_source or root / CHECKER_REL).resolve()
@@ -118,7 +127,7 @@ def main():
             command = [vsim, "-c", "-onfinish", "exit", "checker_response_order_test",
                        "+CASE=" + str(number), "-do",
                        "onerror {quit -code 1}; onbreak {quit -code 1}; run -all; quit -code 0"]
-            code, log = run(command, "case-" + str(number))
+            code, log = run(command, "case-" + str(number), allowed=(0, 1))
             generic_error = bool(re.search(r"\*\*\s+Error:", log))
             forbidden = bool(re.search(r"CHECKER_ORDER_(?:TIMEOUT|INVALID_CASE|POSITIVE_COUNTS)", log))
             monitor_token = "AXI_CHECKER_R_DEPENDENCY" if number in (4, 6) else "AXI_CHECKER_B_DEPENDENCY"
@@ -146,20 +155,26 @@ def main():
         report["error"] = str(exc)
     finally:
         report["finished_utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
-        (out / "RESULTS.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        report["commands"] = session.commands
+        reconcile_cases(report)
+        save_json(out / "RESULTS.json", report)
         summary = [report["overall"], "Repository: " + REPO_NAME, "Reviewed baseline: " + BASELINE_SHA,
                    "Observed HEAD: " + report.get("observed_head", "UNAVAILABLE"),
                    "No random seed: directed monitor qualification."]
         summary += ["case {case}: {name}: {result} (exit {exit_code})".format(**row) for row in report["cases"]]
         if "error" in report:
             summary.append("ERROR: " + report["error"])
-        (out / "SUMMARY.txt").write_text("\n".join(summary) + "\n", encoding="utf-8")
+        # The outer worker log captures this summary without a second file write.
         print("\n".join(summary))
     return 0 if report["overall"] in ("QUALIFICATION_PASS", "BASELINE_BLIND_SPOTS_DEMONSTRATED") else 1
 
 if __name__ == "__main__":
+    from soc_runner import launch
+    argv = sys.argv[1:]
     try:
-        sys.exit(main())
+        pos = argv.index('--output-dir'); out = argv[pos+1]
+        del argv[pos:pos+2]
+        sys.exit(launch('checker', out, argv))
     except Exception as error:
-        print("FAIL: " + str(error), file=sys.stderr)
+        print('FAIL STARTUP: ' + repr(error), file=sys.stderr)
         sys.exit(1)

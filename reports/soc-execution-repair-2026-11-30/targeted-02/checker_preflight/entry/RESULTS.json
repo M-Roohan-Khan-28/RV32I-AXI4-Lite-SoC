@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "kind": "monitor_negative_control_qualification",
+  "repository": "RV32I-AXI4-Lite-SoC",
+  "reviewed_baseline": "f39edbe0d23e28dafced897a7792bfd5be140b0a",
+  "started_utc": "2026-11-30T10:29:15.095435+00:00",
+  "baseline_probe": false,
+  "seed": null,
+  "seed_note": "Directed cases; no pseudorandom stimulus",
+  "commands": [
+    {
+      "label": "git-head",
+      "status": "PASS",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\repo",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\targeted-02\\checker_preflight\\entry",
+      "log": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\targeted-02\\checker_preflight\\entry\\git-head.log",
+      "started_at": 3371235.572112,
+      "deadline": 3371250.572112,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3371235.5813987,
+          "pid": 32244,
+          "creation_filetime": 134405081551004607,
+          "handle": 456
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3371235.5814359
+        },
+        {
+          "event": "resumed",
+          "at": 3371235.5814434
+        },
+        {
+          "event": "member_retained",
+          "at": 3371235.6019705,
+          "pid": 17244,
+          "creation_filetime": 134405081551068955,
+          "handle": 480
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3371235.6434476
+        },
+        {
+          "event": "job_closed",
+          "at": 3371235.6435241,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 32244,
+          "creation_filetime": 134405081551004607,
+          "handle": 456,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371235.6433839
+        },
+        {
+          "pid": 17244,
+          "creation_filetime": 134405081551068955,
+          "handle": 480,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371235.6434264
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "finished_at": 3371235.6523327,
+      "unresolved_owned": [],
+      "log_sha256": "a7605dda90fc8858cb93e95d99b406cea058ca44bed51dac17352ac9d7d80606"
+    },
+    {
+      "label": "git-status",
+      "status": "PASS",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\repo",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\targeted-02\\checker_preflight\\entry",
+      "log": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\targeted-02\\checker_preflight\\entry\\git-status.log",
+      "started_at": 3371235.6641816,
+      "deadline": 3371250.6641816,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3371235.6719542,
+          "pid": 45780,
+          "creation_filetime": 134405081551920857,
+          "handle": 496
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3371235.6719909
+        },
+        {
+          "event": "resumed",
+          "at": 3371235.6719975
+        },
+        {
+          "event": "member_retained",
+          "at": 3371235.6924963,
+          "pid": 4120,
+          "creation_filetime": 134405081551972450,
+          "handle": 296
+        },
+        {
+          "event": "member_retained",
+          "at": 3371235.7128018,
+          "pid": 31872,
+          "creation_filetime": 134405081552162710,
+          "handle": 456
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3371235.7335266
+        },
+        {
+          "event": "job_closed",
+          "at": 3371235.733555,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 45780,
+          "creation_filetime": 134405081551920857,
+          "handle": 496,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371235.7334995
+        },
+        {
+          "pid": 4120,
+          "creation_filetime": 134405081551972450,
+          "handle": 296,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371235.7335098
+        },
+        {
+          "pid": 31872,
+          "creation_filetime": 134405081552162710,
+          "handle": 456,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3371235.7335173
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "finished_at": 3371235.7369093,
+      "unresolved_owned": [],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "cases": [],
+  "overall": "FAIL",
+  "observed_head": "ae963704f07a88b41696ff349a55de39955ced3d",
+  "worktree_status": "",
+  "input_files": [
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\repo\\tb\\axi_protocol_checker.sv",
+      "sha256": "ee3b33c9c4d0e345b0b9b4b0e8466e156318885935e76861c90ce71e74141d58",
+      "raw_git_blob": "40e587676a903057d6930dcf1f6daf770c70ba70",
+      "lf_normalized_git_blob": "40e587676a903057d6930dcf1f6daf770c70ba70"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\repo\\tb\\axi_lite_if.sv",
+      "sha256": "7e8d906167077405525085b29e4f7fdd8aee5b18007102b1d982fb65dec43466",
+      "raw_git_blob": "d1b92342e05c972a14d1a3fde095e3e52a8c84a3",
+      "lf_normalized_git_blob": "d1b92342e05c972a14d1a3fde095e3e52a8c84a3"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\repair-261130-a41e07\\repo\\tb\\checker_response_order_test.sv",
+      "sha256": "d6b0c83b758cee4d564d07a627f279e533f59f511da2ca36de9d1c7f59be50ca",
+      "raw_git_blob": "6b3d82afe0b1aea41b68d7dbf7b771ae46c9d8a5",
+      "lf_normalized_git_blob": "6b3d82afe0b1aea41b68d7dbf7b771ae46c9d8a5"
+    }
+  ],
+  "error": "Missing required executable: vlib",
+  "finished_utc": "2026-11-30T10:29:15.264783+00:00",
+  "suppressed_cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ]
+}

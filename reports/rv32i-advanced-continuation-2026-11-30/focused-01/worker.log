@@ -1,0 +1,20 @@
+FINALIZATION_OBSERVATION {"path": "D:\\rk-soc-261130-9d6c42\\diagnostic-261130-4f72ab\\focused-01\\finalization_timely\\timely.json", "events": [{"phase": "caller_start", "at": 3376685.314798, "deadline": 3376690.3147959}, {"phase": "operation_start", "at": 3376685.3150121}, {"phase": "open_start", "at": 3376685.3150137}, {"phase": "wait_enter", "at": 3376685.315072}, {"phase": "open_complete", "at": 3376685.3152604}, {"phase": "write_complete", "at": 3376685.3152619}, {"phase": "flush_complete", "at": 3376685.3153406}, {"phase": "fsync_complete", "at": 3376685.3248811}, {"phase": "close_complete", "at": 3376685.330074}, {"phase": "operation_completed", "at": 3376685.3300897, "error": null}, {"phase": "ack_emission_enter", "at": 3376685.3300919}, {"phase": "ack_emission_return", "at": 3376685.3301081}, {"phase": "ack_received", "at": 3376685.330255, "received": true, "thread_alive": false}, {"phase": "caller_decision", "at": 3376685.3302607, "accepted": true}], "dropped": 0}
+QUALIFICATION_CASE_PASS finalization_timely
+FINALIZATION_OBSERVATION {"path": "D:\\rk-soc-261130-9d6c42\\diagnostic-261130-4f72ab\\focused-01\\finalization_immediate_error", "events": [{"phase": "caller_start", "at": 3376685.3391758, "deadline": 3376690.3391726}, {"phase": "operation_start", "at": 3376685.3394324}, {"phase": "open_start", "at": 3376685.3394345}, {"phase": "wait_enter", "at": 3376685.3395018}, {"phase": "operation_completed", "at": 3376685.3395707, "error": "PermissionError(13, 'Permission denied')"}, {"phase": "ack_emission_enter", "at": 3376685.3395726}, {"phase": "ack_emission_return", "at": 3376685.3395814}, {"phase": "ack_received", "at": 3376685.3396792, "received": true, "thread_alive": false}, {"phase": "caller_decision", "at": 3376685.3396835, "accepted": false}], "dropped": 0}
+QUALIFICATION_CASE_PASS finalization_immediate_error
+QUALIFICATION_CASE_PASS finalization_late
+QUALIFICATION_CASE_PASS finalization_delayed_ack
+QUALIFICATION_CASE_PASS finalization_missing_ack
+QUALIFICATION_CASE_PASS provisional_failed_worker
+QUALIFICATION_CASE_PASS provisional_failed_enclosure
+QUALIFICATION_CASE_PASS qualification_wrong_revision
+QUALIFICATION_CASE_PASS qualification_wrong_hash
+QUALIFICATION_CASE_PASS qualification_missing_case
+QUALIFICATION_CASE_PASS qualification_duplicate_case
+QUALIFICATION_CASE_PASS qualification_wrong_outcome
+QUALIFICATION_CASE_PASS qualification_missing_observation
+QUALIFICATION_CASE_PASS qualification_provisional_only
+QUALIFICATION_CASE_PASS qualification_rejection_suppresses
+QUALIFICATION_CASE_PASS bundle_loader_diagnostics
+FINALIZATION_OBSERVATION {"path": "D:\\rk-soc-261130-9d6c42\\diagnostic-261130-4f72ab\\focused-01\\results.json", "events": [{"phase": "caller_start", "at": 3376687.941312, "deadline": 3376692.9413102}, {"phase": "operation_start", "at": 3376687.9414837}, {"phase": "open_start", "at": 3376687.9414849}, {"phase": "wait_enter", "at": 3376687.941544}, {"phase": "open_complete", "at": 3376687.9417276}, {"phase": "write_complete", "at": 3376687.9417736}, {"phase": "flush_complete", "at": 3376687.9418623}, {"phase": "fsync_complete", "at": 3376687.9547048}, {"phase": "close_complete", "at": 3376687.9562673}, {"phase": "operation_completed", "at": 3376687.9562827, "error": null}, {"phase": "ack_emission_enter", "at": 3376687.9562852}, {"phase": "ack_emission_return", "at": 3376687.9563006}, {"phase": "ack_received", "at": 3376687.9564535, "received": true, "thread_alive": false}, {"phase": "caller_decision", "at": 3376687.9564664, "accepted": true}], "dropped": 0}
+{"status": "PASS", "counts": {"PASS": 16, "FAIL": 0, "NOT RUN": 0}}

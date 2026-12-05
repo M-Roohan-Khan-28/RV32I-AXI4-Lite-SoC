@@ -1,0 +1,18 @@
+Reading pref.tcl
+
+# 2020.1
+
+# vsim -c -onfinish exit axi_slave_test -do "D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\scripts\batch.do" 
+# Start time: 15:33:39 on Nov 30,2026
+# Loading sv_std.std
+# Loading work.axi_slave_test
+# Loading work.axi_lite_if
+# Loading work.axi_lite_slave
+# Loading work.sram
+# Loading work.axi_protocol_checker
+# do {D:\rk-soc-261130-9d6c42\repair-261130-a41e07\detached-03\scripts\batch.do}
+# PASS AXI slave checks=58 AW-first W-first simultaneous, response stalls, WSTRB, errors
+# ** Note: $finish    : D:/rk-soc-261130-9d6c42/repair-261130-a41e07/detached-03/tb/tests/axi_slave_test.sv(59)
+#    Time: 4330 ns  Iteration: 1  Instance: /axi_slave_test
+# End time: 15:33:40 on Nov 30,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0

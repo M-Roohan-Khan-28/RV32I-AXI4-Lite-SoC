@@ -1,0 +1,6 @@
+﻿{
+    "command":  "python -B scripts/qualify_soc_exec.py --output-dir qualification-01",
+    "source":  "4f966ca0b57739389cf5d4ba635791db035dc278",
+    "actual_outer_exit":  1,
+    "completed_utc":  "2026-11-30T10:28:28.4425923Z"
+}

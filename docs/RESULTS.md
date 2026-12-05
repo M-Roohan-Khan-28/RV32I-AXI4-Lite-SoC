@@ -1,3 +1,9 @@
+## Current bounded deterministic UVM/SVA milestone ? candidate accepted
+
+[Actual internal-drive execution and raw evidence](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/blob/cdb8fae2d85e5177b8ba8cce999195aeeadbdd4f/reports/rv32i-internal-drive-2026-12-05/SUMMARY.md) records 25/25 required PASS, including 16 functional cases, 1 legal/11 negative assertion controls, seven independently detected faults, and the portable baseline of 24 runs plus 1 legal/8 negative checker cases. Executor qualification passed 32/32 and controller qualification 5/5; worker/controller/observer exits were 0. The exact tested SoC source is `4c50d2236e4a38057d9145457f3bb2c1a81ee1d5`; later changes in this PR are documentation/evidence only. Historical failures remain preserved. Merged-source execution is pending; no storage root cause or general repeatability is claimed. Coverage, randomization and original advanced ALU/APB remain NOT RUN; complete ISA/AXI compliance and physical implementation remain unverified. Earlier status sections below are historical.
+
+---
+
 # Measured verification results
 
 ## Additional transaction-varying latency regression — 6 November 2026
@@ -107,3 +113,31 @@ case plus eight individually expected negative detections. The project wrapper
 exited 0. Raw logs and JSON retain actual simulator and source revisions.
 The qualification detections are not counted as additional SoC functional
 runs or complete protocol coverage.
+
+## SoC execution repair and subsequent advanced gate
+
+[Runner evidence](../reports/soc-execution-repair-2026-11-30/SUMMARY.md) tests source
+`9bcad21cd10b8e2edc2d721a881f927645f7dcbb` with ModelSim 2020.1. The named
+16-control runner inventory passed; the focused unit test and fresh detached
+24-functional plus 1-legal/8-negative checker baseline passed. Every aggregate
+worker/outer exit was 0; owned process completion was confirmed. Raw failures
+before two source corrections remain separate. Generated libraries live in
+fresh output/build paths, not the frozen checkout. See the
+[execution contract](EXECUTION_CONTRACT.md) for limits and reproduction prerequisites.
+
+The follow-on AMBA candidate `436d6cad3ba80100ead457e0ef57abc0061d8193` compiled
+and ran two real UVM/SVA capability controls under Questa 2025.2, but failed
+its five-second final-report acknowledgement requirement. The accepted gate
+status is FAIL (worker/outer 1), even though raw provisional results.json lists
+two simulation PASS records. [Preserved failed gate](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/blob/a2e7a5bfcdca795474bb282fc5af36d4aa1fae4b/reports/rv32i-capability-2026-11-30/SUMMARY.md).
+The source of the finalization delay is unresolved; no unchanged retry or
+broader investigation was performed. Dependent advanced environment, faults,
+waveforms and final validation remain NOT RUN. No full ISA/protocol compliance
+or coverage/physical-implementation result is implied.
+
+A subsequent reporting-only correction distinguishes an attempted checker command
+from a suppressed command. Offline replay of three existing records passed:
+failed case-5 is now FAIL with only cases 6-8 NOT RUN. Raw historical JSON is
+unchanged. See [accounting review](../reports/soc-execution-repair-2026-11-30/ACCOUNTING_REVIEW.json).
+The executable baseline remains tested at 9bcad21cd10b8e2edc2d721a881f927645f7dcbb;
+no process or HDL rerun of the later reporting correction is claimed.

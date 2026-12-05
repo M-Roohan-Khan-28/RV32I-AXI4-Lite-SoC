@@ -1,0 +1,6 @@
+FAIL
+Repository: RV32I-AXI4-Lite-SoC
+Reviewed baseline: f39edbe0d23e28dafced897a7792bfd5be140b0a
+Observed HEAD: 9bcad21cd10b8e2edc2d721a881f927645f7dcbb
+No random seed: directed monitor qualification.
+ERROR: Missing required executable: vlib

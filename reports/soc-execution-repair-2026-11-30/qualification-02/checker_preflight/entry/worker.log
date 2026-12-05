@@ -1,0 +1,6 @@
+FAIL
+Repository: RV32I-AXI4-Lite-SoC
+Reviewed baseline: f39edbe0d23e28dafced897a7792bfd5be140b0a
+Observed HEAD: UNAVAILABLE
+No random seed: directed monitor qualification.
+ERROR: ROOT_EXIT_WITH_ACTIVE_DESCENDANT

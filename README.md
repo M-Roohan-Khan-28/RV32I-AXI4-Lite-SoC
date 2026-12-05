@@ -1,3 +1,9 @@
+## Current bounded deterministic UVM/SVA milestone ? candidate accepted
+
+[Actual internal-drive execution and raw evidence](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/blob/cdb8fae2d85e5177b8ba8cce999195aeeadbdd4f/reports/rv32i-internal-drive-2026-12-05/SUMMARY.md) records 25/25 required PASS, including 16 functional cases, 1 legal/11 negative assertion controls, seven independently detected faults, and the portable baseline of 24 runs plus 1 legal/8 negative checker cases. Executor qualification passed 32/32 and controller qualification 5/5; worker/controller/observer exits were 0. The exact tested SoC source is `4c50d2236e4a38057d9145457f3bb2c1a81ee1d5`; later changes in this PR are documentation/evidence only. Historical failures remain preserved. Merged-source execution is pending; no storage root cause or general repeatability is claimed. Coverage, randomization and original advanced ALU/APB remain NOT RUN; complete ISA/AXI compliance and physical implementation remain unverified. Earlier status sections below are historical.
+
+---
+
 # RV32I-Subset SoC with AXI4-Lite SRAM
 
 **SystemVerilog · 31-instruction RV32I subset · RTL and verification**
@@ -147,3 +153,57 @@ writes fresh output outside the historical `logs/` directory by default; pass
 No pipeline, interconnect, peripherals, MMU, cache, DMA, OS support or interrupts are included. SRAM is inferred synchronous RTL storage, not a transistor-level macro; synthesis, FPGA timing closure and hardware implementation have not been run. Instruction memory initialization/inference depends on the target tool. There is one CPU memory request in flight; the slave can buffer a read separately from a write but deliberately provides modest throughput. There is no hardware timeout if an external response never arrives.
 
 Possible later work, only after an explicit scope change: additional byte/halfword CPU instructions, a larger ISA compliance suite, formal protocol proofs, synthesis/resource/timing reports and target-specific RAM inference validation. Licensed covergroup/SVA regression and additional seeds can also extend verification without changing the architecture.
+
+## Bounded execution repair - 30 November 2026
+
+The isolated repair at `9bcad21cd10b8e2edc2d721a881f927645f7dcbb` passed
+16 runner controls, a focused unit test, and a clean detached **24/24 functional
+baseline plus 1 legal / 8 expected-negative checker cases**, worker/outer exits 0.
+The original DUT, benches, programs and historical evidence are unchanged.
+See [execution contract](docs/EXECUTION_CONTRACT.md) and
+[raw results and reproduction](reports/soc-execution-repair-2026-11-30/SUMMARY.md).
+
+The separate [advanced capability draft PR #23](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/pull/23)
+is **BLOCKED**: its two UVM/SVA simulation controls completed, but final report
+acknowledgement exceeded its fixed bound, producing worker/outer exits 1.
+This does not establish a completed advanced SoC environment. Coverage,
+randomization, original advanced ALU/APB and physical implementation remain NOT RUN.
+
+## Acceptance follow-up ? Stage 2 blocked, 30 November 2026
+
+The [new separate report](reports/execution-acceptance-2026-11-30/SUMMARY.md)
+records 15 focused and 31 complete execution controls passing at SoC
+`91c33f81f0f8817886a7618e25b2260efb01e540`, with actual worker/controller/
+observed-wrapper exits 0. These are execution controls, not HDL results.
+
+The actual AMBA prerequisite-rejection control at
+`8ebc14a6e898ddea77420622899db81d2bc70c1c` failed its precise-diagnostic check:
+old incomplete evidence was rejected and no simulator launched, but the error
+omitted the missing record's filename and labelled a read error as finalization.
+Worker/controller/observed-wrapper and parent validation exited 1. No retry.
+FINALIZATION_ONLY, fresh capability and full advanced SoC remain **NOT RUN**.
+The historical two-simulation capability attempt remains overall FAIL.
+Coverage/randomization/original advanced ALU/APB and physical milestones remain
+NOT RUN. Neither review PR is merged.
+
+
+## RV32I advanced execution follow-up ? 30 November 2026
+
+The corrected loader/prerequisite evidence is now in a separate report at
+[`reports/rv32i-advanced-continuation-2026-11-30/SUMMARY.md`](reports/rv32i-advanced-continuation-2026-11-30/SUMMARY.md).
+At SoC `4c50d2236e4a38057d9145457f3bb2c1a81ee1d5`, focused and full runner
+qualification passed 16/16 and 32/32; the actual prerequisite control passed,
+`FINALIZATION_ONLY` recorded zero HDL, and the fresh capability gate at AMBA
+`77d4e44a00bd17b00fb047b6ac755dcaa0dc1822` passed 2/2 with enclosing exits 0.
+These results do not complete the advanced SoC milestone.
+
+Targeted assertion plus smoke passed at AMBA
+`c91b4b5aa12bb06596a5e88ced95813c56d30223`: one legal plus eleven individual
+assertion detections; smoke 21 observations / 120 comparisons / 7 retired /
+2 accepted and completed CPU requests. The broader `advanced-faults-01` run
+then stopped producing evidence during Questa design optimization: it has a
+clean compile, one simulator launch, no marker, no result JSON, no VCD and no
+captured child/controller/outer exit. The 25-entry advanced inventory has no
+accepted outcome for this run; its first observed functional case is incomplete.
+Cause is unresolved. Stage 4 is **BLOCKED**; no unchanged retry was made. See
+[partial-run status and byte manifest](reports/rv32i-advanced-continuation-2026-11-30/advanced-faults-01/PARTIAL_RUN_STATE.json).
