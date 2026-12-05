@@ -1,3 +1,9 @@
+## Current bounded deterministic UVM/SVA milestone ? candidate accepted
+
+[Actual internal-drive execution and raw evidence](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/blob/cdb8fae2d85e5177b8ba8cce999195aeeadbdd4f/reports/rv32i-internal-drive-2026-12-05/SUMMARY.md) records 25/25 required PASS, including 16 functional cases, 1 legal/11 negative assertion controls, seven independently detected faults, and the portable baseline of 24 runs plus 1 legal/8 negative checker cases. Executor qualification passed 32/32 and controller qualification 5/5; worker/controller/observer exits were 0. The exact tested SoC source is `4c50d2236e4a38057d9145457f3bb2c1a81ee1d5`; later changes in this PR are documentation/evidence only. Historical failures remain preserved. Merged-source execution is pending; no storage root cause or general repeatability is claimed. Coverage, randomization and original advanced ALU/APB remain NOT RUN; complete ISA/AXI compliance and physical implementation remain unverified. Earlier status sections below are historical.
+
+---
+
 # RV32I-Subset SoC with AXI4-Lite SRAM
 
 **SystemVerilog · 31-instruction RV32I subset · RTL and verification**
