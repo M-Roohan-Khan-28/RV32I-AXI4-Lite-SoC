@@ -1,4 +1,6 @@
-# Test plan and reproduction
+# Portable test plan and current advanced reproduction
+
+The completed deterministic UVM/SVA milestone uses the [accepted owned merged-source reproduction](https://github.com/M-Roohan-Khan-28/RV32I-AXI4-Lite-SoC/blob/60401d070c85bf0729f392d038f21de47981d9b3/reports/rv32i-uvm-merged-2026-12-05/REPRODUCE.md). The direct launcher and inventory below describe the preserved portable baseline; they are not the current advanced execution boundary.
 
 Run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_regression.ps1` from the project root. The launcher compiles `scripts/filelist.f` once and runs the suite below. It fails on a nonzero simulator exit, missing PASS, or an Error/Fatal/FAIL marker. Each long-running test has a simulation-time watchdog; unit vector tests terminate after finite checks. Log files are written under `logs/`.
 
@@ -21,6 +23,9 @@ Run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_regression.
 | 15–17 | cpu_isa_test PROGRAM overrides | arithmetic.hex, branch.hex, load_store.hex separately |
 | 18–19 | axi_master_test AD/WD overrides | AW first and simultaneous AW/W |
 | 20–21 | tb_top seed overrides | Additional seeds 17 and 2026 |
+| 22–24 | varying_latency_core_test seeds 1 / 17 / 2026 | Independent per-retirement model; transaction-varying delays on all AXI channels |
+
+After the 24 functional variants, the portable runner requires a separate checker qualification: one legal case and eight expected-negative detections. Functional and checker counts remain separate.
 
 The regression explicitly uses seeds 1, 17 and 2026. The generator first writes all 1024 SRAM words, then exercises all strobe masks and repeated/RAW accesses, then generates 256 write/read pairs. Each seed performs 1586 checked transactions (1312 writes, 274 reads). Random data/strobes, address selection, address/data launch skew and response backpressure vary. FULL_SV uses constrained randomization; portable mode uses `$urandom`/`$urandom_range`.
 
@@ -44,4 +49,4 @@ Integration enables `DEBUG=1` for readable console traces. Other tests use compa
 
 ## Full simulator mode
 
-Questa: `vsim -c -do "set TOP tb_top; do scripts/run_questa.do"`; repeat with `cpu_isa_test` for instruction/branch coverage. UCDB files are saved on exit. Xcelium: `bash scripts/run_xrun.sh` runs the 14 base tops with coverage enabled. Windows `run_regression.ps1 -FullSV` runs the 21 variants using the licensed simulator available on PATH. These licensed runtime paths are supplied but cannot be executed with the installed Starter license.
+Questa: `vsim -c -do "set TOP tb_top; do scripts/run_questa.do"`; repeat with `cpu_isa_test` for instruction/branch coverage. UCDB files are saved on exit. Xcelium: `bash scripts/run_xrun.sh` runs the 14 base tops with coverage enabled. Windows `run_regression.ps1 -FullSV` selects the 24 functional variants plus the separate one-legal/eight-negative checker qualification using the configured simulator. The `FULL_SV` covergroup/constrained-random runtime paths remain NOT RUN under the recorded licence limitation. The separately configured deterministic UVM/SVA milestone did execute successfully; it does not establish functional coverage or constrained randomization.

@@ -1,0 +1,12 @@
+# Superseded execution-preflight proposal
+
+[SoC PR #5](https://github.com/M-Roohan-Khan-28/RV32I-AXI4-Lite-SoC/pull/5), exact source head `260a095718b11e2130bbaebbf2fce8b6f729b48c`, is superseded by the [accepted bounded merged-source release](https://github.com/M-Roohan-Khan-28/RV32I-AXI4-Lite-SoC/blob/60401d070c85bf0729f392d038f21de47981d9b3/reports/rv32i-uvm-merged-2026-12-05/SUMMARY.md). It is closed without merging; its branch, exact head and historical evidence are retained. Its unique requirements/static material was not incorporated byte-for-byte into main, and is not claimed merged.
+
+| Preserved immutable preparation | Meaning |
+| --- | --- |
+| [docs/VERIFICATION_PLAN.md](https://github.com/M-Roohan-Khan-28/RV32I-AXI4-Lite-SoC/blob/260a095718b11e2130bbaebbf2fce8b6f729b48c/docs/VERIFICATION_PLAN.md#advanced-deterministic-milestone-preparation-30-november-2026) | Historical dependency audit, proposed requirements/test matrix, planned controls and completion accounting; soc_ test names were proposals, not executed inventory |
+| [docs/ARCHITECTURE.md](https://github.com/M-Roohan-Khan-28/RV32I-AXI4-Lite-SoC/blob/260a095718b11e2130bbaebbf2fce8b6f729b48c/docs/ARCHITECTURE.md#advanced-verification-observation-contract-preparation-only) | Historical observation contract and proposed configuration checks, including relocated bases not universally qualified |
+| [reports/rv32i-execution-preflight-2026-11-30/STATUS.json](https://github.com/M-Roohan-Khan-28/RV32I-AXI4-Lite-SoC/blob/260a095718b11e2130bbaebbf2fce8b6f729b48c/reports/rv32i-execution-preflight-2026-11-30/STATUS.json) | Static source/hash audit; qualification/HDL/optimizer/waveform invocations all 0; wrapper/aggregate exits null; implementation UNVERIFIED/NOT IMPLEMENTED |
+| [docs/TEST_PLAN.md](https://github.com/M-Roohan-Khan-28/RV32I-AXI4-Lite-SoC/blob/260a095718b11e2130bbaebbf2fce8b6f729b48c/docs/TEST_PLAN.md) | Unmerged correction from 21 to 24 functional variants plus separate checker; preserve immutable historical reference |
+
+This static preflight records zero qualifier, HDL, optimizer and waveform invocations; wrapper/aggregate exits were not recorded as successful. Proposed test names and requirements are not execution evidence. Later acceptance does not prove every proposed permutation (including relocated bases) or identify the cause of historical failures. Coverage, constrained randomization and original advanced ALU/APB remain NOT RUN. Full ISA/AXI compliance and physical implementation remain unverified.
