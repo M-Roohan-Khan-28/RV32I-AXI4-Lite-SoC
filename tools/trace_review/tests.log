@@ -1,0 +1,10 @@
+test_missing_hash_match (__main__.MatrixTests.test_missing_hash_match) ... ok
+test_order (__main__.MatrixTests.test_order) ... ok
+test_reference (__main__.MatrixTests.test_reference) ... ok
+test_reset (__main__.MatrixTests.test_reset) ... ok
+test_stalls (__main__.MatrixTests.test_stalls) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.503s
+
+OK
